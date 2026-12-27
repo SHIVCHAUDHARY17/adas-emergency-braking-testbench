@@ -18,7 +18,7 @@ Radar and camera emergency braking with an automatic test bench. Read `README.md
 | `aeb.c`, limits or simulation changed | also `run_bench.py`, `run_what_if.py`, `find_crashes.py`, `run_virtual_ecu.py`, `run_chip_in_the_loop.py`, `build_web.py` |
 | Names, units or ranges for tuning changed | `python scripts/build_a2l.py` |
 | `neural/` or `learning/` changed | `train_radar_net.py --trial`, then `evaluate_radar_net.py --trial` and `run_network_on_chip.py` (need the radar files, the last one also Renode) |
-| Any result changed | `python scripts/build_tour.py`, `build_test_report.py`, and `take_pictures.py` if the main result changed |
+| Any result changed | `python scripts/build_tour.py`, `build_test_report.py`, and `take_pictures.py` and `make_gifs.py` if the main result changed |
 | What-if runs, radar network or its driving test changed | `python scripts/how_sure.py`, `explain_crashes.py` |
 | New details | into `docs/RESULTS.md`, the README stays short |
 

@@ -45,7 +45,7 @@ def collect() -> dict:
             dict(art="pc", name="On the PC", text=f"Tested with {number(what_if['with crossing prediction']['runs'])} replayed drives, simulation and faults."),
             dict(art="web", name="In the browser", text='As WebAssembly. <a href="demo.html">Try to make it crash.</a>'),
             dict(art="chip", name="On a chip", text=f"Simulated STM32H753. {number(chip['sent'])} CAN messages, {chip['different']} different from the PC."),
-            dict(art="fmu", name="For Simulink", text="As an FMU package. Checked on Linux, not yet opened in Simulink."),
+            dict(art="fmu", name="For Simulink", text="As an FMU package. Checked on Linux and Windows, not yet opened in Simulink."),
             dict(art="robot", name="On a robot", text=f"As a ROS 2 node. {sum(r['passed'] for r in robot)} of {len(robot)} situations as expected.")],
         stories=[
             dict(title="It braked for parked trucks", before=history["false_brakings_first_version"], after=real["brakings"],

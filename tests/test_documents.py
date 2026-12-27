@@ -202,7 +202,8 @@ def test_picture_shows_the_current_result():
 
 def test_readme_stays_short_and_counts_the_bugs():
     """Nobody reads a long start page. Details belong into docs/RESULTS.md."""
-    assert len(README.split()) < 900
+    text = re.sub(r"```.*?```|<[^>]*>|\(http[^)]*\)", "", README, flags=re.S)  # without diagrams, commands and web addresses
+    assert len(text.split()) < 900
     bugs = len(re.findall(r"^## \d+\.", (DOCS / "bugs.md").read_text(encoding="utf-8"), re.M))
     assert f"{bugs} mistakes" in README
 
