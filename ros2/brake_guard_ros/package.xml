@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>brake_guard_ros</name>
+  <version>1.0.0</version>
+  <description>Stops a mobile robot before it hits something. Uses the same C controller as the car.</description>
+  <maintainer email="shivchaudhary1716j@gmail.com">Shiv Chaudhary</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_components</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>diagnostic_msgs</depend>
+  <depend>std_msgs</depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+  <test_depend>launch_testing_ament_cmake</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

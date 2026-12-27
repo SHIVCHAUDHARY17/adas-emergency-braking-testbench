@@ -1,0 +1,289 @@
+# Safety file: what can go wrong, what we require, which test proves it, and what is still open.
+# scripts/check_safety.py checks every link in this file and makes docs/safety.html.
+#
+# The method follows the ideas of ISO 26262 (hazards, safety goals, requirements, tests) and
+# ISO 21448 (dangers without any defect). It is a learning project. No safety expert has reviewed
+# the ratings, and it is no proof of conformity.
+#
+# Ratings: S how bad (1-3), E how often the situation occurs (1-4), C how hard it is for the people
+# involved to avoid harm (1-3). The level follows from the table in ISO 26262-3.
+
+hazards:
+  - id: H1
+    what: The car brakes hard although nothing is ahead
+    harm: A car behind us hits us
+    s: 2
+    e: 4
+    c: 3
+    why: Traffic close behind us is normal, and the driver behind has little time.
+    goal: G1
+  - id: H2
+    what: The car does not brake although a crash is coming
+    harm: We hit a car, a person or a bicycle
+    s: 3
+    e: 2
+    c: 2
+    why: The driver is still responsible and usually brakes. A distracted driver just before a crash is rare.
+    goal: G2
+  - id: H3
+    what: The braking stops too early
+    harm: We hit the vehicle ahead with higher speed
+    s: 3
+    e: 1
+    c: 3
+    why: Emergency braking is very rare, but then the driver does not expect to be needed.
+    goal: G2
+  - id: H4
+    what: The function is off and the driver does not know it
+    harm: The driver relies on help that does not come
+    s: 3
+    e: 2
+    c: 2
+    why: Same situation as H2.
+    goal: G3
+  - id: H5
+    what: Many warnings without a reason
+    harm: The driver is distracted, or ignores the real warning
+    s: 1
+    e: 4
+    c: 1
+    why: A warning alone does not move the car.
+    goal: G4
+  - id: H6
+    what: On a slippery road the braking starts too late
+    harm: We hit the vehicle ahead although everything works as built
+    s: 3
+    e: 2
+    c: 2
+    why: This is no defect but a limit of the function (ISO 21448).
+    goal: G2
+
+goals:
+  - {id: G1, text: "Never brake without a real and confirmed danger", safe_state: "Release the brake, function off"}
+  - {id: G2, text: "Brake in time and until the danger is over, as long as the sensors work", safe_state: "Warn the driver"}
+  - {id: G3, text: "Report every known problem and switch to the matching mode", safe_state: "Mode in the status message is OFF or WARN_ONLY"}
+  - {id: G4, text: "Warn only when it helps", safe_state: "No warning"}
+
+requirements:
+  - id: SR1
+    goal: [G1]
+    text: Start braking only after two radar messages in a row, or during a running warning
+    code: [aeb.c:decide]
+    tests:
+      - tests/test_controller.py::test_one_bad_radar_value_does_not_brake
+      - tests/test_controller_limits.py::test_harmless_message_resets_the_votes
+      - tests/test_controller_limits.py::test_steps_between_messages_do_not_vote
+      - tests/test_controller_limits.py::test_after_braking_two_new_messages_are_needed
+  - id: SR2
+    goal: [G1]
+    text: Start braking only if the camera sees something too
+    code: [aeb.c:decide]
+    tests:
+      - tests/test_controller.py::test_no_braking_if_camera_sees_no_vehicle
+      - tests/test_controller.py::test_no_braking_without_camera_messages
+  - id: SR3
+    goal: [G1]
+    text: Brake only if at least 6 m/s2 is needed on a dry road, exactly at the limit and not before
+    code: [aeb.c:aeb_needed_decel, aeb.c:brake_limit, aeb.c:decide]
+    tests:
+      - tests/test_controller_limits.py::test_warning_and_braking_start_exactly_at_the_limit
+      - tests/test_controller_limits.py::test_formula_at_its_edges
+      - tests/test_controller.py::test_needed_deceleration_by_hand
+    evidence:
+      - {file: docs/results.json, value: real/all/brakings, is: 0, text: "false brakings in 850 real scenes"}
+      - {file: docs/results.json, value: real/all/with_people/1, is: 0, text: "false brakings with people as targets"}
+  - id: SR4
+    goal: [G1]
+    text: Reject every message with a wrong checksum, length or counter
+    code: [aeb.c:aeb_on_frame, aeb.c:aeb_checksum, aeb.c:counter_ok]
+    tests:
+      - tests/test_controller.py::test_every_single_bit_flip_is_rejected
+      - tests/test_controller.py::test_checksum_matches_published_check_value
+      - tests/test_controller.py::test_wrong_message_length_or_unknown_id_is_ignored
+      - tests/test_controller_limits.py::test_same_content_under_another_id_is_rejected
+      - tests/test_controller_limits.py::test_message_counter
+  - id: SR5
+    goal: [G2]
+    text: Prevent the crash in all simulated scenarios with a stopped or slower car
+    code: [aeb.c:decide]
+    tests:
+      - tests/test_bench.py::test_without_the_function_the_car_crashes
+      - tests/test_controller.py::test_warns_before_braking
+    evidence:
+      - {file: docs/results.json, value: requirements/1/passed, is: true, text: "R2, all simulated runs avoided"}
+  - id: SR6
+    goal: [G2]
+    text: Warn at least 0.8 s before braking when there is enough time
+    code: [aeb.c:decide]
+    tests:
+      - tests/test_controller.py::test_warns_before_braking
+      - tests/test_controller_limits.py::test_warning_and_braking_start_exactly_at_the_limit
+    evidence:
+      - {file: docs/results.json, value: requirements/0/passed, is: true, text: "R1, shortest warning time"}
+  - id: SR7
+    goal: [G2]
+    text: Keep braking until the danger is over, also if the camera is lost
+    code: [aeb.c:decide]
+    tests:
+      - tests/test_controller.py::test_camera_loss_does_not_release_a_running_brake
+      - tests/test_controller_limits.py::test_braking_ends_when_the_danger_is_over
+      - tests/test_bench.py::test_one_corrupt_message_does_not_stop_the_braking
+  - id: SR8
+    goal: [G2]
+    text: One or two lost messages must not delay the braking after a warning
+    code: [aeb.c:decide, aeb.c:aeb_step]
+    tests:
+      - tests/test_controller.py::test_lost_message_does_not_delay_braking_after_a_warning
+      - tests/test_controller_limits.py::test_distance_moves_along_between_messages
+  - id: SR9
+    goal: [G2]
+    text: If the road grip is known, start braking earlier in the same ratio
+    code: [aeb.c:brake_limit]
+    tests:
+      - tests/test_controller.py::test_slippery_road_brakes_earlier
+      - tests/test_controller_limits.py::test_road_grip_moves_the_limit_in_the_same_ratio
+      - tests/test_controller.py::test_unknown_or_too_good_road_changes_nothing
+  - id: SR10
+    goal: [G1, G3]
+    text: Radar or vehicle speed missing or frozen - switch off within 400 ms and report it
+    code: [aeb.c:find_faults, aeb.c:find_mode, aeb.c:check_frozen]
+    tests:
+      - tests/test_controller.py::test_radar_loss_while_braking_releases_the_brake
+      - tests/test_controller_limits.py::test_timeout_starts_exactly_after_the_limit
+      - tests/test_controller_limits.py::test_fifth_identical_message_means_frozen
+      - tests/test_bench.py::test_all_lasting_faults_are_found
+    evidence:
+      - {file: docs/results.json, value: requirements/3/passed, is: true, text: "R4, missing messages"}
+      - {file: docs/results.json, value: requirements/4/passed, is: true, text: "R5, wrong or frozen messages"}
+      - {file: docs/results.json, value: real/all/false_faults, is: 0, text: "false fault reports in 850 scenes"}
+  - id: SR19
+    goal: [G3]
+    text: Radar sees nothing although the camera sees a close vehicle - switch off within 700 ms and report it
+    code: [aeb.c:check_blind]
+    tests:
+      - tests/test_controller_limits.py::test_blind_radar_is_reported_after_exactly_half_a_second
+      - tests/test_controller_limits.py::test_blind_radar_stays_reported_until_it_sees_something
+      - tests/test_controller_limits.py::test_disagreement_is_forgotten_ten_times_slower
+      - tests/test_bench.py::test_blind_radar_is_reported_before_the_crash
+      - tests/test_bench.py::test_real_sensors_that_disagree_for_a_moment
+    evidence:
+      - {file: docs/results.json, value: requirements/6/passed, is: true, text: "R7, blind radar"}
+  - id: SR11
+    goal: [G3]
+    text: Camera missing - warn only, and report it
+    code: [aeb.c:find_mode]
+    tests:
+      - tests/test_controller.py::test_no_braking_without_camera_messages
+      - tests/test_controller_limits.py::test_timeout_starts_exactly_after_the_limit
+  - id: SR12
+    goal: [G3]
+    text: The status message has a counter and a checksum, so the receiver notices if it is wrong or stuck
+    code: [aeb.c:aeb_step]
+    tests:
+      - tests/test_controller_limits.py::test_status_message_has_length_counter_and_checksum
+  - id: SR13
+    goal: [G3]
+    text: Store every fault that lasts 0.5 s, so a workshop can read it later
+    code: [diag.c:diag_update]
+    tests:
+      - tests/test_diagnostics_exact.py::test_fault_must_last_half_a_second
+      - tests/test_diagnostics_exact.py::test_first_snapshot_is_kept_and_occurrences_are_counted
+      - tests/test_diagnostics.py::test_stored_fault_can_be_read_and_cleared
+  - id: SR14
+    goal: [G1, G2]
+    text: No diagnostic request can disturb the braking or write outside its memory
+    code: [diag.c:diag_on_frame, diag.c:handle]
+    tests:
+      - tests/test_diagnostics.py::test_broken_requests_do_no_harm
+      - tests/test_diagnostics_exact.py::test_clearing_faults_changes_nothing_else
+  - id: SR15
+    goal: [G1, G2]
+    text: The chip program sends exactly the same decisions as the tested PC version
+    code: [aeb.c:aeb_step]
+    tests:
+      - tests/test_virtual_ecu.py::test_chip_and_pc_send_the_same_messages
+    evidence:
+      - {file: docs/virtual_ecu.json, value: different, is: 0, text: "different messages on the simulated chip"}
+  - id: SR16
+    goal: [G1, G2]
+    text: If the program hangs, the watchdog restarts the chip
+    code: []
+    tests: []
+    evidence:
+      - {file: docs/virtual_ecu.json, value: watchdog/longest_silence_ms, below: 100, text: "ms of silence after a program hang"}
+  - id: SR17
+    goal: [G4]
+    text: No warning if the driver already brakes hard enough, or if we are very slow
+    code: [aeb.c:decide]
+    tests:
+      - tests/test_controller.py::test_driver_who_brakes_enough_gets_no_warning
+      - tests/test_controller_limits.py::test_driver_must_brake_as_hard_as_needed
+      - tests/test_controller_limits.py::test_slow_driving_and_slow_approach_are_ignored
+  - id: SR18
+    goal: [G1, G2]
+    text: The clock may overflow after 49 days without any effect
+    code: [aeb.c:fresh, aeb.c:decide]
+    tests:
+      - tests/test_controller.py::test_time_counter_overflow
+  - id: SR20
+    goal: [G1, G2]
+    text: A limit can only be tuned after unlocking, inside its range, and the function takes it only while the car stands still
+    code: [xcp.c:download, xcp.c:set_page, xcp.c:may_change, xcp.c:in_range, xcp.c:fits_together]
+    tests:
+      - tests/test_tuning_exact.py::test_range_of_every_limit
+      - tests/test_tuning_exact.py::test_no_change_while_driving_or_braking
+      - tests/test_tuning_exact.py::test_no_change_during_a_warning
+      - tests/test_tuning_exact.py::test_values_must_fit_together
+      - tests/test_tuning_exact.py::test_only_whole_unlocked_values
+      - tests/test_tuning_exact.py::test_every_first_byte_with_strange_content
+      - tests/test_tuning.py::test_tune_a_limit_like_an_engineer
+  - id: SR21
+    goal: [G1, G2]
+    text: Measuring does not change any decision
+    code: [xcp.c:xcp_sample, xcp.c:xcp_poll]
+    tests:
+      - tests/test_tuning_exact.py::test_measuring_does_not_change_the_decisions
+      - tests/test_virtual_ecu.py::test_engineer_measures_and_tunes_on_the_chip
+    evidence:
+      - {file: docs/virtual_ecu.json, value: tuning/different, is: 0, text: "different XCP messages on the simulated chip"}
+
+coverage_note: >
+  The one missing condition is the guard against a full answer buffer in diag.c. The longest answer has 31 bytes and
+  the buffer 64, so it can never happen today. The guard protects later changes.
+
+gaps:
+  - id: GAP1
+    hazards: [H2]
+    text: With a blind radar the function reports the fault and switches off. It cannot help any more, and it only notices the fault when the camera sees a vehicle up to 50 m ahead. In real recordings this took up to 5.6 s.
+    plan: Other radars of the car or a better camera distance could take over.
+  - id: GAP2
+    hazards: [H6]
+    text: If nobody measures the road grip, the function assumes a dry road. Then only 146 of 523 crashes on snow are prevented.
+    evidence: {file: docs/results.json, value: "what_if/snow, road unknown/kinds/all/avoided", is: 146, text: "crashes prevented on snow with unknown grip"}
+    plan: The value must come from another control unit. We do not estimate it.
+  - id: GAP3
+    hazards: [H1]
+    text: A radar error that looks real and lasts longer than two messages, while the camera sees any object, starts a braking. There is no limit for how long or how much speed is removed.
+    plan: Not decided. A limit on the removed speed would only help above about 70 km/h, and it would make real emergency stops worse. Our recordings are slower than that, so we cannot measure it.
+  - id: GAP4
+    hazards: [H1, H2]
+    text: Memory errors inside the chip are not checked. A real product needs a safety processor with two cores, or a second calculation.
+    plan: Not planned in this project.
+  - id: GAP5
+    hazards: [H1, H2]
+    text: The diagnostic access has no protection. Everybody on the bus can delete stored faults. Tuning needs a key, but the rule for the key is simple and stops only mistakes, no attackers. In a series car this access must be closed.
+    plan: Not planned. It needs a login (UDS service 0x29) and belongs to ISO/SAE 21434.
+  - id: GAP6
+    hazards: [H2]
+    text: Real radar and camera data covers only 10 scenes. Together they find the right vehicle in 63 % of the labelled moments.
+    evidence: {file: docs/sensor_results.json, value: "methods/radar + camera/found_percent", below: 64, text: "% of labelled moments with the right vehicle"}
+    plan: The own radar network finds 61 % without a camera and brakes falsely 2 times in 15.5 km. More camera data or a better radar is needed.
+  - id: GAP7
+    hazards: [H1, H2, H3]
+    text: No real car, no real chip, no real brakes. Tyres and brakes are simple formulas.
+    plan: Hardware test later, if a board is available.
+  - id: GAP8
+    hazards: [H1, H2]
+    text: The prediction of crossing vehicles uses human labels. With the real front radar it finds only 20 of 30 dangerous vehicles, and it would brake falsely 15 times in 84.5 km. So no real sensor provides this input yet.
+    evidence: {file: docs/radar_junction.json, value: "training/brakings", is: 13, text: "false brakings in the 700 training scenes, and 2 more in the validation scenes"}
+    plan: A camera or a radar with many points for each car.

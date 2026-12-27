@@ -1,0 +1,203 @@
+{
+ "kind": "official split",
+ "weights": 3073,
+ "bytes_8bit": 3864,
+ "training_scenes": 694,
+ "scenes": 150,
+ "result": {
+  "all": {
+   "points": 3053165,
+   "vehicles": 347508,
+   "network": 0.6614488731186307,
+   "network_8bit": 0.658882483112268,
+   "same_answer": 0.9911770244975296,
+   "simple_rule": 0.3789616210050082,
+   "guessing": 0.11381893870786544,
+   "found": 0.5630201319106323,
+   "correct": 0.6299450399080457
+  },
+  "standing": {
+   "points": 2887740,
+   "vehicles": 228479,
+   "network": 0.4194672294250076,
+   "network_8bit": 0.41719656294601926,
+   "same_answer": 0.9915889242106284,
+   "simple_rule": 0.08048641282175949,
+   "guessing": 0.07912035017002916,
+   "found": 0.3566323382017603,
+   "correct": 0.46854083768429283
+  }
+ },
+ "whole_function": {
+  "radar only": {
+   "labelled": 1416,
+   "found": 962,
+   "wrong_vehicle": 271,
+   "nothing": 183,
+   "extra": 779,
+   "empty": 1187,
+   "found_percent": 67.93785310734464,
+   "extra_percent": 65.62763268744735,
+   "gap_error_m": 0.7130745752292427,
+   "closing_error_ms": 0.12788119108091947,
+   "ranges": [
+    {
+     "range": "0-20 m",
+     "labelled": 784,
+     "found_percent": 73.85204081632652,
+     "gap_error_m": 0.6299101558684725
+    },
+    {
+     "range": "20-40 m",
+     "labelled": 396,
+     "found_percent": 57.57575757575758,
+     "gap_error_m": 0.7247144521264755
+    },
+    {
+     "range": "40-80 m",
+     "labelled": 236,
+     "found_percent": 65.67796610169492,
+     "gap_error_m": 0.9960663027403243
+    }
+   ],
+   "warnings": 1,
+   "brakings": 0
+  },
+  "radar + camera": {
+   "labelled": 1416,
+   "found": 896,
+   "wrong_vehicle": 182,
+   "nothing": 338,
+   "extra": 138,
+   "empty": 1187,
+   "found_percent": 63.27683615819209,
+   "extra_percent": 11.625947767481044,
+   "gap_error_m": 0.7002284539290109,
+   "closing_error_ms": 0.1266446683599436,
+   "ranges": [
+    {
+     "range": "0-20 m",
+     "labelled": 784,
+     "found_percent": 72.44897959183673,
+     "gap_error_m": 0.5916150101572821
+    },
+    {
+     "range": "20-40 m",
+     "labelled": 396,
+     "found_percent": 55.80808080808081,
+     "gap_error_m": 0.7284657241934447
+    },
+    {
+     "range": "40-80 m",
+     "labelled": 236,
+     "found_percent": 45.33898305084746,
+     "gap_error_m": 1.981226116132838
+    }
+   ],
+   "warnings": 0,
+   "brakings": 0
+  },
+  "radar + network": {
+   "labelled": 1416,
+   "found": 870,
+   "wrong_vehicle": 80,
+   "nothing": 466,
+   "extra": 167,
+   "empty": 1187,
+   "found_percent": 61.440677966101696,
+   "extra_percent": 14.069081718618365,
+   "gap_error_m": 0.7103032412876882,
+   "closing_error_ms": 0.1263843602884613,
+   "ranges": [
+    {
+     "range": "0-20 m",
+     "labelled": 784,
+     "found_percent": 72.5765306122449,
+     "gap_error_m": 0.6160438799643977
+    },
+    {
+     "range": "20-40 m",
+     "labelled": 396,
+     "found_percent": 49.494949494949495,
+     "gap_error_m": 0.7119349893752211
+    },
+    {
+     "range": "40-80 m",
+     "labelled": 236,
+     "found_percent": 44.49152542372881,
+     "gap_error_m": 1.0414134724206008
+    }
+   ],
+   "warnings": 0,
+   "brakings": 0
+  },
+  "radar + camera or network": {
+   "labelled": 1416,
+   "found": 928,
+   "wrong_vehicle": 215,
+   "nothing": 273,
+   "extra": 229,
+   "empty": 1187,
+   "found_percent": 65.53672316384181,
+   "extra_percent": 19.29233361415333,
+   "gap_error_m": 0.7111179286001867,
+   "closing_error_ms": 0.1294238332085733,
+   "ranges": [
+    {
+     "range": "0-20 m",
+     "labelled": 784,
+     "found_percent": 73.34183673469387,
+     "gap_error_m": 0.6262906612283565
+    },
+    {
+     "range": "20-40 m",
+     "labelled": 396,
+     "found_percent": 55.80808080808081,
+     "gap_error_m": 0.7245456441336522
+    },
+    {
+     "range": "40-80 m",
+     "labelled": 236,
+     "found_percent": 55.932203389830505,
+     "gap_error_m": 0.9408566622745056
+    }
+   ],
+   "warnings": 0,
+   "brakings": 0
+  },
+  "radar + network with 8 bits": {
+   "labelled": 1416,
+   "found": 865,
+   "wrong_vehicle": 86,
+   "nothing": 465,
+   "extra": 178,
+   "empty": 1187,
+   "found_percent": 61.08757062146893,
+   "extra_percent": 14.995787700084247,
+   "gap_error_m": 0.7079293607008807,
+   "closing_error_ms": 0.12679957990803983,
+   "ranges": [
+    {
+     "range": "0-20 m",
+     "labelled": 784,
+     "found_percent": 72.5765306122449,
+     "gap_error_m": 0.6160438799643977
+    },
+    {
+     "range": "20-40 m",
+     "labelled": 396,
+     "found_percent": 49.24242424242424,
+     "gap_error_m": 0.710729004964449
+    },
+    {
+     "range": "40-80 m",
+     "labelled": 236,
+     "found_percent": 42.79661016949153,
+     "gap_error_m": 0.9918900083737796
+    }
+   ],
+   "warnings": 1,
+   "brakings": 0
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "requirements": 21,
+ "proved": 21,
+ "gaps": 8,
+ "problems": [
+  "docs/mutation.json is old: run scripts/test_the_tests.py again"
+ ],
+ "coverage": {
+  "aeb.c": {
+   "lines": [
+    228,
+    228
+   ],
+   "branches": [
+    172,
+    172
+   ],
+   "mcdc": [
+    48,
+    48
+   ]
+  },
+  "diag.c": {
+   "lines": [
+    184,
+    184
+   ],
+   "branches": [
+    175,
+    176
+   ],
+   "mcdc": [
+    46,
+    47
+   ]
+  },
+  "xcp.c": {
+   "lines": [
+    344,
+    344
+   ],
+   "branches": [
+    310,
+    310
+   ],
+   "mcdc": [
+    61,
+    61
+   ]
+  }
+ }
+}

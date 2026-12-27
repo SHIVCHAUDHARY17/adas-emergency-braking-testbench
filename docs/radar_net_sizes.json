@@ -1,0 +1,86 @@
+{
+ "smaller": {
+  "hidden": 16,
+  "sweeps": 4,
+  "neighbours": 24,
+  "radius_m": 2.5,
+  "weights": 1025,
+  "sums_per_neighbour": 496,
+  "training_scenes": 280,
+  "compared_scenes": 47,
+  "all": 0.7816156122069102,
+  "standing": 0.4141517485145931
+ },
+ "as now": {
+  "hidden": 32,
+  "sweeps": 4,
+  "neighbours": 24,
+  "radius_m": 2.5,
+  "weights": 3073,
+  "sums_per_neighbour": 1504,
+  "training_scenes": 280,
+  "compared_scenes": 47,
+  "all": 0.7833164406805433,
+  "standing": 0.4291503321377953
+ },
+ "larger": {
+  "hidden": 64,
+  "sweeps": 4,
+  "neighbours": 24,
+  "radius_m": 2.5,
+  "weights": 10241,
+  "sums_per_neighbour": 5056,
+  "training_scenes": 280,
+  "compared_scenes": 47,
+  "all": 0.7856709784969609,
+  "standing": 0.4277345554319356
+ },
+ "much larger": {
+  "hidden": 128,
+  "sweeps": 4,
+  "neighbours": 24,
+  "radius_m": 2.5,
+  "weights": 36865,
+  "sums_per_neighbour": 18304,
+  "training_scenes": 280,
+  "compared_scenes": 47,
+  "all": 0.7865466078698309,
+  "standing": 0.4291661146012116
+ },
+ "longer memory": {
+  "hidden": 32,
+  "sweeps": 8,
+  "neighbours": 48,
+  "radius_m": 2.5,
+  "weights": 3073,
+  "sums_per_neighbour": 1504,
+  "training_scenes": 280,
+  "compared_scenes": 47,
+  "all": 0.7885787780472822,
+  "standing": 0.4355040688072458
+ },
+ "wider view": {
+  "hidden": 32,
+  "sweeps": 4,
+  "neighbours": 48,
+  "radius_m": 4.0,
+  "weights": 3073,
+  "sums_per_neighbour": 1504,
+  "training_scenes": 280,
+  "compared_scenes": 47,
+  "all": 0.7802826736512674,
+  "standing": 0.40929596803915275
+ },
+ "wider and longer": {
+  "hidden": 32,
+  "sweeps": 8,
+  "neighbours": 96,
+  "radius_m": 4.0,
+  "weights": 3073,
+  "sums_per_neighbour": 1504,
+  "training_scenes": 280,
+  "compared_scenes": 47,
+  "all": 0.78458482371082,
+  "standing": 0.4242522987952718
+ }
+}

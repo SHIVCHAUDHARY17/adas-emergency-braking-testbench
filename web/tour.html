@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADAS Emergency Braking Test Bench: project tour</title>
+<meta name="description" content="Guided tour through an automatic emergency braking project: a grid of 523 crashes on real roads that turns yellow when they are prevented, the way of a braking decision, one C code in five places, mistakes that were found, a small robot to drive, and honest limits. Yellow and black crash-test look. Also: AEB portfolio page, project presentation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#141414,#f3f1ea);--soft:light-dark(#5a5a5a,#b0ada4);
+--line:light-dark(#d9d9d9,#3a3a3a);--yellow:#ffcc00;--red:light-dark(#c8201c,#ff6b60);--ok:light-dark(#1d6fb8,#6db7f2);--field:light-dark(#f3f3f1,#222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.4vw,44px)}h3{font-size:25px}p{max-width:66ch;margin:10px 0}
+.band{padding:clamp(30px,4.6vw,66px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+button{min-height:46px;padding:6px 18px;border:2px solid currentColor;border-radius:6px;background:none;color:inherit;font:600 16px Barlow,system-ui,sans-serif;cursor:pointer}
+button[aria-pressed=true]{background:#141414;color:#fff;border-color:#141414}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--yellow);color:#141414}.top h1{font-size:clamp(38px,6vw,52px);max-width:19ch}
+.top p{font-weight:500}.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:26px 48px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+#dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(13px,2.1vw,21px),1fr));gap:4px}
+#dots i{aspect-ratio:1/1.7;border-radius:4px;background:#c8201c;transition:background .5s}
+#dots i.ok{background:#141414}
+.count{font-size:clamp(54px,9vw,92px);font-variant-numeric:tabular-nums}
+.top .key{display:flex;flex-wrap:wrap;gap:4px 20px;font-weight:600;margin-top:12px}.key i{display:inline-block;width:12px;height:19px;border-radius:3px;margin-right:7px;vertical-align:-4px}
+</style>
+<section class="band top" id="start"><div class="in split">
+<div><h1>An emergency brake, and the test track that made it better</h1>
+<p id="premise"></p>
+<div class="big count" id="count"></div>
+<p id="count-text"></p>
+<div class="pick" id="versions" role="group" aria-label="Version of the function"></div></div>
+<div><div id="dots" role="img" aria-label="523 crashes, one mark each"></div>
+<div class="key"><span><i style="background:#141414"></i>Prevented</span><span><i style="background:#c8201c"></i>Crash</span></div></div>
+</div></section>
+<style>
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px;background:#141414;color:#fff;border-radius:10px;overflow:hidden}
+.chain div{padding:20px 22px;border-left:1px solid #3a3a3a}.chain div:first-child{border:0}.chain p{color:#c9c6bd;font-size:16px;margin:8px 0 0}
+.chain div:last-child{background:var(--yellow);color:#141414}.chain div:last-child p{color:#141414}
+.chain code{color:var(--yellow);font:500 15px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:860px){.chain{grid-template-columns:minmax(0,1fr)}.chain div{border-left:0;border-top:1px solid #3a3a3a}}
+</style>
+<section class="band"><div class="in">
+<h2>How one braking decision is made</h2>
+<p>Example: we drive 50 km/h and a stopped car is 20 m ahead.</p>
+<div class="chain">
+<div><h3>Radar and camera</h3><p>The radar measures 20 m and 13.9 m/s. The camera confirms that it is a vehicle.</p></div>
+<div><h3>Eight bytes</h3><p><code>D0 07 6D 05 01 00 00 61</code><br>One CAN message, as in a real car. The last two bytes reveal old or damaged messages.</p></div>
+<div><h3>One formula</h3><p>How hard must we brake to stop in time?<br>13.9² ÷ (2 × 15.5 m) = 6.2 m/s²</p></div>
+<div><h3>Brake</h3><p>The limit is 6 m/s². Normal braking is about 2 to 3 m/s², so the driver is clearly too late.</p></div>
+</div></div></section>
+<style>
+.black{background:#141414;color:#f3f1ea}.black p{color:#c9c6bd}
+.places{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin-top:28px}
+@media(max-width:980px){.places{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.places{grid-template-columns:minmax(0,1fr)}}
+.places svg{width:100%;max-width:150px;height:92px;display:block;margin-bottom:12px}.places p{font-size:16px;margin:6px 0 0}
+.places a{color:var(--yellow)}
+</style>
+<section class="band black"><div class="in">
+<h2>One C file runs in five places</h2>
+<p>The decision is written once, in C, without memory allocation or an operating system. Only the code around it changes.</p>
+<div class="places" id="places"></div>
+</div></section>
+<style>
+.stories{display:grid;gap:34px;margin-top:28px}.story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px 48px;align-items:center;padding-top:26px;border-top:2px solid var(--ink)}
+@media(max-width:760px){.story{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;font-weight:600}
+.bars i{display:block;height:30px;background:var(--line);border-radius:3px}.bars i.now{background:var(--yellow);margin:0}.bars b{font:700 28px "Barlow Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+</style>
+<section class="band"><div class="in">
+<h2>Four mistakes, and how they were found</h2>
+<div class="stories" id="stories"></div>
+</div></section>
+<style>
+.learn .bars i{background:#4a4a4a}.learn .bars i.now{background:var(--yellow)}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 44px;margin-top:26px}
+@media(max-width:860px){.trio{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band black learn"><div class="in">
+<h2>Teaching the radar what a vehicle is</h2>
+<p id="learn-text"></p>
+<div class="trio" id="learn"></div>
+<p id="learn-end"></p>
+</div></section>
+<style>
+.floor{background:var(--field)}#floor{display:block;width:100%;height:clamp(230px,36vw,400px);background:#e9e7df;border-radius:10px}
+.floor .pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.now{display:flex;flex-wrap:wrap;gap:4px 34px;margin-top:12px}.now b{font:700 28px "Barlow Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+</style>
+<section class="band floor"><div class="in">
+<h2>The same code protects a robot</h2>
+<p>A ROS 2 program between the navigation and the motors. These are recorded runs of a simulated robot with real ROS 2 messages. The grey outline shows where it would be without the guard.</p>
+<div class="pick" id="rooms" role="group" aria-label="Situation"></div>
+<canvas id="floor" role="img" aria-label="Robot seen from above"></canvas>
+<div class="now"><span>Speed <b id="r-speed"></b></span><span>Free space <b id="r-space"></b></span><span id="r-state"></span></div>
+</div></section>
+<style>
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:28px 44px;margin-top:10px}@media(max-width:860px){.fields{grid-template-columns:minmax(0,1fr)}}
+.fields div{border-top:2px solid var(--ink);padding-top:14px}.what .pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<section class="band what"><div class="in">
+<h2>What is inside, by field</h2>
+<div class="pick" id="jobs" role="group" aria-label="Field"></div>
+<div class="fields" id="fields" aria-live="polite"></div>
+</div></section>
+<style>
+.limits{columns:2;column-gap:56px;margin:18px 0 0;padding-left:20px}.limits li{break-inside:avoid;margin-bottom:12px;padding-left:4px}@media(max-width:760px){.limits{columns:1}}
+.more{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;font-weight:600;font-size:18px}
+</style>
+<section class="band top" id="limits"><div class="in">
+<h2>What it cannot do</h2>
+<ul class="limits" id="cannot"></ul>
+<div class="more"><a href="demo.html">Try to make it crash</a><a href="report.html">Full test report</a><a href="safety.html">Safety file</a></div>
+<p>Driving data: nuScenes by Motional, for non-commercial use.</p>
+</div></section>
+<script>
+/*DATA*/
+</script>
+<script>{
+const $ = id => document.getElementById(id), whole = n => n.toLocaleString('en-US');
+const press = (box, i) => [...box.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+const buttons = (box, names, choose) => { box.innerHTML = names.map(n => `<button type="button">${n}</button>`).join('');
+  [...box.children].forEach((b, i) => b.addEventListener('click', () => { press(box, i); choose(i); })); };
+
+/* crashes */
+const V = DATA.versions, total = DATA.crashes;
+$('dots').innerHTML = '<i></i>'.repeat(total);
+const order = Array.from({ length: total }, (_, i) => i); let seed = 7;         // the same mixed order for every version
+for (let i = total - 1; i > 0; i--) { seed = seed * 16807 % 2147483647; const j = seed % (i + 1); [order[i], order[j]] = [order[j], order[i]]; }
+const version = i => { const v = V[i], marks = $('dots').children; order.forEach((d, k) => marks[d].classList.toggle('ok', k < v.prevented));
+  $('count').textContent = `${v.prevented} of ${total}`;
+  $('count-text').textContent = `crashes prevented. ${v.text}`; };
+$('premise').textContent = `We replay ${DATA.scenes} real driving scenes and let the driver stop reacting. That gives ${total} crashes, one mark each.`;
+buttons($('versions'), V.map(v => v.name), version); press($('versions'), V.length - 1); version(V.length - 1);
+
+/* places */
+const line = 'fill="none" stroke="#ffcc00" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const art = {
+  pc: `<path d="M15 12h120v58H15zM55 88h40M75 70v18" ${line}/><path d="M32 30h40M32 44h62M32 57h28" stroke="#fff" stroke-width="4"/>`,
+  web: `<path d="M12 10h126v72H12zM12 28h126" ${line}/><circle cx="24" cy="19" r="3" fill="#fff"/><circle cx="36" cy="19" r="3" fill="#fff"/><path d="M36 66h30v-12h26l12 12h12" stroke="#fff" stroke-width="4" fill="none"/>`,
+  chip: `<path d="M45 16h60v60H45z" ${line}/><path d="M45 28H28M45 46H28M45 64H28M105 28h17M105 46h17M105 64h17M60 16V4M75 16V4M90 16V4M60 76v12M75 76v12M90 76v12" stroke="#fff" stroke-width="4"/>`,
+  fmu: `<path d="M12 30h34v32H12zM104 30h34v32h-34z" stroke="#fff" stroke-width="4" fill="none"/><path d="M58 20h34v52H58z" ${line}/><path d="M46 46h12M92 46h12" stroke="#fff" stroke-width="4"/>`,
+  robot: `<circle cx="75" cy="46" r="32" ${line}/><path d="M43 34v24M107 34v24" stroke="#fff" stroke-width="8"/><path d="M75 46V24" stroke="#fff" stroke-width="4"/><circle cx="75" cy="46" r="5" fill="#fff"/>` };
+$('places').innerHTML = DATA.places.map(p => `<div><svg viewBox="0 0 150 92" aria-hidden="true">${art[p.art]}</svg><h3>${p.name}</h3><p>${p.text}</p></div>`).join('');
+
+/* stories */
+const bars = (s, names) => `<div class="bars">${[[names[0], s.before, ''], [names[1], s.after, 'now']].map(([n, v, c]) =>
+  `<span>${n}</span><i class="${c}" style="width:${Math.max(100 * v / s.of, .6)}%"></i><b>${s.show.replace('#', v)}</b>`).join('')}</div>`;
+$('stories').innerHTML = DATA.stories.map(s => `<div class="story"><div><h3>${s.title}</h3><p>${s.text}</p></div><div>${bars(s, ['Before', 'Now'])}<p>${s.label}</p></div></div>`).join('');
+
+/* own network */
+$('learn-text').textContent = DATA.learning.text; $('learn-end').textContent = DATA.learning.end;
+$('learn').innerHTML = DATA.learning.points.map(s => `<div><h3 style="margin-bottom:12px">${s.label}</h3>${bars(s, ['Without', 'With'])}</div>`).join('');
+
+/* robot */
+const R = DATA.robot, canvas = $('floor'), g = canvas.getContext('2d'); let run = null, clock = 0, last = 0, playing = false;
+const at = t => { const T = run.trace, i = Math.min(Math.max(T.findIndex(r => r[0] >= t), 0) || (t > T[T.length - 1][0] ? T.length - 1 : 0), T.length - 1), a = T[Math.max(i - 1, 0)], b = T[i];
+  const f = b[0] > a[0] ? Math.min(Math.max((t - a[0]) / (b[0] - a[0]), 0), 1) : 0; return b.map((v, k) => v === null || a[k] === null ? v : a[k] + (v - a[k]) * f); };
+function drawFloor() {
+  const W = canvas.clientWidth, H = canvas.clientHeight, r = devicePixelRatio || 1; if (!W || !run) return;
+  if (canvas.width !== Math.round(W * r)) { canvas.width = Math.round(W * r); canvas.height = Math.round(H * r); }
+  g.setTransform(r, 0, 0, r, 0, 0); g.fillStyle = '#e9e7df'; g.fillRect(0, 0, W, H);
+  const [x0, x1] = run.view, m = Math.min(W / (x1 - x0), H / 2.9), X = x => (x - x0) * m, Y = y => H / 2 - (y - run.middle) * m, now = at(clock), f = run.frames.find(s => s[0] > clock), state = (run.frames[(f ? run.frames.indexOf(f) : run.frames.length) - 1] || run.frames[0])[1];
+  g.strokeStyle = '#d3d0c5'; g.lineWidth = 1; for (let x = Math.ceil(x0); x <= x1; x++) { g.beginPath(); g.moveTo(X(x), 0); g.lineTo(X(x), H); g.stroke(); }
+  g.strokeStyle = '#141414'; g.lineWidth = Math.max(5, .09 * m); for (const w of run.walls) { g.beginPath(); g.moveTo(X(w[0]), Y(w[1])); g.lineTo(X(w[2]), Y(w[3])); g.stroke(); }
+  g.strokeStyle = '#d9a900'; g.lineWidth = 3; g.beginPath(); run.trace.filter(p => p[0] <= clock).forEach((p, i) => i ? g.lineTo(X(p[1]), Y(p[2])) : g.moveTo(X(p[1]), Y(p[2]))); g.stroke();
+  const ghost = run.ghost(clock); g.setLineDash([6, 5]); g.strokeStyle = '#8b877a'; g.lineWidth = 2; g.beginPath(); g.arc(X(ghost[0]), Y(ghost[1]), .25 * m, 0, 7); g.stroke(); g.setLineDash([]);
+  if (now[5] !== null) { g.fillStyle = '#1d6fb8'; g.beginPath(); g.ellipse(X(now[5]), Y(now[6]), .2 * m, .13 * m, 1.57, 0, 7); g.fill(); g.beginPath(); g.arc(X(now[5]), Y(now[6]), .09 * m, 0, 7); g.fillStyle = '#f0c9a4'; g.fill(); }
+  const stop = /stop|blocked|fault/.test(state), slow = /slower/.test(state), before = at(Math.max(clock - .2, 0)), yaw = run.command[1] ? Math.atan2(now[2] - before[2], now[1] - before[1]) : 0;
+  g.save(); g.translate(X(now[1]), Y(now[2])); g.rotate(-yaw); g.fillStyle = '#141414'; g.fillRect(-.12 * m, -.28 * m, .24 * m, .56 * m); g.beginPath(); g.arc(0, 0, .25 * m, 0, 7); g.fillStyle = stop ? '#c8201c' : slow ? '#f08a24' : '#ffcc00'; g.fill();
+  g.strokeStyle = '#141414'; g.lineWidth = 3; g.stroke(); g.beginPath(); g.moveTo(0, 0); g.lineTo(.2 * m, 0); g.stroke(); g.restore();
+  $('r-speed').textContent = now[3].toFixed(2) + ' m/s'; $('r-space').textContent = now[4] > 90 ? 'open' : Math.max(now[4], 0).toFixed(2) + ' m'; $('r-state').textContent = clock < .5 ? 'starting' : state;
+}
+function tick(t) { if (!playing) return; clock += Math.min((t - last) / 1000, .1); last = t; const end = run.trace[run.trace.length - 1][0]; if (clock > end + 1.5) clock = 0; drawFloor(); requestAnimationFrame(tick); }
+function room(i) {
+  const s = R[i], v = s.command[0], w = s.command[1], begin = (s.trace.find(p => p[3] > .05) || [0])[0], xs = s.trace.map(p => p[1]);
+  run = { ...s, frames: s.states.map(([t, x]) => [t, x]), middle: s.command[1] ? .9 : 0, view: s.command[1] ? [-1.4, 3.4] : [-.6, Math.max(5.2, Math.max(...xs) + .8)],
+    ghost: t => { const d = Math.max(t - begin - .3, 0), limit = s.wallAt ?? 1e9; if (w) return [v / w * Math.sin(w * d), v / w * (1 - Math.cos(w * d))]; return [Math.min(v * d, limit), 0]; } };
+  clock = 0; last = performance.now(); const still = matchMedia('(prefers-reduced-motion:reduce)').matches; if (still) { clock = s.trace[s.trace.length - 1][0]; drawFloor(); return; }
+  if (!playing) { playing = true; requestAnimationFrame(t => { last = t; tick(t); }); }
+}
+buttons($('rooms'), R.map(s => s.name), room); press($('rooms'), 0); room(0);
+const size = new ResizeObserver(drawFloor); size.observe(canvas);
+
+/* fields and limits */
+const field = i => { $('fields').innerHTML = DATA.fields[i].points.map(([h, t]) => `<div><h3>${h}</h3><p>${t}</p></div>`).join(''); };
+buttons($('jobs'), DATA.fields.map(f => f.name), field); press($('jobs'), 0); field(0);
+$('cannot').innerHTML = DATA.limits.map(t => `<li>${t}</li>`).join('');
+
+/* for presentations: arrow keys move from part to part */
+addEventListener('keydown', e => { if (!/^(ArrowRight|ArrowLeft|PageDown|PageUp)$/.test(e.key) || e.ctrlKey || e.altKey || e.metaKey) return;
+  const parts = [...document.querySelectorAll('section')], next = /Right|Down/.test(e.key), y = scrollY + 4;
+  const to = next ? parts.find(p => p.offsetTop > y) : parts.filter(p => p.offsetTop < y - 8).pop(); if (to) { e.preventDefault(); to.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } });
+}</script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+{
+ "chip": "STM32H753, simulated with Renode",
+ "program_bytes": 12796,
+ "runs": [
+  {
+   "name": "Stopped car, 20 km/h",
+   "received": 809,
+   "sent": 1091,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0,
+    1,
+    2
+   ],
+   "faults": []
+  },
+  {
+   "name": "Stopped car, 30 km/h",
+   "received": 638,
+   "sent": 865,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0,
+    1,
+    2
+   ],
+   "faults": []
+  },
+  {
+   "name": "Stopped car, 40 km/h",
+   "received": 557,
+   "sent": 757,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0,
+    1,
+    2
+   ],
+   "faults": []
+  },
+  {
+   "name": "Stopped car, 50 km/h",
+   "received": 511,
+   "sent": 695,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0,
+    1,
+    2
+   ],
+   "faults": []
+  },
+  {
+   "name": "Stopped car, 60 km/h",
+   "received": 481,
+   "sent": 655,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0,
+    1,
+    2
+   ],
+   "faults": []
+  },
+  {
+   "name": "Slower car, 50 behind 20 km/h",
+   "received": 1201,
+   "sent": 1614,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0,
+    1,
+    2
+   ],
+   "faults": []
+  },
+  {
+   "name": "Slower car, 60 behind 20 km/h",
+   "received": 1201,
+   "sent": 1614,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0,
+    1,
+    2
+   ],
+   "faults": []
+  },
+  {
+   "name": "Car ahead brakes at 6 m/s2, 40 m gap",
+   "received": 476,
+   "sent": 649,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0,
+    1,
+    2
+   ],
+   "faults": []
+  },
+  {
+   "name": "Car ahead brakes at 6 m/s2, 12 m gap",
+   "received": 313,
+   "sent": 431,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0,
+    1,
+    2
+   ],
+   "faults": []
+  },
+  {
+   "name": "Stopped car appears late, 50 km/h, 15 m",
+   "received": 118,
+   "sent": 171,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0,
+    2
+   ],
+   "faults": []
+  },
+  {
+   "name": "Normal following, 15 m gap",
+   "received": 1201,
+   "sent": 1614,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0
+   ],
+   "faults": []
+  },
+  {
+   "name": "Driver stops normally behind a car",
+   "received": 625,
+   "sent": 847,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0
+   ],
+   "faults": []
+  },
+  {
+   "name": "Both cars brake gently",
+   "received": 685,
+   "sent": 927,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0
+   ],
+   "faults": []
+  },
+  {
+   "name": "Radar silent",
+   "received": 274,
+   "sent": 413,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0
+   ],
+   "faults": [
+    "radar missing"
+   ]
+  },
+  {
+   "name": "Camera silent",
+   "received": 276,
+   "sent": 413,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0
+   ],
+   "faults": [
+    "camera missing"
+   ]
+  },
+  {
+   "name": "Vehicle signals silent",
+   "received": 200,
+   "sent": 413,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0
+   ],
+   "faults": [
+    "vehicle signals missing"
+   ]
+  },
+  {
+   "name": "Radar checksum wrong",
+   "received": 300,
+   "sent": 413,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0
+   ],
+   "faults": [
+    "radar missing",
+    "wrong checksum"
+   ]
+  },
+  {
+   "name": "Camera checksum wrong",
+   "received": 300,
+   "sent": 413,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0
+   ],
+   "faults": [
+    "camera missing",
+    "wrong checksum"
+   ]
+  },
+  {
+   "name": "Vehicle signals checksum wrong",
+   "received": 300,
+   "sent": 413,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0
+   ],
+   "faults": [
+    "vehicle signals missing",
+    "wrong checksum"
+   ]
+  },
+  {
+   "name": "Radar repeats old message",
+   "received": 300,
+   "sent": 413,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0
+   ],
+   "faults": [
+    "radar missing",
+    "wrong counter"
+   ]
+  },
+  {
+   "name": "Camera repeats old message",
+   "received": 300,
+   "sent": 413,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0
+   ],
+   "faults": [
+    "camera missing",
+    "wrong counter"
+   ]
+  },
+  {
+   "name": "Radar values frozen, counter correct",
+   "received": 300,
+   "sent": 413,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0
+   ],
+   "faults": [
+    "radar frozen"
+   ]
+  },
+  {
+   "name": "Radar blind, but sends correct messages",
+   "received": 300,
+   "sent": 413,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0
+   ],
+   "faults": [
+    "radar blind"
+   ]
+  },
+  {
+   "name": "Vehicle signals repeat old message",
+   "received": 300,
+   "sent": 413,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0
+   ],
+   "faults": [
+    "vehicle signals missing",
+    "wrong counter"
+   ]
+  },
+  {
+   "name": "Real drive scene-0061",
+   "received": 1450,
+   "sent": 1925,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0
+   ],
+   "faults": []
+  },
+  {
+   "name": "Real drive scene-1077",
+   "received": 1529,
+   "sent": 2009,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0
+   ],
+   "faults": []
+  },
+  {
+   "name": "Real drive scene-1094",
+   "received": 1494,
+   "sent": 1963,
+   "different": 0,
+   "latest_us": 100,
+   "decisions": [
+    0
+   ],
+   "faults": []
+  }
+ ],
+ "sent": 22370,
+ "different": 0,
+ "latest_us": 100,
+ "diagnostics": {
+  "answers": [
+   "07590209d0018709",
+   "0154000000000000",
+   "0359020900000000",
+   "101262f189627261",
+   "216b652d67756172",
+   "226420312e300000"
+  ]
+ },
+ "tuning": {
+  "messages": 203,
+  "different": 0,
+  "braked": true
+ },
+ "watchdog": {
+  "longest_silence_ms": 59.7,
+  "text": [
+   "brake-guard started, restarts: 0",
+   "brake-guard started, restarts: 1"
+  ]
+ }
+}

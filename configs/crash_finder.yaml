@@ -1,0 +1,12 @@
+# What may go wrong, and how far we search. "normal" is today's assumption,
+# "very_bad" is a value we would call a serious problem. Distance 1.0 = one parameter fully very bad.
+base: {name: "Stopped car, 50 km/h", kind: must_avoid, ego_kmh: 50, lead_kmh: 0, gap_m: 60}
+seeds: 3
+parameters:
+  - {name: gap_offset_m,   group: sensors, unit: "m",    normal: 0.0,  very_bad: 5.0, text: "Radar reports the car too far away by"}
+  - {name: closing_scale,  group: sensors, unit: "x",    normal: 1.0,  very_bad: 0.6, text: "Radar reports the closing speed too low, factor"}
+  - {name: gap_sigma,      group: sensors, unit: "m",    normal: 0.25, very_bad: 3.0, text: "Random error of the radar distance"}
+  - {name: latency_ms,     group: sensors, unit: "ms",   normal: 50,   very_bad: 500, text: "Delay of the sensor messages"}
+  - {name: lost_share,     group: sensors, unit: "",     normal: 0.0,  very_bad: 0.8, text: "Share of radar messages that are lost"}
+  - {name: max_decel,      group: vehicle, unit: "m/s2", normal: 9.0,  very_bad: 3.0, text: "Braking the road allows"}
+  - {name: brake_delay_ms, group: vehicle, unit: "ms",   normal: 100,  very_bad: 800, text: "Time until the brakes react"}

@@ -1,0 +1,43 @@
+VERSION "1.0"
+
+NS_ :
+
+BS_:
+
+BU_: VEHICLE RADAR CAMERA AEB
+
+BO_ 256 EGO_MOTION: 8 VEHICLE
+ SG_ Speed : 0|16@1+ (0.01,0) [0|655.35] "m/s" AEB
+ SG_ Acceleration : 16|16@1- (0.01,0) [-327.68|327.67] "m/s2" AEB
+ SG_ RoadGrip : 32|8@1+ (0.1,0) [0|25.5] "m/s2" AEB
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" AEB
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" AEB
+
+BO_ 512 RADAR_TARGET: 8 RADAR
+ SG_ Gap : 0|16@1+ (0.01,0) [0|655.35] "m" AEB
+ SG_ ClosingSpeed : 16|16@1- (0.01,0) [-327.68|327.67] "m/s" AEB
+ SG_ TargetValid : 32|1@1+ (1,0) [0|1] "" AEB
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" AEB
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" AEB
+
+BO_ 528 CAMERA_TARGET: 8 CAMERA
+ SG_ VehicleAhead : 0|1@1+ (1,0) [0|1] "" AEB
+ SG_ Distance : 8|8@1+ (1,0) [0|255] "m" AEB
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" AEB
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" AEB
+
+BO_ 768 AEB_STATUS: 8 AEB
+ SG_ Decision : 0|2@1+ (1,0) [0|2] "" VEHICLE
+ SG_ Mode : 2|2@1+ (1,0) [0|2] "" VEHICLE
+ SG_ Faults : 8|8@1+ (1,0) [0|255] "" VEHICLE
+ SG_ BrakeRequest : 16|16@1+ (0.01,0) [0|655.35] "m/s2" VEHICLE
+ SG_ TimeToCollision : 32|16@1+ (0.01,0) [0|655.35] "s" VEHICLE
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" VEHICLE
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" VEHICLE
+
+CM_ SG_ 256 RoadGrip "Hardest braking the road allows, estimated by another system. 0 means unknown.";
+CM_ SG_ 512 ClosingSpeed "Positive means the distance is getting smaller.";
+CM_ SG_ 528 Distance "Rough distance to the nearest vehicle that the camera sees in our path. 0 means none.";
+CM_ SG_ 768 TimeToCollision "655.35 means no target or not closing.";
+VAL_ 768 Decision 0 "NONE" 1 "WARN" 2 "BRAKE" ;
+VAL_ 768 Mode 0 "OFF" 1 "WARN_ONLY" 2 "FULL" ;

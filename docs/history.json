@@ -1,0 +1,31 @@
+{
+ "note": "Measured results of earlier versions, kept because the code has changed since then. Newer values are in the other files.",
+ "what_if_prevented": [
+  {
+   "version": "First version",
+   "commit": "52337c5",
+   "all": 409,
+   "crossing": 8
+  },
+  {
+   "version": "With junction prediction",
+   "commit": "52337c5",
+   "all": 446,
+   "crossing": 40
+  },
+  {
+   "version": "After the crash finder",
+   "commit": "a67a70d",
+   "all": 461,
+   "crossing": 50
+  }
+ ],
+ "false_brakings_first_version": 11,
+ "speed_error_that_caused_a_crash_percent": 8,
+ "bugs_noticed_first_time": [
+  600,
+  848
+ ],
+ "misra_first_run": 312,
+ "misra_brackets": 140
+}

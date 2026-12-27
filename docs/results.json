@@ -1,0 +1,2800 @@
+{
+ "created": "2026-12-26",
+ "limits": {
+  "brake_threshold": 6.0,
+  "max_brake": 9.0,
+  "brake_delay_s": 0.25,
+  "warn_lead_s": 1.1,
+  "standstill_gap_m": 1.0,
+  "min_ego_speed": 2.0,
+  "min_closing": 1.0,
+  "blind_max_gap_m": 50.0,
+  "confirm_frames": 2,
+  "frozen_frames": 5,
+  "radar_timeout_ms": 250,
+  "camera_timeout_ms": 300,
+  "ego_timeout_ms": 100,
+  "warn_hold_ms": 500,
+  "fault_hold_ms": 1000,
+  "blind_ms": 500
+ },
+ "requirements": [
+  {
+   "id": "R1",
+   "text": "Warn at least 0.8 s before braking when there is enough time",
+   "measured": "shortest warning time 0.88 s",
+   "passed": true
+  },
+  {
+   "id": "R2",
+   "text": "Avoid the crash with a stopped or slower car up to 60 km/h",
+   "measured": "140 of 140 runs avoided",
+   "passed": true
+  },
+  {
+   "id": "R3",
+   "text": "Do not brake during normal driving",
+   "measured": "0 brakings in 84.5 real km, 0 in 60 simulated runs",
+   "passed": true
+  },
+  {
+   "id": "R4",
+   "text": "Missing messages: report and go to a safe mode within 400 ms",
+   "measured": "3 of 3 faults, slowest 270 ms",
+   "passed": true
+  },
+  {
+   "id": "R5",
+   "text": "Wrong checksum, frozen counter or frozen radar values: report and go to a safe mode within 400 ms",
+   "measured": "7 of 7 faults, slowest 290 ms",
+   "passed": true
+  },
+  {
+   "id": "R6",
+   "text": "Same input gives the same output",
+   "measured": "13 scenarios run twice, all output bytes compared",
+   "passed": true
+  },
+  {
+   "id": "R7",
+   "text": "Blind radar: report within 700 ms if the camera sees a vehicle up to 50 m ahead",
+   "measured": "1 of 1 faults, 540 ms",
+   "passed": true
+  }
+ ],
+ "scenarios": [
+  {
+   "name": "Stopped car, 20 km/h",
+   "kind": "must_avoid",
+   "runs": 20,
+   "avoided": 20,
+   "worst_impact_kmh": 0.0,
+   "impact_without_kmh": 20.0,
+   "closest_m": 1.456682222,
+   "braked": 20,
+   "warned": 20,
+   "shortest_warn_lead_s": 0.91,
+   "passed": true
+  },
+  {
+   "name": "Stopped car, 30 km/h",
+   "kind": "must_avoid",
+   "runs": 20,
+   "avoided": 20,
+   "worst_impact_kmh": 0.0,
+   "impact_without_kmh": 30.0,
+   "closest_m": 2.472913333,
+   "braked": 20,
+   "warned": 20,
+   "shortest_warn_lead_s": 0.91,
+   "passed": true
+  },
+  {
+   "name": "Stopped car, 40 km/h",
+   "kind": "must_avoid",
+   "runs": 20,
+   "avoided": 20,
+   "worst_impact_kmh": 0.0,
+   "impact_without_kmh": 40.0,
+   "closest_m": 3.798488889,
+   "braked": 20,
+   "warned": 20,
+   "shortest_warn_lead_s": 0.91,
+   "passed": true
+  },
+  {
+   "name": "Stopped car, 50 km/h",
+   "kind": "must_avoid",
+   "runs": 20,
+   "avoided": 20,
+   "worst_impact_kmh": 0.0,
+   "impact_without_kmh": 50.0,
+   "closest_m": 5.655631111,
+   "braked": 20,
+   "warned": 20,
+   "shortest_warn_lead_s": 0.94,
+   "passed": true
+  },
+  {
+   "name": "Stopped car, 60 km/h",
+   "kind": "must_avoid",
+   "runs": 20,
+   "avoided": 20,
+   "worst_impact_kmh": 0.0,
+   "impact_without_kmh": 60.0,
+   "closest_m": 7.710953333,
+   "braked": 20,
+   "warned": 20,
+   "shortest_warn_lead_s": 0.88,
+   "passed": true
+  },
+  {
+   "name": "Slower car, 50 behind 20 km/h",
+   "kind": "must_avoid",
+   "runs": 20,
+   "avoided": 20,
+   "worst_impact_kmh": 0.0,
+   "impact_without_kmh": 30.0,
+   "closest_m": 2.38958,
+   "braked": 20,
+   "warned": 20,
+   "shortest_warn_lead_s": 0.95,
+   "passed": true
+  },
+  {
+   "name": "Slower car, 60 behind 20 km/h",
+   "kind": "must_avoid",
+   "runs": 20,
+   "avoided": 20,
+   "worst_impact_kmh": 0.0,
+   "impact_without_kmh": 40.0,
+   "closest_m": 3.798488889,
+   "braked": 20,
+   "warned": 20,
+   "shortest_warn_lead_s": 0.91,
+   "passed": true
+  },
+  {
+   "name": "Car ahead brakes at 6 m/s2, 40 m gap",
+   "kind": "hard",
+   "runs": 20,
+   "avoided": 20,
+   "worst_impact_kmh": 0.0,
+   "impact_without_kmh": 50.0,
+   "closest_m": 5.689142222,
+   "braked": 20,
+   "warned": 20,
+   "shortest_warn_lead_s": 0.44,
+   "passed": true
+  },
+  {
+   "name": "Car ahead brakes at 6 m/s2, 12 m gap",
+   "kind": "hard",
+   "runs": 20,
+   "avoided": 0,
+   "worst_impact_kmh": 27.1368,
+   "impact_without_kmh": 43.416,
+   "closest_m": 0.0,
+   "braked": 20,
+   "warned": 20,
+   "shortest_warn_lead_s": 0.23,
+   "passed": true
+  },
+  {
+   "name": "Stopped car appears late, 50 km/h, 15 m",
+   "kind": "hard",
+   "runs": 20,
+   "avoided": 0,
+   "worst_impact_kmh": 10.0688,
+   "impact_without_kmh": 50.0,
+   "closest_m": 0.0,
+   "braked": 20,
+   "warned": 0,
+   "shortest_warn_lead_s": -1.0,
+   "passed": true
+  },
+  {
+   "name": "Normal following, 15 m gap",
+   "kind": "must_ignore",
+   "runs": 20,
+   "avoided": 20,
+   "worst_impact_kmh": 0.0,
+   "impact_without_kmh": 0.0,
+   "closest_m": 15.0,
+   "braked": 0,
+   "warned": 0,
+   "shortest_warn_lead_s": null,
+   "passed": true
+  },
+  {
+   "name": "Driver stops normally behind a car",
+   "kind": "must_ignore",
+   "runs": 20,
+   "avoided": 20,
+   "worst_impact_kmh": 0.0,
+   "impact_without_kmh": 0.0,
+   "closest_m": 2.928475556,
+   "braked": 0,
+   "warned": 0,
+   "shortest_warn_lead_s": null,
+   "passed": true
+  },
+  {
+   "name": "Both cars brake gently",
+   "kind": "must_ignore",
+   "runs": 20,
+   "avoided": 20,
+   "worst_impact_kmh": 0.0,
+   "impact_without_kmh": 0.0,
+   "closest_m": 12.957631111,
+   "braked": 0,
+   "warned": 0,
+   "shortest_warn_lead_s": null,
+   "passed": true
+  }
+ ],
+ "faults": [
+  {
+   "name": "Radar silent",
+   "fault": "radar missing",
+   "found_ms": 240,
+   "mode": 0,
+   "mode_ms": 240,
+   "false_brake": false,
+   "passed": true
+  },
+  {
+   "name": "Camera silent",
+   "fault": "camera missing",
+   "found_ms": 270,
+   "mode": 1,
+   "mode_ms": 270,
+   "false_brake": false,
+   "passed": true
+  },
+  {
+   "name": "Vehicle signals silent",
+   "fault": "vehicle signals missing",
+   "found_ms": 90,
+   "mode": 0,
+   "mode_ms": 90,
+   "false_brake": false,
+   "passed": true
+  },
+  {
+   "name": "Radar checksum wrong",
+   "fault": "wrong checksum",
+   "found_ms": 60,
+   "mode": 0,
+   "mode_ms": 240,
+   "false_brake": false,
+   "passed": true
+  },
+  {
+   "name": "Camera checksum wrong",
+   "fault": "wrong checksum",
+   "found_ms": 40,
+   "mode": 1,
+   "mode_ms": 270,
+   "false_brake": false,
+   "passed": true
+  },
+  {
+   "name": "Vehicle signals checksum wrong",
+   "fault": "wrong checksum",
+   "found_ms": 0,
+   "mode": 0,
+   "mode_ms": 90,
+   "false_brake": false,
+   "passed": true
+  },
+  {
+   "name": "Radar repeats old message",
+   "fault": "wrong counter",
+   "found_ms": 60,
+   "mode": 0,
+   "mode_ms": 240,
+   "false_brake": false,
+   "passed": true
+  },
+  {
+   "name": "Camera repeats old message",
+   "fault": "wrong counter",
+   "found_ms": 40,
+   "mode": 1,
+   "mode_ms": 270,
+   "false_brake": false,
+   "passed": true
+  },
+  {
+   "name": "Radar values frozen, counter correct",
+   "fault": "radar frozen",
+   "found_ms": 290,
+   "mode": 0,
+   "mode_ms": 290,
+   "false_brake": false,
+   "passed": true
+  },
+  {
+   "name": "Radar blind, but sends correct messages",
+   "fault": "radar blind",
+   "found_ms": 540,
+   "mode": 0,
+   "mode_ms": 540,
+   "false_brake": false,
+   "passed": true
+  },
+  {
+   "name": "Vehicle signals repeat old message",
+   "fault": "wrong counter",
+   "found_ms": 0,
+   "mode": 0,
+   "mode_ms": 90,
+   "false_brake": false,
+   "passed": true
+  }
+ ],
+ "blind_radar": {
+  "name": "Stopped car, 50 km/h",
+  "impact_kmh": 50.0,
+  "reported_ms": 3460,
+  "before_crash_s": 3.02
+ },
+ "real": {
+  "all": {
+   "scenes": 850,
+   "hours": 4.614969227,
+   "km": 84.534753436,
+   "warnings": 38,
+   "brakings": 0,
+   "false_faults": 0,
+   "scenes_ttc_below_2s": 44,
+   "with_people": [
+    55,
+    0
+   ],
+   "wrong_grip": {
+    "6.0": [
+     62,
+     0
+    ],
+    "3.0": [
+     133,
+     33
+    ]
+   },
+   "sweep": {
+    "3.0": [
+     75,
+     7
+    ],
+    "4.0": [
+     62,
+     0
+    ],
+    "5.0": [
+     49,
+     0
+    ],
+    "6.0": [
+     38,
+     0
+    ],
+    "7.0": [
+     33,
+     0
+    ],
+    "8.0": [
+     30,
+     0
+    ]
+   }
+  },
+  "training": {
+   "scenes": 700,
+   "hours": 3.801356071,
+   "km": 69.014592967,
+   "warnings": 31,
+   "brakings": 0,
+   "false_faults": 0,
+   "scenes_ttc_below_2s": 35,
+   "with_people": [
+    45,
+    0
+   ],
+   "wrong_grip": {
+    "6.0": [
+     50,
+     0
+    ],
+    "3.0": [
+     116,
+     27
+    ]
+   },
+   "sweep": {
+    "3.0": [
+     63,
+     7
+    ],
+    "4.0": [
+     50,
+     0
+    ],
+    "5.0": [
+     39,
+     0
+    ],
+    "6.0": [
+     31,
+     0
+    ],
+    "7.0": [
+     27,
+     0
+    ],
+    "8.0": [
+     24,
+     0
+    ]
+   }
+  },
+  "validation": {
+   "scenes": 150,
+   "hours": 0.813613155,
+   "km": 15.520160469,
+   "warnings": 7,
+   "brakings": 0,
+   "false_faults": 0,
+   "scenes_ttc_below_2s": 9,
+   "with_people": [
+    10,
+    0
+   ],
+   "wrong_grip": {
+    "6.0": [
+     12,
+     0
+    ],
+    "3.0": [
+     17,
+     6
+    ]
+   },
+   "sweep": {
+    "3.0": [
+     12,
+     0
+    ],
+    "4.0": [
+     12,
+     0
+    ],
+    "5.0": [
+     10,
+     0
+    ],
+    "6.0": [
+     7,
+     0
+    ],
+    "7.0": [
+     6,
+     0
+    ],
+    "8.0": [
+     6,
+     0
+    ]
+   }
+  },
+  "people_events": [
+   {
+    "scene": "scene-0003",
+    "decision": "WARN",
+    "start_s": 16.46,
+    "duration_s": 0.94,
+    "ego_kmh": 13.302810494,
+    "gap_m": 7.476804203,
+    "closing_kmh": 15.89740831,
+    "lead": 1000021
+   },
+   {
+    "scene": "scene-0011",
+    "decision": "WARN",
+    "start_s": 5.57,
+    "duration_s": 0.57,
+    "ego_kmh": 14.714727899,
+    "gap_m": 8.237928795,
+    "closing_kmh": 14.900352173,
+    "lead": 173
+   },
+   {
+    "scene": "scene-0026",
+    "decision": "WARN",
+    "start_s": 18.53,
+    "duration_s": 0.54,
+    "ego_kmh": 11.315597671,
+    "gap_m": 5.760576023,
+    "closing_kmh": 11.198134499,
+    "lead": 387
+   },
+   {
+    "scene": "scene-0031",
+    "decision": "WARN",
+    "start_s": 4.4,
+    "duration_s": 0.87,
+    "ego_kmh": 24.04290815,
+    "gap_m": 15.486619747,
+    "closing_kmh": 28.014117283,
+    "lead": 1000831
+   },
+   {
+    "scene": "scene-0054",
+    "decision": "WARN",
+    "start_s": 4.15,
+    "duration_s": 2.0,
+    "ego_kmh": 26.080133494,
+    "gap_m": 13.666442412,
+    "closing_kmh": 26.201648851,
+    "lead": 989
+   },
+   {
+    "scene": "scene-0054",
+    "decision": "WARN",
+    "start_s": 7.77,
+    "duration_s": 0.64,
+    "ego_kmh": 30.409612801,
+    "gap_m": 16.432446203,
+    "closing_kmh": 30.985854731,
+    "lead": 992
+   },
+   {
+    "scene": "scene-0068",
+    "decision": "WARN",
+    "start_s": 18.18,
+    "duration_s": 0.88,
+    "ego_kmh": 21.281833469,
+    "gap_m": 11.232078775,
+    "closing_kmh": 21.281833469,
+    "lead": 1623
+   },
+   {
+    "scene": "scene-0099",
+    "decision": "WARN",
+    "start_s": 8.93,
+    "duration_s": 0.7,
+    "ego_kmh": 21.239848576,
+    "gap_m": 10.413028147,
+    "closing_kmh": 21.166817519,
+    "lead": 2486
+   },
+   {
+    "scene": "scene-0109",
+    "decision": "WARN",
+    "start_s": 15.94,
+    "duration_s": 0.78,
+    "ego_kmh": 24.428645979,
+    "gap_m": 14.983103175,
+    "closing_kmh": 27.473151604,
+    "lead": 1001703
+   },
+   {
+    "scene": "scene-0122",
+    "decision": "WARN",
+    "start_s": 6.23,
+    "duration_s": 1.14,
+    "ego_kmh": 22.026066445,
+    "gap_m": 11.013033222,
+    "closing_kmh": 22.026066445,
+    "lead": 3211
+   },
+   {
+    "scene": "scene-0127",
+    "decision": "WARN",
+    "start_s": 5.92,
+    "duration_s": 0.71,
+    "ego_kmh": 14.27163965,
+    "gap_m": 6.73938539,
+    "closing_kmh": 14.27163965,
+    "lead": 3369
+   },
+   {
+    "scene": "scene-0127",
+    "decision": "WARN",
+    "start_s": 7.09,
+    "duration_s": 1.22,
+    "ego_kmh": 15.42959942,
+    "gap_m": 6.048698439,
+    "closing_kmh": 12.470490566,
+    "lead": 1001824
+   },
+   {
+    "scene": "scene-0129",
+    "decision": "WARN",
+    "start_s": 1.91,
+    "duration_s": 0.79,
+    "ego_kmh": 22.089566398,
+    "gap_m": 11.376949819,
+    "closing_kmh": 22.065848872,
+    "lead": 3519
+   },
+   {
+    "scene": "scene-0135",
+    "decision": "WARN",
+    "start_s": 6.15,
+    "duration_s": 0.63,
+    "ego_kmh": 27.191414439,
+    "gap_m": 15.861658423,
+    "closing_kmh": 27.191414439,
+    "lead": 1001909
+   },
+   {
+    "scene": "scene-0171",
+    "decision": "WARN",
+    "start_s": 18.74,
+    "duration_s": 0.69,
+    "ego_kmh": 32.567560264,
+    "gap_m": 18.578276826,
+    "closing_kmh": 32.626517359,
+    "lead": 4853
+   },
+   {
+    "scene": "scene-0178",
+    "decision": "WARN",
+    "start_s": 0.74,
+    "duration_s": 0.63,
+    "ego_kmh": 16.992943463,
+    "gap_m": 8.968497939,
+    "closing_kmh": 16.992943463,
+    "lead": 5141
+   },
+   {
+    "scene": "scene-0196",
+    "decision": "WARN",
+    "start_s": 3.69,
+    "duration_s": 0.72,
+    "ego_kmh": 25.009175053,
+    "gap_m": 12.865042191,
+    "closing_kmh": 28.404058173,
+    "lead": 5465
+   },
+   {
+    "scene": "scene-0204",
+    "decision": "WARN",
+    "start_s": 17.55,
+    "duration_s": 1.07,
+    "ego_kmh": 22.292612759,
+    "gap_m": 11.765545623,
+    "closing_kmh": 22.292612759,
+    "lead": 5844
+   },
+   {
+    "scene": "scene-0375",
+    "decision": "WARN",
+    "start_s": 9.61,
+    "duration_s": 0.79,
+    "ego_kmh": 21.556923078,
+    "gap_m": 12.494995202,
+    "closing_kmh": 21.556884443,
+    "lead": 11787
+   },
+   {
+    "scene": "scene-0398",
+    "decision": "WARN",
+    "start_s": 10.72,
+    "duration_s": 1.92,
+    "ego_kmh": 25.076339315,
+    "gap_m": 13.399032699,
+    "closing_kmh": 25.076339315,
+    "lead": 13009
+   },
+   {
+    "scene": "scene-0407",
+    "decision": "WARN",
+    "start_s": 11.86,
+    "duration_s": 0.92,
+    "ego_kmh": 24.932688565,
+    "gap_m": 13.158918965,
+    "closing_kmh": 24.932688565,
+    "lead": 13294
+   },
+   {
+    "scene": "scene-0423",
+    "decision": "WARN",
+    "start_s": 9.31,
+    "duration_s": 1.16,
+    "ego_kmh": 13.428855277,
+    "gap_m": 6.714427639,
+    "closing_kmh": 13.428855277,
+    "lead": 1006123
+   },
+   {
+    "scene": "scene-0428",
+    "decision": "WARN",
+    "start_s": 9.11,
+    "duration_s": 0.57,
+    "ego_kmh": 19.785124185,
+    "gap_m": 11.63308999,
+    "closing_kmh": 20.856466203,
+    "lead": 13728
+   },
+   {
+    "scene": "scene-0500",
+    "decision": "WARN",
+    "start_s": 7.52,
+    "duration_s": 1.44,
+    "ego_kmh": 21.086431072,
+    "gap_m": 10.543215536,
+    "closing_kmh": 21.086431072,
+    "lead": 16759
+   },
+   {
+    "scene": "scene-0501",
+    "decision": "WARN",
+    "start_s": 9.73,
+    "duration_s": 1.0,
+    "ego_kmh": 13.195424766,
+    "gap_m": 6.409685103,
+    "closing_kmh": 13.196001068,
+    "lead": 1006801
+   },
+   {
+    "scene": "scene-0525",
+    "decision": "WARN",
+    "start_s": 3.28,
+    "duration_s": 1.95,
+    "ego_kmh": 12.287512384,
+    "gap_m": 6.1279506,
+    "closing_kmh": 12.148418726,
+    "lead": 18394
+   },
+   {
+    "scene": "scene-0536",
+    "decision": "WARN",
+    "start_s": 14.06,
+    "duration_s": 1.15,
+    "ego_kmh": 14.839565633,
+    "gap_m": 9.732110697,
+    "closing_kmh": 19.084315879,
+    "lead": 1007195
+   },
+   {
+    "scene": "scene-0566",
+    "decision": "WARN",
+    "start_s": 5.23,
+    "duration_s": 2.0,
+    "ego_kmh": 11.585225131,
+    "gap_m": 5.085858187,
+    "closing_kmh": 11.623175944,
+    "lead": 20242
+   },
+   {
+    "scene": "scene-0566",
+    "decision": "WARN",
+    "start_s": 12.23,
+    "duration_s": 1.17,
+    "ego_kmh": 23.924066815,
+    "gap_m": 12.626590819,
+    "closing_kmh": 23.924066815,
+    "lead": 20316
+   },
+   {
+    "scene": "scene-0572",
+    "decision": "WARN",
+    "start_s": 13.51,
+    "duration_s": 0.79,
+    "ego_kmh": 22.70217525,
+    "gap_m": 11.981703604,
+    "closing_kmh": 22.70217525,
+    "lead": 20566
+   },
+   {
+    "scene": "scene-0717",
+    "decision": "WARN",
+    "start_s": 14.71,
+    "duration_s": 0.62,
+    "ego_kmh": 7.306679334,
+    "gap_m": 5.438334663,
+    "closing_kmh": 11.053099677,
+    "lead": 1008659
+   },
+   {
+    "scene": "scene-0737",
+    "decision": "WARN",
+    "start_s": 2.78,
+    "duration_s": 1.08,
+    "ego_kmh": 13.989472765,
+    "gap_m": 6.876848207,
+    "closing_kmh": 13.912691986,
+    "lead": 26607
+   },
+   {
+    "scene": "scene-0740",
+    "decision": "WARN",
+    "start_s": 2.55,
+    "duration_s": 2.31,
+    "ego_kmh": 12.094160252,
+    "gap_m": 5.671986099,
+    "closing_kmh": 12.04977053,
+    "lead": 26833
+   },
+   {
+    "scene": "scene-0760",
+    "decision": "WARN",
+    "start_s": 13.19,
+    "duration_s": 1.22,
+    "ego_kmh": 8.566749488,
+    "gap_m": 4.521340007,
+    "closing_kmh": 8.566749488,
+    "lead": 27474
+   },
+   {
+    "scene": "scene-0891",
+    "decision": "WARN",
+    "start_s": 3.47,
+    "duration_s": 0.79,
+    "ego_kmh": 8.799134009,
+    "gap_m": 6.263023944,
+    "closing_kmh": 13.246754843,
+    "lead": 1009698
+   },
+   {
+    "scene": "scene-0896",
+    "decision": "WARN",
+    "start_s": 7.55,
+    "duration_s": 1.62,
+    "ego_kmh": 16.809301921,
+    "gap_m": 8.283584829,
+    "closing_kmh": 16.734597728,
+    "lead": 31176
+   },
+   {
+    "scene": "scene-0900",
+    "decision": "WARN",
+    "start_s": 17.84,
+    "duration_s": 0.94,
+    "ego_kmh": 18.273146994,
+    "gap_m": 9.402642265,
+    "closing_kmh": 18.334547479,
+    "lead": 31389
+   },
+   {
+    "scene": "scene-0915",
+    "decision": "WARN",
+    "start_s": 1.36,
+    "duration_s": 1.77,
+    "ego_kmh": 15.197968977,
+    "gap_m": 7.253857291,
+    "closing_kmh": 14.956559978,
+    "lead": 32439
+   },
+   {
+    "scene": "scene-0916",
+    "decision": "WARN",
+    "start_s": 8.5,
+    "duration_s": 1.62,
+    "ego_kmh": 14.745449393,
+    "gap_m": 6.998957963,
+    "closing_kmh": 14.708322461,
+    "lead": 32567
+   },
+   {
+    "scene": "scene-0917",
+    "decision": "WARN",
+    "start_s": 17.89,
+    "duration_s": 0.72,
+    "ego_kmh": 13.5310423,
+    "gap_m": 7.141383436,
+    "closing_kmh": 13.5310423,
+    "lead": 1009965
+   },
+   {
+    "scene": "scene-0921",
+    "decision": "WARN",
+    "start_s": 18.15,
+    "duration_s": 1.77,
+    "ego_kmh": 12.044191553,
+    "gap_m": 5.881580855,
+    "closing_kmh": 11.707933197,
+    "lead": 32626
+   },
+   {
+    "scene": "scene-0926",
+    "decision": "WARN",
+    "start_s": 3.84,
+    "duration_s": 1.47,
+    "ego_kmh": 11.373217858,
+    "gap_m": 5.869638279,
+    "closing_kmh": 11.72113017,
+    "lead": 32729
+   },
+   {
+    "scene": "scene-0928",
+    "decision": "WARN",
+    "start_s": 11.15,
+    "duration_s": 1.09,
+    "ego_kmh": 11.907977915,
+    "gap_m": 5.965983396,
+    "closing_kmh": 12.237643138,
+    "lead": 32796
+   },
+   {
+    "scene": "scene-0961",
+    "decision": "WARN",
+    "start_s": 3.89,
+    "duration_s": 0.57,
+    "ego_kmh": 23.452540632,
+    "gap_m": 23.358944174,
+    "closing_kmh": 23.315646533,
+    "lead": 1010292
+   },
+   {
+    "scene": "scene-0972",
+    "decision": "WARN",
+    "start_s": 15.53,
+    "duration_s": 0.63,
+    "ego_kmh": 25.200627713,
+    "gap_m": 14.036003239,
+    "closing_kmh": 25.298888882,
+    "lead": 33368
+   },
+   {
+    "scene": "scene-1015",
+    "decision": "WARN",
+    "start_s": 2.5,
+    "duration_s": 0.56,
+    "ego_kmh": 26.314935756,
+    "gap_m": NaN,
+    "closing_kmh": NaN,
+    "lead": -1
+   },
+   {
+    "scene": "scene-1056",
+    "decision": "WARN",
+    "start_s": 18.09,
+    "duration_s": 0.86,
+    "ego_kmh": 36.221685436,
+    "gap_m": 22.135474433,
+    "closing_kmh": 36.221685436,
+    "lead": 34628
+   },
+   {
+    "scene": "scene-1058",
+    "decision": "WARN",
+    "start_s": 11.37,
+    "duration_s": 0.79,
+    "ego_kmh": 31.963431845,
+    "gap_m": 16.869589029,
+    "closing_kmh": 31.963431845,
+    "lead": 1011046
+   },
+   {
+    "scene": "scene-1086",
+    "decision": "WARN",
+    "start_s": 6.77,
+    "duration_s": 1.02,
+    "ego_kmh": 21.502338945,
+    "gap_m": 13.940174992,
+    "closing_kmh": 26.925310948,
+    "lead": 1011183
+   },
+   {
+    "scene": "scene-1087",
+    "decision": "WARN",
+    "start_s": 18.65,
+    "duration_s": 0.91,
+    "ego_kmh": 26.903236212,
+    "gap_m": 14.867019255,
+    "closing_kmh": 26.868280838,
+    "lead": 35345
+   },
+   {
+    "scene": "scene-1091",
+    "decision": "WARN",
+    "start_s": 7.21,
+    "duration_s": 1.24,
+    "ego_kmh": 17.400209614,
+    "gap_m": 10.384678389,
+    "closing_kmh": 22.016461988,
+    "lead": 1011203
+   },
+   {
+    "scene": "scene-1092",
+    "decision": "WARN",
+    "start_s": 10.68,
+    "duration_s": 0.71,
+    "ego_kmh": 27.591522834,
+    "gap_m": 18.703386575,
+    "closing_kmh": 32.387590629,
+    "lead": 1011236
+   },
+   {
+    "scene": "scene-1101",
+    "decision": "WARN",
+    "start_s": 6.76,
+    "duration_s": 0.64,
+    "ego_kmh": 19.730603849,
+    "gap_m": 10.121774658,
+    "closing_kmh": 19.834874209,
+    "lead": 35589
+   },
+   {
+    "scene": "scene-1108",
+    "decision": "WARN",
+    "start_s": 10.48,
+    "duration_s": 1.23,
+    "ego_kmh": 8.918920244,
+    "gap_m": 3.775749818,
+    "closing_kmh": 7.931241067,
+    "lead": 35754
+   },
+   {
+    "scene": "scene-1109",
+    "decision": "WARN",
+    "start_s": 14.87,
+    "duration_s": 1.09,
+    "ego_kmh": 9.847904197,
+    "gap_m": 2.889073752,
+    "closing_kmh": 5.651003894,
+    "lead": 35788
+   }
+  ],
+  "events": [
+   {
+    "scene": "scene-0011",
+    "decision": "WARN",
+    "start_s": 5.57,
+    "duration_s": 0.57,
+    "ego_kmh": 14.714727899,
+    "gap_m": 8.235813399,
+    "closing_kmh": 14.900349892,
+    "lead": 173
+   },
+   {
+    "scene": "scene-0054",
+    "decision": "WARN",
+    "start_s": 4.15,
+    "duration_s": 2.0,
+    "ego_kmh": 26.080133494,
+    "gap_m": 13.66503409,
+    "closing_kmh": 26.205760597,
+    "lead": 989
+   },
+   {
+    "scene": "scene-0054",
+    "decision": "WARN",
+    "start_s": 7.77,
+    "duration_s": 0.64,
+    "ego_kmh": 30.409612801,
+    "gap_m": 16.429226772,
+    "closing_kmh": 30.983233385,
+    "lead": 992
+   },
+   {
+    "scene": "scene-0068",
+    "decision": "WARN",
+    "start_s": 18.18,
+    "duration_s": 0.88,
+    "ego_kmh": 21.281833469,
+    "gap_m": 11.232078775,
+    "closing_kmh": 21.281833469,
+    "lead": 1623
+   },
+   {
+    "scene": "scene-0099",
+    "decision": "WARN",
+    "start_s": 8.93,
+    "duration_s": 0.7,
+    "ego_kmh": 21.239848576,
+    "gap_m": 10.412962808,
+    "closing_kmh": 21.153820271,
+    "lead": 2486
+   },
+   {
+    "scene": "scene-0122",
+    "decision": "WARN",
+    "start_s": 6.23,
+    "duration_s": 1.14,
+    "ego_kmh": 22.026066445,
+    "gap_m": 11.013033222,
+    "closing_kmh": 22.026066445,
+    "lead": 3211
+   },
+   {
+    "scene": "scene-0127",
+    "decision": "WARN",
+    "start_s": 5.92,
+    "duration_s": 0.71,
+    "ego_kmh": 14.27163965,
+    "gap_m": 6.73938539,
+    "closing_kmh": 14.27163965,
+    "lead": 3369
+   },
+   {
+    "scene": "scene-0129",
+    "decision": "WARN",
+    "start_s": 1.91,
+    "duration_s": 0.79,
+    "ego_kmh": 22.089566398,
+    "gap_m": 11.374961856,
+    "closing_kmh": 22.065851014,
+    "lead": 3519
+   },
+   {
+    "scene": "scene-0171",
+    "decision": "WARN",
+    "start_s": 18.74,
+    "duration_s": 0.69,
+    "ego_kmh": 32.567560264,
+    "gap_m": 18.575819446,
+    "closing_kmh": 32.626754829,
+    "lead": 4853
+   },
+   {
+    "scene": "scene-0178",
+    "decision": "WARN",
+    "start_s": 0.74,
+    "duration_s": 0.63,
+    "ego_kmh": 16.992943463,
+    "gap_m": 8.968497939,
+    "closing_kmh": 16.992943463,
+    "lead": 5141
+   },
+   {
+    "scene": "scene-0196",
+    "decision": "WARN",
+    "start_s": 3.69,
+    "duration_s": 0.72,
+    "ego_kmh": 25.009175053,
+    "gap_m": 12.882145263,
+    "closing_kmh": 28.438168702,
+    "lead": 5465
+   },
+   {
+    "scene": "scene-0204",
+    "decision": "WARN",
+    "start_s": 17.55,
+    "duration_s": 1.07,
+    "ego_kmh": 22.292612759,
+    "gap_m": 11.765545623,
+    "closing_kmh": 22.292612759,
+    "lead": 5844
+   },
+   {
+    "scene": "scene-0375",
+    "decision": "WARN",
+    "start_s": 9.61,
+    "duration_s": 0.79,
+    "ego_kmh": 21.556923078,
+    "gap_m": 12.492995202,
+    "closing_kmh": 21.556880485,
+    "lead": 11787
+   },
+   {
+    "scene": "scene-0398",
+    "decision": "WARN",
+    "start_s": 10.72,
+    "duration_s": 1.92,
+    "ego_kmh": 25.076339315,
+    "gap_m": 13.397032699,
+    "closing_kmh": 25.076339315,
+    "lead": 13009
+   },
+   {
+    "scene": "scene-0407",
+    "decision": "WARN",
+    "start_s": 11.86,
+    "duration_s": 0.92,
+    "ego_kmh": 24.932688565,
+    "gap_m": 13.158918965,
+    "closing_kmh": 24.932688565,
+    "lead": 13294
+   },
+   {
+    "scene": "scene-0428",
+    "decision": "WARN",
+    "start_s": 9.11,
+    "duration_s": 0.57,
+    "ego_kmh": 19.785124185,
+    "gap_m": 11.627365417,
+    "closing_kmh": 20.857763819,
+    "lead": 13728
+   },
+   {
+    "scene": "scene-0500",
+    "decision": "WARN",
+    "start_s": 7.52,
+    "duration_s": 1.44,
+    "ego_kmh": 21.086431072,
+    "gap_m": 10.543215536,
+    "closing_kmh": 21.086431072,
+    "lead": 16759
+   },
+   {
+    "scene": "scene-0525",
+    "decision": "WARN",
+    "start_s": 3.28,
+    "duration_s": 1.95,
+    "ego_kmh": 12.287512384,
+    "gap_m": 6.12552278,
+    "closing_kmh": 12.148143999,
+    "lead": 18394
+   },
+   {
+    "scene": "scene-0566",
+    "decision": "WARN",
+    "start_s": 5.23,
+    "duration_s": 2.0,
+    "ego_kmh": 11.585225131,
+    "gap_m": 5.083858187,
+    "closing_kmh": 11.622520102,
+    "lead": 20242
+   },
+   {
+    "scene": "scene-0566",
+    "decision": "WARN",
+    "start_s": 12.23,
+    "duration_s": 1.17,
+    "ego_kmh": 23.924066815,
+    "gap_m": 12.626590819,
+    "closing_kmh": 23.924066815,
+    "lead": 20316
+   },
+   {
+    "scene": "scene-0572",
+    "decision": "WARN",
+    "start_s": 13.51,
+    "duration_s": 0.79,
+    "ego_kmh": 22.70217525,
+    "gap_m": 11.981703604,
+    "closing_kmh": 22.70217525,
+    "lead": 20566
+   },
+   {
+    "scene": "scene-0737",
+    "decision": "WARN",
+    "start_s": 2.78,
+    "duration_s": 1.08,
+    "ego_kmh": 13.989472765,
+    "gap_m": 6.873979125,
+    "closing_kmh": 13.912708738,
+    "lead": 26607
+   },
+   {
+    "scene": "scene-0740",
+    "decision": "WARN",
+    "start_s": 2.55,
+    "duration_s": 2.31,
+    "ego_kmh": 12.094160252,
+    "gap_m": 5.670322473,
+    "closing_kmh": 12.050763904,
+    "lead": 26833
+   },
+   {
+    "scene": "scene-0760",
+    "decision": "WARN",
+    "start_s": 13.19,
+    "duration_s": 1.22,
+    "ego_kmh": 8.566749488,
+    "gap_m": 4.521340007,
+    "closing_kmh": 8.566749488,
+    "lead": 27474
+   },
+   {
+    "scene": "scene-0896",
+    "decision": "WARN",
+    "start_s": 7.55,
+    "duration_s": 1.62,
+    "ego_kmh": 16.809301921,
+    "gap_m": 8.281095258,
+    "closing_kmh": 16.73204997,
+    "lead": 31176
+   },
+   {
+    "scene": "scene-0900",
+    "decision": "WARN",
+    "start_s": 17.84,
+    "duration_s": 0.94,
+    "ego_kmh": 18.273146994,
+    "gap_m": 9.400642265,
+    "closing_kmh": 18.33458069,
+    "lead": 31389
+   },
+   {
+    "scene": "scene-0915",
+    "decision": "WARN",
+    "start_s": 1.36,
+    "duration_s": 1.77,
+    "ego_kmh": 15.197968977,
+    "gap_m": 7.252282466,
+    "closing_kmh": 14.956251387,
+    "lead": 32439
+   },
+   {
+    "scene": "scene-0916",
+    "decision": "WARN",
+    "start_s": 8.5,
+    "duration_s": 1.62,
+    "ego_kmh": 14.745449393,
+    "gap_m": 6.995928005,
+    "closing_kmh": 14.708322379,
+    "lead": 32567
+   },
+   {
+    "scene": "scene-0921",
+    "decision": "WARN",
+    "start_s": 18.15,
+    "duration_s": 1.77,
+    "ego_kmh": 12.044191553,
+    "gap_m": 5.877583659,
+    "closing_kmh": 11.707725425,
+    "lead": 32626
+   },
+   {
+    "scene": "scene-0926",
+    "decision": "WARN",
+    "start_s": 3.84,
+    "duration_s": 1.47,
+    "ego_kmh": 11.373217858,
+    "gap_m": 5.866716565,
+    "closing_kmh": 11.72964799,
+    "lead": 32729
+   },
+   {
+    "scene": "scene-0928",
+    "decision": "WARN",
+    "start_s": 11.15,
+    "duration_s": 1.09,
+    "ego_kmh": 11.907977915,
+    "gap_m": 5.961866612,
+    "closing_kmh": 12.23760527,
+    "lead": 32796
+   },
+   {
+    "scene": "scene-0961",
+    "decision": "WARN",
+    "start_s": 3.89,
+    "duration_s": 0.57,
+    "ego_kmh": 23.452540632,
+    "gap_m": 28.975911811,
+    "closing_kmh": 23.224181475,
+    "lead": 33099
+   },
+   {
+    "scene": "scene-0972",
+    "decision": "WARN",
+    "start_s": 15.53,
+    "duration_s": 0.63,
+    "ego_kmh": 25.200627713,
+    "gap_m": 14.033073526,
+    "closing_kmh": 25.297383301,
+    "lead": 33368
+   },
+   {
+    "scene": "scene-1056",
+    "decision": "WARN",
+    "start_s": 18.09,
+    "duration_s": 0.86,
+    "ego_kmh": 36.221685436,
+    "gap_m": 22.135474433,
+    "closing_kmh": 36.221685436,
+    "lead": 34628
+   },
+   {
+    "scene": "scene-1087",
+    "decision": "WARN",
+    "start_s": 18.65,
+    "duration_s": 0.91,
+    "ego_kmh": 26.903236212,
+    "gap_m": 14.865519599,
+    "closing_kmh": 26.871468775,
+    "lead": 35345
+   },
+   {
+    "scene": "scene-1101",
+    "decision": "WARN",
+    "start_s": 6.76,
+    "duration_s": 0.64,
+    "ego_kmh": 19.730603849,
+    "gap_m": 10.120029422,
+    "closing_kmh": 19.834893404,
+    "lead": 35589
+   },
+   {
+    "scene": "scene-1108",
+    "decision": "WARN",
+    "start_s": 10.48,
+    "duration_s": 1.23,
+    "ego_kmh": 8.918920244,
+    "gap_m": 3.779232976,
+    "closing_kmh": 7.931372377,
+    "lead": 35754
+   },
+   {
+    "scene": "scene-1109",
+    "decision": "WARN",
+    "start_s": 14.87,
+    "duration_s": 1.09,
+    "ego_kmh": 9.847904197,
+    "gap_m": 2.914949378,
+    "closing_kmh": 5.651011516,
+    "lead": 35788
+   }
+  ]
+ },
+ "sweep": [
+  {
+   "limit": 3.0,
+   "false_brakings": 7,
+   "warnings": 75,
+   "hard_impact_kmh": 15.2528
+  },
+  {
+   "limit": 4.0,
+   "false_brakings": 0,
+   "warnings": 62,
+   "hard_impact_kmh": 21.6072
+  },
+  {
+   "limit": 5.0,
+   "false_brakings": 0,
+   "warnings": 49,
+   "hard_impact_kmh": 24.5016
+  },
+  {
+   "limit": 6.0,
+   "false_brakings": 0,
+   "warnings": 38,
+   "hard_impact_kmh": 25.7544
+  },
+  {
+   "limit": 7.0,
+   "false_brakings": 0,
+   "warnings": 33,
+   "hard_impact_kmh": 28.1034
+  },
+  {
+   "limit": 8.0,
+   "false_brakings": 0,
+   "warnings": 30,
+   "hard_impact_kmh": 28.584
+  }
+ ],
+ "sensors": {
+  "scenes": 10,
+  "measurements": 2635,
+  "own_speed_error_ms": 0.08903108,
+  "methods": {
+   "camera only": {
+    "labelled": 1416,
+    "found": 476,
+    "wrong_vehicle": 198,
+    "nothing": 742,
+    "extra": 116,
+    "empty": 1187,
+    "found_percent": 33.615819209,
+    "extra_percent": 9.772535805,
+    "gap_error_m": 1.725036875,
+    "closing_error_ms": null,
+    "ranges": [
+     {
+      "range": "0-20 m",
+      "labelled": 784,
+      "found_percent": 44.260204082,
+      "gap_error_m": 1.716868928
+     },
+     {
+      "range": "20-40 m",
+      "labelled": 396,
+      "found_percent": 23.232323232,
+      "gap_error_m": 1.337557793
+     },
+     {
+      "range": "40-80 m",
+      "labelled": 236,
+      "found_percent": 15.677966102,
+      "gap_error_m": 4.490003223
+     }
+    ]
+   },
+   "radar only": {
+    "labelled": 1416,
+    "found": 962,
+    "wrong_vehicle": 271,
+    "nothing": 183,
+    "extra": 779,
+    "empty": 1187,
+    "found_percent": 67.937853107,
+    "extra_percent": 65.627632687,
+    "gap_error_m": 0.713074575,
+    "closing_error_ms": 0.127881191,
+    "ranges": [
+     {
+      "range": "0-20 m",
+      "labelled": 784,
+      "found_percent": 73.852040816,
+      "gap_error_m": 0.629910156
+     },
+     {
+      "range": "20-40 m",
+      "labelled": 396,
+      "found_percent": 57.575757576,
+      "gap_error_m": 0.724714452
+     },
+     {
+      "range": "40-80 m",
+      "labelled": 236,
+      "found_percent": 65.677966102,
+      "gap_error_m": 0.996066303
+     }
+    ]
+   },
+   "radar + camera": {
+    "labelled": 1416,
+    "found": 896,
+    "wrong_vehicle": 182,
+    "nothing": 338,
+    "extra": 138,
+    "empty": 1187,
+    "found_percent": 63.276836158,
+    "extra_percent": 11.625947767,
+    "gap_error_m": 0.700228454,
+    "closing_error_ms": 0.126644668,
+    "ranges": [
+     {
+      "range": "0-20 m",
+      "labelled": 784,
+      "found_percent": 72.448979592,
+      "gap_error_m": 0.59161501
+     },
+     {
+      "range": "20-40 m",
+      "labelled": 396,
+      "found_percent": 55.808080808,
+      "gap_error_m": 0.728465724
+     },
+     {
+      "range": "40-80 m",
+      "labelled": 236,
+      "found_percent": 45.338983051,
+      "gap_error_m": 1.981226116
+     }
+    ]
+   }
+  },
+  "events": {
+   "radar only": [
+    {
+     "scene": "scene-1077",
+     "decision": "WARN",
+     "start_s": 1.43,
+     "duration_s": 0.79,
+     "ego_kmh": 26.47270619,
+     "gap_m": 11.797594964,
+     "closing_kmh": 22.705605041,
+     "lead": 0
+    }
+   ],
+   "radar + camera": []
+  },
+  "blind_radar": [
+   {
+    "scene": "scene-0061",
+    "false_report": false,
+    "vehicle_close_s": 0.0,
+    "reported_s": 0.84,
+    "close_share": 0.951417004,
+    "longest_disagreement_s": 0.150068045
+   },
+   {
+    "scene": "scene-0103",
+    "false_report": false,
+    "vehicle_close_s": 0.439102173,
+    "reported_s": 1.17,
+    "close_share": 0.304511278,
+    "longest_disagreement_s": 0.0
+   },
+   {
+    "scene": "scene-0553",
+    "false_report": false,
+    "vehicle_close_s": null,
+    "reported_s": null,
+    "close_share": 0.0,
+    "longest_disagreement_s": 0.0
+   },
+   {
+    "scene": "scene-0655",
+    "false_report": false,
+    "vehicle_close_s": 9.738272905,
+    "reported_s": null,
+    "close_share": 0.085185185,
+    "longest_disagreement_s": 0.0
+   },
+   {
+    "scene": "scene-0757",
+    "false_report": false,
+    "vehicle_close_s": 2.415767193,
+    "reported_s": null,
+    "close_share": 0.210332103,
+    "longest_disagreement_s": 0.075083017
+   },
+   {
+    "scene": "scene-0796",
+    "false_report": false,
+    "vehicle_close_s": 0.68523407,
+    "reported_s": null,
+    "close_share": 0.046332046,
+    "longest_disagreement_s": 0.0
+   },
+   {
+    "scene": "scene-0916",
+    "false_report": false,
+    "vehicle_close_s": 0.0,
+    "reported_s": 5.57,
+    "close_share": 0.686792453,
+    "longest_disagreement_s": 0.224856138
+   },
+   {
+    "scene": "scene-1077",
+    "false_report": false,
+    "vehicle_close_s": 2.180496931,
+    "reported_s": 3.09,
+    "close_share": 0.887218045,
+    "longest_disagreement_s": 0.0
+   },
+   {
+    "scene": "scene-1094",
+    "false_report": false,
+    "vehicle_close_s": 2.926475048,
+    "reported_s": 5.41,
+    "close_share": 0.692307692,
+    "longest_disagreement_s": 0.224682093
+   },
+   {
+    "scene": "scene-1100",
+    "false_report": false,
+    "vehicle_close_s": null,
+    "reported_s": null,
+    "close_share": 0.0,
+    "longest_disagreement_s": 0.0
+   }
+  ]
+ },
+ "what_if": {
+  "vehicle ahead only": {
+   "runs": 10239,
+   "crashes_without": 523,
+   "side_or_back": 349,
+   "situations": 126,
+   "calm": 9367,
+   "calm_braked": 149,
+   "calm_warned": 459,
+   "kinds": {
+    "all": {
+     "crashes": 523,
+     "situations": 126,
+     "avoided": 416,
+     "left": 105,
+     "other": 2,
+     "impact_before": 24.790570529,
+     "impact_after": 23.415418919
+    },
+    "ahead": {
+     "crashes": 441,
+     "situations": 86,
+     "avoided": 407,
+     "left": 32,
+     "other": 2,
+     "impact_before": 15.982254614,
+     "impact_after": 12.743300826
+    },
+    "crossing": {
+     "crashes": 61,
+     "situations": 34,
+     "avoided": 9,
+     "left": 52,
+     "other": 0,
+     "impact_before": 23.760346015,
+     "impact_after": 22.976799901
+    },
+    "oncoming": {
+     "crashes": 21,
+     "situations": 10,
+     "avoided": 0,
+     "left": 21,
+     "other": 0,
+     "impact_before": 40.763798342,
+     "impact_after": 40.763798342
+    }
+   }
+  },
+  "with crossing prediction": {
+   "runs": 10239,
+   "crashes_without": 523,
+   "side_or_back": 349,
+   "situations": 126,
+   "calm": 9367,
+   "calm_braked": 182,
+   "calm_warned": 583,
+   "kinds": {
+    "all": {
+     "crashes": 523,
+     "situations": 126,
+     "avoided": 461,
+     "left": 58,
+     "other": 4,
+     "impact_before": 29.126443822,
+     "impact_after": 27.023020549
+    },
+    "ahead": {
+     "crashes": 441,
+     "situations": 86,
+     "avoided": 411,
+     "left": 28,
+     "other": 2,
+     "impact_before": 17.38481121,
+     "impact_after": 13.960507382
+    },
+    "crossing": {
+     "crashes": 61,
+     "situations": 34,
+     "avoided": 50,
+     "left": 9,
+     "other": 2,
+     "impact_before": 38.502140295,
+     "impact_after": 35.678535551
+    },
+    "oncoming": {
+     "crashes": 21,
+     "situations": 10,
+     "avoided": 0,
+     "left": 21,
+     "other": 0,
+     "impact_before": 40.763798342,
+     "impact_after": 40.730198342
+    }
+   }
+  },
+  "snow, road unknown": {
+   "runs": 10239,
+   "crashes_without": 523,
+   "side_or_back": 349,
+   "situations": 126,
+   "calm": 9367,
+   "calm_braked": 182,
+   "calm_warned": 583,
+   "kinds": {
+    "all": {
+     "crashes": 523,
+     "situations": 126,
+     "avoided": 146,
+     "left": 374,
+     "other": 3,
+     "impact_before": 23.276560945,
+     "impact_after": 14.465251457
+    },
+    "ahead": {
+     "crashes": 441,
+     "situations": 86,
+     "avoided": 136,
+     "left": 304,
+     "other": 1,
+     "impact_before": 21.711313026,
+     "impact_after": 12.081465659
+    },
+    "crossing": {
+     "crashes": 61,
+     "situations": 34,
+     "avoided": 10,
+     "left": 49,
+     "other": 2,
+     "impact_before": 25.492956498,
+     "impact_after": 17.998047338
+    },
+    "oncoming": {
+     "crashes": 21,
+     "situations": 10,
+     "avoided": 0,
+     "left": 21,
+     "other": 0,
+     "impact_before": 40.763798342,
+     "impact_after": 40.730198342
+    }
+   }
+  },
+  "snow, road known": {
+   "runs": 10239,
+   "crashes_without": 523,
+   "side_or_back": 349,
+   "situations": 126,
+   "calm": 9367,
+   "calm_braked": 654,
+   "calm_warned": 1128,
+   "kinds": {
+    "all": {
+     "crashes": 523,
+     "situations": 126,
+     "avoided": 448,
+     "left": 67,
+     "other": 8,
+     "impact_before": 27.262724334,
+     "impact_after": 21.71299381
+    },
+    "ahead": {
+     "crashes": 441,
+     "situations": 86,
+     "avoided": 402,
+     "left": 36,
+     "other": 3,
+     "impact_before": 18.439177231,
+     "impact_after": 10.286350643
+    },
+    "crossing": {
+     "crashes": 61,
+     "situations": 34,
+     "avoided": 43,
+     "left": 13,
+     "other": 5,
+     "impact_before": 33.720441175,
+     "impact_after": 28.189084512
+    },
+    "oncoming": {
+     "crashes": 21,
+     "situations": 10,
+     "avoided": 3,
+     "left": 18,
+     "other": 0,
+     "impact_before": 40.245911933,
+     "impact_after": 39.889103525
+    }
+   }
+  },
+  "with people": {
+   "runs": 10239,
+   "crashes_without": 568,
+   "side_or_back": 361,
+   "situations": 146,
+   "calm": 9310,
+   "calm_braked": 233,
+   "calm_warned": 766,
+   "kinds": {
+    "all": {
+     "crashes": 568,
+     "situations": 146,
+     "avoided": 511,
+     "left": 52,
+     "other": 5,
+     "impact_before": 29.131628419,
+     "impact_after": 26.465300512
+    },
+    "person": {
+     "crashes": 57,
+     "situations": 25,
+     "avoided": 56,
+     "left": 1,
+     "other": 0,
+     "impact_before": 23.852551875,
+     "impact_after": 19.283650605
+    },
+    "two-wheeler": {
+     "crashes": 5,
+     "situations": 1,
+     "avoided": 5,
+     "left": 0,
+     "other": 0,
+     "impact_before": null,
+     "impact_after": null
+    },
+    "other vehicle": {
+     "crashes": 506,
+     "situations": 120,
+     "avoided": 450,
+     "left": 51,
+     "other": 5,
+     "impact_before": 29.235139723,
+     "impact_after": 26.606117177
+    }
+   }
+  }
+ },
+ "crash_finder": {
+  "base": "Stopped car, 50 km/h",
+  "runs": 8727,
+  "singles": [
+   {
+    "name": "gap_offset_m",
+    "text": "Radar reports the car too far away by",
+    "unit": "m",
+    "normal": 0.0,
+    "fails_at": 5.828125,
+    "badness": 1.165625
+   },
+   {
+    "name": "closing_scale",
+    "text": "Radar reports the closing speed too low, factor",
+    "unit": "x",
+    "normal": 1.0,
+    "fails_at": 0.83625,
+    "badness": 0.409375
+   },
+   {
+    "name": "gap_sigma",
+    "text": "Random error of the radar distance",
+    "unit": "m",
+    "normal": 0.25,
+    "fails_at": null,
+    "badness": null
+   },
+   {
+    "name": "latency_ms",
+    "text": "Delay of the sensor messages",
+    "unit": "ms",
+    "normal": 50,
+    "fails_at": 460.625,
+    "badness": 0.9125
+   },
+   {
+    "name": "lost_share",
+    "text": "Share of radar messages that are lost",
+    "unit": "",
+    "normal": 0.0,
+    "fails_at": 0.43125,
+    "badness": 0.5390625
+   },
+   {
+    "name": "max_decel",
+    "text": "Braking the road allows",
+    "unit": "m/s2",
+    "normal": 9.0,
+    "fails_at": 5.64375,
+    "badness": 0.559375
+   },
+   {
+    "name": "brake_delay_ms",
+    "text": "Time until the brakes react",
+    "unit": "ms",
+    "normal": 100,
+    "fails_at": 520.0,
+    "badness": 0.6
+   }
+  ],
+  "combinations": [
+   {
+    "size": 0.270415316,
+    "impact_kmh": 1.294802235,
+    "badness": [
+     0.06998864,
+     0.203393032,
+     0.022484967,
+     0.047384673,
+     0.031019962,
+     0.080493063,
+     0.129093206
+    ],
+    "values": {
+     "gap_offset_m": 0.349943202,
+     "closing_scale": 0.918642787,
+     "gap_sigma": 0.311833659,
+     "latency_ms": 71.323102881,
+     "lost_share": 0.02481597,
+     "max_decel": 8.517041623,
+     "brake_delay_ms": 190.365243924
+    }
+   },
+   {
+    "size": 0.272358841,
+    "impact_kmh": 2.029784396,
+    "badness": [
+     0.057923266,
+     0.159573974,
+     0.019425925,
+     0.071190015,
+     0.0,
+     0.13997169,
+     0.142558484
+    ],
+    "values": {
+     "gap_offset_m": 0.289616332,
+     "closing_scale": 0.936170411,
+     "gap_sigma": 0.303421295,
+     "latency_ms": 82.035506794,
+     "lost_share": 0.0,
+     "max_decel": 8.160169863,
+     "brake_delay_ms": 199.790939016
+    }
+   },
+   {
+    "size": 0.27257349,
+    "impact_kmh": 1.619221059,
+    "badness": [
+     0.082961639,
+     0.201257016,
+     0.009374433,
+     0.070734384,
+     0.040357109,
+     0.061482154,
+     0.128098802
+    ],
+    "values": {
+     "gap_offset_m": 0.414808193,
+     "closing_scale": 0.919497194,
+     "gap_sigma": 0.27577969,
+     "latency_ms": 81.830472871,
+     "lost_share": 0.032285687,
+     "max_decel": 8.631107077,
+     "brake_delay_ms": 189.669161268
+    }
+   }
+  ]
+ },
+ "virtual_ecu": {
+  "chip": "STM32H753, simulated with Renode",
+  "program_bytes": 12796,
+  "runs": [
+   {
+    "name": "Stopped car, 20 km/h",
+    "received": 809,
+    "sent": 1091,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0,
+     1,
+     2
+    ],
+    "faults": []
+   },
+   {
+    "name": "Stopped car, 30 km/h",
+    "received": 638,
+    "sent": 865,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0,
+     1,
+     2
+    ],
+    "faults": []
+   },
+   {
+    "name": "Stopped car, 40 km/h",
+    "received": 557,
+    "sent": 757,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0,
+     1,
+     2
+    ],
+    "faults": []
+   },
+   {
+    "name": "Stopped car, 50 km/h",
+    "received": 511,
+    "sent": 695,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0,
+     1,
+     2
+    ],
+    "faults": []
+   },
+   {
+    "name": "Stopped car, 60 km/h",
+    "received": 481,
+    "sent": 655,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0,
+     1,
+     2
+    ],
+    "faults": []
+   },
+   {
+    "name": "Slower car, 50 behind 20 km/h",
+    "received": 1201,
+    "sent": 1614,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0,
+     1,
+     2
+    ],
+    "faults": []
+   },
+   {
+    "name": "Slower car, 60 behind 20 km/h",
+    "received": 1201,
+    "sent": 1614,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0,
+     1,
+     2
+    ],
+    "faults": []
+   },
+   {
+    "name": "Car ahead brakes at 6 m/s2, 40 m gap",
+    "received": 476,
+    "sent": 649,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0,
+     1,
+     2
+    ],
+    "faults": []
+   },
+   {
+    "name": "Car ahead brakes at 6 m/s2, 12 m gap",
+    "received": 313,
+    "sent": 431,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0,
+     1,
+     2
+    ],
+    "faults": []
+   },
+   {
+    "name": "Stopped car appears late, 50 km/h, 15 m",
+    "received": 118,
+    "sent": 171,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0,
+     2
+    ],
+    "faults": []
+   },
+   {
+    "name": "Normal following, 15 m gap",
+    "received": 1201,
+    "sent": 1614,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0
+    ],
+    "faults": []
+   },
+   {
+    "name": "Driver stops normally behind a car",
+    "received": 625,
+    "sent": 847,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0
+    ],
+    "faults": []
+   },
+   {
+    "name": "Both cars brake gently",
+    "received": 685,
+    "sent": 927,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0
+    ],
+    "faults": []
+   },
+   {
+    "name": "Radar silent",
+    "received": 274,
+    "sent": 413,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0
+    ],
+    "faults": [
+     "radar missing"
+    ]
+   },
+   {
+    "name": "Camera silent",
+    "received": 276,
+    "sent": 413,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0
+    ],
+    "faults": [
+     "camera missing"
+    ]
+   },
+   {
+    "name": "Vehicle signals silent",
+    "received": 200,
+    "sent": 413,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0
+    ],
+    "faults": [
+     "vehicle signals missing"
+    ]
+   },
+   {
+    "name": "Radar checksum wrong",
+    "received": 300,
+    "sent": 413,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0
+    ],
+    "faults": [
+     "radar missing",
+     "wrong checksum"
+    ]
+   },
+   {
+    "name": "Camera checksum wrong",
+    "received": 300,
+    "sent": 413,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0
+    ],
+    "faults": [
+     "camera missing",
+     "wrong checksum"
+    ]
+   },
+   {
+    "name": "Vehicle signals checksum wrong",
+    "received": 300,
+    "sent": 413,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0
+    ],
+    "faults": [
+     "vehicle signals missing",
+     "wrong checksum"
+    ]
+   },
+   {
+    "name": "Radar repeats old message",
+    "received": 300,
+    "sent": 413,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0
+    ],
+    "faults": [
+     "radar missing",
+     "wrong counter"
+    ]
+   },
+   {
+    "name": "Camera repeats old message",
+    "received": 300,
+    "sent": 413,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0
+    ],
+    "faults": [
+     "camera missing",
+     "wrong counter"
+    ]
+   },
+   {
+    "name": "Radar values frozen, counter correct",
+    "received": 300,
+    "sent": 413,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0
+    ],
+    "faults": [
+     "radar frozen"
+    ]
+   },
+   {
+    "name": "Radar blind, but sends correct messages",
+    "received": 300,
+    "sent": 413,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0
+    ],
+    "faults": [
+     "radar blind"
+    ]
+   },
+   {
+    "name": "Vehicle signals repeat old message",
+    "received": 300,
+    "sent": 413,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0
+    ],
+    "faults": [
+     "vehicle signals missing",
+     "wrong counter"
+    ]
+   },
+   {
+    "name": "Real drive scene-0061",
+    "received": 1450,
+    "sent": 1925,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0
+    ],
+    "faults": []
+   },
+   {
+    "name": "Real drive scene-1077",
+    "received": 1529,
+    "sent": 2009,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0
+    ],
+    "faults": []
+   },
+   {
+    "name": "Real drive scene-1094",
+    "received": 1494,
+    "sent": 1963,
+    "different": 0,
+    "latest_us": 100,
+    "decisions": [
+     0
+    ],
+    "faults": []
+   }
+  ],
+  "sent": 22370,
+  "different": 0,
+  "latest_us": 100,
+  "diagnostics": {
+   "answers": [
+    "07590209d0018709",
+    "0154000000000000",
+    "0359020900000000",
+    "101262f189627261",
+    "216b652d67756172",
+    "226420312e300000"
+   ]
+  },
+  "tuning": {
+   "messages": 203,
+   "different": 0,
+   "braked": true
+  },
+  "watchdog": {
+   "longest_silence_ms": 59.7,
+   "text": [
+    "brake-guard started, restarts: 0",
+    "brake-guard started, restarts: 1"
+   ]
+  }
+ },
+ "robot": [
+  {
+   "scenario": "wall",
+   "text": "Wall ahead",
+   "guarded": true,
+   "expect": "stop",
+   "crash": false,
+   "impact_speed": null,
+   "closest_m": 0.8018,
+   "final_speed": 0.0,
+   "driven_m": 2.948,
+   "real_time_factor": 1.002196284,
+   "states": [
+    [
+     0.02,
+     "sensor fault (main scanner missing, second sensor missing)"
+    ],
+    [
+     0.04,
+     "sensor fault (main scanner missing)"
+    ],
+    [
+     0.08,
+     "driving"
+    ],
+    [
+     2.08,
+     "slower, object ahead"
+    ],
+    [
+     2.84,
+     "driving"
+    ],
+    [
+     3.2,
+     "slower, object ahead"
+    ],
+    [
+     3.36,
+     "emergency stop"
+    ],
+    [
+     4.1,
+     "way is blocked"
+    ]
+   ],
+   "walls": [
+    [
+     4,
+     -2,
+     4,
+     2
+    ]
+   ],
+   "command": [
+    1.0,
+    0.0
+   ],
+   "passed": true,
+   "crash_without": true,
+   "impact_without": 1.0
+  },
+  {
+   "scenario": "person",
+   "text": "Person steps in front, 1.2 m away",
+   "guarded": true,
+   "expect": "go on",
+   "crash": false,
+   "impact_speed": null,
+   "closest_m": 0.5434,
+   "final_speed": 1.0,
+   "driven_m": 6.963,
+   "real_time_factor": 1.001652607,
+   "states": [
+    [
+     0.02,
+     "sensor fault (main scanner missing, second sensor missing)"
+    ],
+    [
+     0.04,
+     "sensor fault (main scanner missing)"
+    ],
+    [
+     0.08,
+     "driving"
+    ],
+    [
+     2.32,
+     "emergency stop"
+    ],
+    [
+     3.22,
+     "way is blocked"
+    ],
+    [
+     7.16,
+     "driving"
+    ]
+   ],
+   "walls": [],
+   "command": [
+    1.0,
+    0.0
+   ],
+   "passed": true,
+   "crash_without": true,
+   "impact_without": 1.0
+  },
+  {
+   "scenario": "person_late",
+   "text": "Person steps in front, 0.3 m away",
+   "guarded": true,
+   "expect": "slower",
+   "crash": true,
+   "impact_speed": 0.73,
+   "closest_m": -0.0274,
+   "final_speed": 1.0,
+   "driven_m": 2.893,
+   "real_time_factor": 1.00247328,
+   "states": [
+    [
+     0.02,
+     "sensor fault (main scanner missing, second sensor missing)"
+    ],
+    [
+     0.04,
+     "sensor fault (main scanner missing)"
+    ],
+    [
+     0.08,
+     "driving"
+    ],
+    [
+     2.24,
+     "emergency stop"
+    ],
+    [
+     3.16,
+     "way is blocked"
+    ],
+    [
+     7.16,
+     "driving"
+    ]
+   ],
+   "walls": [],
+   "command": [
+    1.0,
+    0.0
+   ],
+   "passed": true,
+   "crash_without": true,
+   "impact_without": 1.0
+  },
+  {
+   "scenario": "corridor",
+   "text": "Corridor, 0.9 m wide",
+   "guarded": true,
+   "expect": "drive",
+   "crash": false,
+   "impact_speed": null,
+   "closest_m": 0.2,
+   "final_speed": 0.8,
+   "driven_m": 6.963,
+   "real_time_factor": 1.002176547,
+   "states": [
+    [
+     0.02,
+     "sensor fault (main scanner missing, second sensor missing)"
+    ],
+    [
+     0.04,
+     "sensor fault (main scanner missing)"
+    ],
+    [
+     0.08,
+     "driving"
+    ]
+   ],
+   "walls": [
+    [
+     -1,
+     0.45,
+     9,
+     0.45
+    ],
+    [
+     -1,
+     -0.45,
+     9,
+     -0.45
+    ]
+   ],
+   "command": [
+    0.8,
+    0.0
+   ],
+   "passed": true,
+   "crash_without": false,
+   "impact_without": null
+  },
+  {
+   "scenario": "curve",
+   "text": "Curve in front of a wall",
+   "guarded": true,
+   "expect": "drive",
+   "crash": false,
+   "impact_speed": null,
+   "closest_m": 0.46943204,
+   "final_speed": 0.6,
+   "driven_m": 4.662,
+   "real_time_factor": 1.002466188,
+   "states": [
+    [
+     0.02,
+     "sensor fault (main scanner missing, second sensor missing)"
+    ],
+    [
+     0.04,
+     "sensor fault (main scanner missing)"
+    ],
+    [
+     0.08,
+     "driving"
+    ]
+   ],
+   "walls": [
+    [
+     1.6,
+     -3,
+     1.6,
+     3
+    ]
+   ],
+   "command": [
+    0.6,
+    0.6
+   ],
+   "passed": true,
+   "crash_without": false,
+   "impact_without": null
+  },
+  {
+   "scenario": "blind",
+   "text": "Wall ahead, laser scanner is blind",
+   "guarded": true,
+   "expect": "stop",
+   "crash": false,
+   "impact_speed": null,
+   "closest_m": 2.0234,
+   "final_speed": 0.0,
+   "driven_m": 1.726,
+   "real_time_factor": 1.002199845,
+   "states": [
+    [
+     0.02,
+     "sensor fault (main scanner missing, second sensor missing)"
+    ],
+    [
+     0.04,
+     "sensor fault (main scanner missing)"
+    ],
+    [
+     0.08,
+     "driving"
+    ],
+    [
+     1.64,
+     "sensor fault (main scanner blind)"
+    ]
+   ],
+   "walls": [
+    [
+     4,
+     -2,
+     4,
+     2
+    ]
+   ],
+   "command": [
+    1.0,
+    0.0
+   ],
+   "passed": true,
+   "crash_without": true,
+   "impact_without": 1.0
+  },
+  {
+   "scenario": "silent",
+   "text": "Laser scanner stops sending",
+   "guarded": true,
+   "expect": "stop",
+   "crash": false,
+   "impact_speed": null,
+   "closest_m": 6.9734,
+   "final_speed": 0.0,
+   "driven_m": 1.776,
+   "real_time_factor": 1.003306607,
+   "states": [
+    [
+     0.02,
+     "sensor fault (main scanner missing, second sensor missing)"
+    ],
+    [
+     0.04,
+     "sensor fault (main scanner missing)"
+    ],
+    [
+     0.08,
+     "driving"
+    ],
+    [
+     1.68,
+     "sensor fault (main scanner missing)"
+    ]
+   ],
+   "walls": [
+    [
+     9,
+     -2,
+     9,
+     2
+    ]
+   ],
+   "command": [
+    1.0,
+    0.0
+   ],
+   "passed": true,
+   "crash_without": false,
+   "impact_without": null
+  },
+  {
+   "scenario": "no_camera",
+   "text": "Wall ahead, depth camera stops sending",
+   "guarded": true,
+   "expect": "stop",
+   "crash": false,
+   "impact_speed": null,
+   "closest_m": 0.1928,
+   "final_speed": 0.0,
+   "driven_m": 3.558,
+   "real_time_factor": 1.001239034,
+   "states": [
+    [
+     0.02,
+     "sensor fault (main scanner missing, second sensor missing)"
+    ],
+    [
+     0.04,
+     "sensor fault (main scanner missing)"
+    ],
+    [
+     0.08,
+     "driving"
+    ],
+    [
+     1.78,
+     "slower, second sensor missing (second sensor missing)"
+    ],
+    [
+     6.56,
+     "slower, object ahead (second sensor missing)"
+    ],
+    [
+     7.36,
+     "way is blocked (second sensor missing)"
+    ]
+   ],
+   "walls": [
+    [
+     4,
+     -2,
+     4,
+     2
+    ]
+   ],
+   "command": [
+    1.0,
+    0.0
+   ],
+   "passed": true,
+   "crash_without": true,
+   "impact_without": 1.0
+  }
+ ],
+ "limits_text": [
+  "The 850 scenes use human labels for the vehicles ahead. Real radar and camera run only on the 10 small scenes.",
+  "With real sensors, about four in ten labelled vehicles are missed. This is not good enough for a product.",
+  "Recorded scenes contain no crash. Avoiding crashes is tested in simulation and with what-if runs.",
+  "The simulation is one lane, dry road and a simple brake model.",
+  "Scenarios are inspired by UN Regulation 152. This is not a compliance test.",
+  "The microcontroller is simulated. No real vehicle and no real board was used."
+ ]
+}

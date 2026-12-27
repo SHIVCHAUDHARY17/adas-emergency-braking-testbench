@@ -1,0 +1,39 @@
+# Bugs that our tests do not notice, and why each one is harmless.
+# scripts/test_the_tests.py puts one bug at a time into the C code. A missed bug that is not
+# explained here is a hole in the tests.
+- {file: aeb.c, code: "uint8_t bytes[9];", bugs: ["9 becomes 10"], why: "One unused byte of memory, no effect."}
+- {file: aeb.c, code: "if (room <= 0.0f)", bugs: ["<= becomes <"], why: "With exactly no room, the division gives infinity. The next line limits it to the same value."}
+- {file: aeb.c, code: "return (need > CANNOT_STOP)", bugs: ["> becomes >="], why: "Both sides are the same number at the limit."}
+- {file: aeb.c, code: "else if (same && (a->identical > 0u))", bugs: ["> becomes >="], why: "Counting from 0 or starting at 1 both give 1."}
+- {file: aeb.c, code: "if (a->identical < a->cfg.frozen_frames)", bugs: ["< becomes <="], why: "The counter stops one higher. Every value above the limit means frozen."}
+- {file: aeb.c, code: "(a->disagree_ms > forget) ?", bugs: ["> becomes >="], why: "With two equal numbers both ways give 0."}
+- {file: aeb.c, code: "a->disagree_ms = a->cfg.blind_ms;", bugs: ["'a->disagree_ms = a->cfg.blind_ms' is removed"], why: "The fault is already reported and stays until the radar sees something, which sets the time to 0. The line only keeps the number small."}
+- {file: aeb.c, code: "a->road_grip >= c->max_brake", bugs: [">= becomes >"], why: "At exactly this grip the formula gives the same limit."}
+- {file: aeb.c, code: "(a->ego_speed > 0.1f)) { return; }", bugs: ["> becomes >="], why: "The speed comes in steps of 0.01 m/s. 0.10 m/s is slightly below the number 0.1f in the computer, so no speed is exactly at the limit."}
+- {file: aeb.c, code: "a->warn_until_ms = now_ms;", bugs: ["'a->warn_until_ms = now_ms' is removed"], why: "This time is only read during a warning, and every warning sets it again."}
+- {file: aeb.c, code: "return;", line_before: "a->warn_until_ms = now_ms;", bugs: ["'return' is removed"], why: "All reasons to stop braking also reset the votes, so the rest of the function decides nothing new."}
+- {file: aeb.c, code: "if (gap_now < 0.0f)", bugs: ["< becomes <="], why: "Zero stays zero."}
+- {file: aeb.c, code: "memset(status, 0", bugs: ["'memset(status, 0, sizeof(*status))' is removed", "0 becomes 1"], why: "Every byte is written afterwards. The line protects later changes."}
+- {file: diag.c, code: "(left > 0u) && (d->length < DIAG_BUFFER)", bugs: ["< becomes <="], why: "The longest answer has 31 bytes, the memory has 64. The check protects later changes."}
+- {file: diag.c, code: "(f->dlc < 1u)) { return; }", bugs: ["< becomes <=", "1u becomes 2u"], why: "The checks after this line refuse such short messages too."}
+- {file: diag.c, code: "d->length = 0u;", line_before: "d->sent = 0u;", bugs: ["'d->length = 0u' is removed"], why: "Every request that is handled afterwards sets a new length."}
+- {file: diag.c, code: "n > 7u", bugs: ["7u becomes 8u"], why: "Length 8 would need a message of 9 bytes, which the next check refuses."}
+- {file: diag.c, code: "if (n != 0u) { d->length = 0u; return; }", bugs: ["0u becomes 1u", "'return' is removed"], why: "More than one byte is already sent, so length 0 and 1 both mean finished."}
+- {file: diag.c, code: "d->gap_ms = (f->data[2] <= 0x7Fu)", bugs: ["<= becomes <"], why: "Value 127 gives 127 ms on both ways."}
+- {file: diag.c, code: "if ((d->session != 1u) &&", bugs: ["1u becomes 2u"], why: "Only the sessions 1 and 3 exist. Setting 1 to 1 changes nothing."}
+- {file: diag.c, code: "d->waiting_for_flow = false;", bugs: ["'d->waiting_for_flow = false' is removed", "false becomes true", ">= becomes >"], why: "The answer is finished. Without anything left to send, waiting has no effect."}
+- {file: diag.c, code: "d->length = 0u;", bugs: ["0u becomes 1u"], why: "More than one byte is already sent, so length 0 and 1 both mean finished."}
+- {file: diag.c, code: "start = 1u; room = 7u;", bugs: ["7u becomes 8u"], why: "This branch only sends answers of up to 7 bytes, so the end of the answer stops the loop first."}
+- {file: diag.c, code: "(d->length >> 8)", bugs: [">> becomes <<", "8 becomes 9"], why: "The longest answer has 31 bytes, so the upper part of the length is always 0. Shifted left, only bits outside the byte are set."}
+- {file: xcp.c, code: "((address - area[i].at) < area[i].size) &&", bugs: ["< becomes <="], why: "Directly behind the end, only a request for 0 bytes would fit, and that is refused before."}
+- {file: xcp.c, code: "value = (float)get(data, 4u);", bugs: ["4u becomes 5u"], why: "The fifth byte is shifted out of the 32 bit number again."}
+- {file: xcp.c, code: "get(&q[2], 4u) != xcp_key", bugs: ["4u becomes 5u"], why: "The fifth byte is shifted out of the 32 bit number again."}
+- {file: xcp.c, code: "a->ego_speed < STANDSTILL", bugs: ["< becomes <="], why: "The speed comes in steps of 0.01 m/s, and no step is exactly at the limit in the computer."}
+- {file: xcp.c, code: "uint8_t changed[4u * XCP_LIMITS];", bugs: ["4u becomes 5u"], why: "Some unused bytes of memory, no effect."}
+- {file: xcp.c, code: "uint8_t q[8] = {0};", bugs: ["8 becomes 9", "0 becomes 1"], why: "One unused byte, or a first byte that is always overwritten."}
+- {file: xcp.c, code: "offset >= sizeof(x->measured)", bugs: [">= becomes >"], why: "The function find has already refused this address."}
+- {file: xcp.c, code: "if (!measuring(x)) { return; }", bugs: ["'return' is removed"], why: "Without a running list, the rest of the function does nothing."}
+- {file: xcp.c, code: "for (uint32_t i = 0; i < XCP_PARTS; i++) {", bugs: ["< becomes <="], why: "The bit for a ninth message is never set."}
+- {file: xcp.c, code: "memset(out, 0, sizeof(*out));", bugs: ["'memset(out, 0, sizeof(*out))' is removed", "0 becomes 1"], why: "Only bytes behind the sent length are affected."}
+- {file: xcp.c, code: "static const float range[XCP_LIMITS][2]", bugs: ["2 becomes 3"], why: "Some unused bytes of memory, no effect."}
+- {file: xcp.c, code: "x->unlocked = false;", line_before: "free_lists(x);", bugs: ["'x->unlocked = false' is removed", "false becomes true"], why: "After the disconnect, no command is accepted, and the next connect locks everything again. The line is a second barrier."}

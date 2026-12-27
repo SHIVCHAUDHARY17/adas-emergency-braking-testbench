@@ -1,0 +1,6 @@
+// The chip as Renode describes it, with one correction: Renode runs the clock of the independent
+// watchdog at 56 kHz. The real STM32H753 has 32 kHz, so the watchdog must react later.
+using "platforms/cpus/stm32h753.repl"
+
+watchdog:
+    frequency: 32000

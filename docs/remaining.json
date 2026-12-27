@@ -1,0 +1,70 @@
+{
+ "reasons": {
+  "oncoming": {
+   "ahead": 0,
+   "crossing": 0,
+   "oncoming": 21,
+   "scenes": 10
+  },
+  "brush": {
+   "ahead": 18,
+   "crossing": 0,
+   "oncoming": 0,
+   "scenes": 5
+  },
+  "late": {
+   "ahead": 1,
+   "crossing": 7,
+   "oncoming": 0,
+   "scenes": 6
+  },
+  "slower": {
+   "ahead": 11,
+   "crossing": 3,
+   "oncoming": 0,
+   "scenes": 9
+  },
+  "other": {
+   "ahead": 0,
+   "crossing": 1,
+   "oncoming": 0,
+   "scenes": 1
+  }
+ },
+ "brushes": 24,
+ "prevented_brushes": 6,
+ "already_standing": 4,
+ "road": {
+  "up to 10 m after": {
+   "crashes": 293,
+   "prevented": 271,
+   "scenes": 61,
+   "range": [
+    0.8554204420989744,
+    0.9788004528940426
+   ]
+  },
+  "further": {
+   "crashes": 69,
+   "prevented": 53,
+   "scenes": 27,
+   "range": [
+    0.5797101449275363,
+    0.9142857142857143
+   ]
+  },
+  "recorded": {
+   "crashes": 161,
+   "prevented": 137,
+   "scenes": 42,
+   "range": [
+    0.7530864197530864,
+    0.9235668789808917
+   ]
+  }
+ },
+ "crossing_on_recorded_road": [
+  17,
+  11
+ ]
+}

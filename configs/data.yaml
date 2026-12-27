@@ -1,0 +1,4 @@
+# Relative paths start at the project folder.
+# This reuses the nuScenes folder of the older nuscenes-trajectory-prediction project.
+nuscenes_root: ../nuscenes-trajectory-prediction/data/sets/nuscenes
+version: v1.0-mini

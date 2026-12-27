@@ -1,0 +1,175 @@
+ASAP2_VERSION 1 71
+/begin PROJECT brakeguard "Emergency braking with radar and camera"
+  /begin MODULE brakeguard "Made by scripts/build_a2l.py. XCP on CAN: request 0x7F0, answer 0x7F1"
+    /begin MOD_COMMON ""
+      BYTE_ORDER MSB_LAST
+    /end MOD_COMMON
+    /begin MOD_PAR "Page 0 holds the original limits, page 1 the changed ones"
+      /begin MEMORY_SEGMENT limits "Limits of the function" DATA FLASH INTERN 0x1000 0x40 -1 -1 -1 -1 -1
+      /end MEMORY_SEGMENT
+    /end MOD_PAR
+    /begin COMPU_METHOD NO_UNIT "no unit"
+      IDENTICAL "%8.3" ""
+    /end COMPU_METHOD
+    /begin COMPU_METHOD M_S2 "m/s2"
+      IDENTICAL "%8.3" "m/s2"
+    /end COMPU_METHOD
+    /begin COMPU_METHOD M_S "m/s"
+      IDENTICAL "%8.3" "m/s"
+    /end COMPU_METHOD
+    /begin COMPU_METHOD M "m"
+      IDENTICAL "%8.3" "m"
+    /end COMPU_METHOD
+    /begin COMPU_METHOD S "s"
+      IDENTICAL "%8.3" "s"
+    /end COMPU_METHOD
+    /begin COMPU_METHOD MS "ms"
+      IDENTICAL "%8.3" "ms"
+    /end COMPU_METHOD
+    /begin RECORD_LAYOUT FRACTION
+      FNC_VALUES 1 FLOAT32_IEEE ROW_DIR DIRECT
+    /end RECORD_LAYOUT
+    /begin RECORD_LAYOUT WHOLE
+      FNC_VALUES 1 ULONG ROW_DIR DIRECT
+    /end RECORD_LAYOUT
+    /begin CHARACTERISTIC brake_threshold "Brake when at least this deceleration is needed"
+      VALUE 0x1000 FRACTION 0 M_S2 3 8.5
+    /end CHARACTERISTIC
+    /begin CHARACTERISTIC max_brake "Deceleration that we request"
+      VALUE 0x1004 FRACTION 0 M_S2 3 9.5
+    /end CHARACTERISTIC
+    /begin CHARACTERISTIC brake_delay_s "Time until the brakes really work"
+      VALUE 0x1008 FRACTION 0 S 0.05 1
+    /end CHARACTERISTIC
+    /begin CHARACTERISTIC warn_lead_s "How much earlier than braking we want to warn"
+      VALUE 0x100C FRACTION 0 S 0.3 2.5
+    /end CHARACTERISTIC
+    /begin CHARACTERISTIC standstill_gap_m "Distance to keep when stopped"
+      VALUE 0x1010 FRACTION 0 M 0.5 5
+    /end CHARACTERISTIC
+    /begin CHARACTERISTIC min_ego_speed "Do not start below this speed"
+      VALUE 0x1014 FRACTION 0 M_S 1 10
+    /end CHARACTERISTIC
+    /begin CHARACTERISTIC min_closing "Ignore slower approaches"
+      VALUE 0x1018 FRACTION 0 M_S 0.3 5
+    /end CHARACTERISTIC
+    /begin CHARACTERISTIC blind_max_gap_m "The radar must see what the camera sees up to here"
+      VALUE 0x101C FRACTION 0 M 10 100
+    /end CHARACTERISTIC
+    /begin CHARACTERISTIC confirm_frames "Radar messages in a row that must agree"
+      VALUE 0x1020 WHOLE 0 NO_UNIT 1 5
+    /end CHARACTERISTIC
+    /begin CHARACTERISTIC frozen_frames "Identical radar messages in a row that mean frozen"
+      VALUE 0x1024 WHOLE 0 NO_UNIT 3 20
+    /end CHARACTERISTIC
+    /begin CHARACTERISTIC radar_timeout_ms "Longest pause between radar messages"
+      VALUE 0x1028 WHOLE 0 MS 100 500
+    /end CHARACTERISTIC
+    /begin CHARACTERISTIC camera_timeout_ms "Longest pause between camera messages"
+      VALUE 0x102C WHOLE 0 MS 100 500
+    /end CHARACTERISTIC
+    /begin CHARACTERISTIC ego_timeout_ms "Longest pause between vehicle messages"
+      VALUE 0x1030 WHOLE 0 MS 40 300
+    /end CHARACTERISTIC
+    /begin CHARACTERISTIC warn_hold_ms "How long a warning stays"
+      VALUE 0x1034 WHOLE 0 MS 100 2000
+    /end CHARACTERISTIC
+    /begin CHARACTERISTIC fault_hold_ms "How long a checksum or counter fault stays visible"
+      VALUE 0x1038 WHOLE 0 MS 200 5000
+    /end CHARACTERISTIC
+    /begin CHARACTERISTIC blind_ms "Camera and radar may disagree this long"
+      VALUE 0x103C WHOLE 0 MS 250 3000
+    /end CHARACTERISTIC
+    /begin MEASUREMENT time_ms "Time since the start"
+      ULONG MS 0 0 0 4294967295
+      ECU_ADDRESS 0x2000
+    /end MEASUREMENT
+    /begin MEASUREMENT speed "Own speed"
+      FLOAT32_IEEE M_S 0 0 0 655.35
+      ECU_ADDRESS 0x2004
+    /end MEASUREMENT
+    /begin MEASUREMENT acceleration "Own acceleration"
+      FLOAT32_IEEE M_S2 0 0 -327.68 327.68
+      ECU_ADDRESS 0x2008
+    /end MEASUREMENT
+    /begin MEASUREMENT road_grip "Braking that the road allows, 0 means unknown"
+      FLOAT32_IEEE M_S2 0 0 0 25.5
+      ECU_ADDRESS 0x200C
+    /end MEASUREMENT
+    /begin MEASUREMENT gap "Distance to the target"
+      FLOAT32_IEEE M 0 0 0 655.35
+      ECU_ADDRESS 0x2010
+    /end MEASUREMENT
+    /begin MEASUREMENT closing_speed "Positive when the distance gets smaller"
+      FLOAT32_IEEE M_S 0 0 -327.68 327.68
+      ECU_ADDRESS 0x2014
+    /end MEASUREMENT
+    /begin MEASUREMENT decision "0 none, 1 warn, 2 brake"
+      ULONG NO_UNIT 0 0 0 2
+      ECU_ADDRESS 0x2018
+    /end MEASUREMENT
+    /begin MEASUREMENT mode "0 off, 1 warn only, 2 full"
+      ULONG NO_UNIT 0 0 0 2
+      ECU_ADDRESS 0x201C
+    /end MEASUREMENT
+    /begin MEASUREMENT faults "Fault bits as in AEB_STATUS"
+      ULONG NO_UNIT 0 0 0 255
+      ECU_ADDRESS 0x2020
+    /end MEASUREMENT
+    /begin MEASUREMENT brake_request "Requested deceleration"
+      FLOAT32_IEEE M_S2 0 0 0 655.35
+      ECU_ADDRESS 0x2024
+    /end MEASUREMENT
+    /begin MEASUREMENT needed_decel "Deceleration needed to avoid the crash"
+      FLOAT32_IEEE M_S2 0 0 0 99
+      ECU_ADDRESS 0x2028
+    /end MEASUREMENT
+    /begin MEASUREMENT disagree_ms "How long camera and radar disagree"
+      ULONG MS 0 0 0 3000
+      ECU_ADDRESS 0x202C
+    /end MEASUREMENT
+    /begin MEASUREMENT skipped "Samples left out because the bus was too slow"
+      ULONG NO_UNIT 0 0 0 4294967295
+      ECU_ADDRESS 0x2030
+    /end MEASUREMENT
+    /begin GROUP Limits "Can be changed while the car stands still"
+      ROOT
+      /begin REF_CHARACTERISTIC
+        brake_threshold
+        max_brake
+        brake_delay_s
+        warn_lead_s
+        standstill_gap_m
+        min_ego_speed
+        min_closing
+        blind_max_gap_m
+        confirm_frames
+        frozen_frames
+        radar_timeout_ms
+        camera_timeout_ms
+        ego_timeout_ms
+        warn_hold_ms
+        fault_hold_ms
+        blind_ms
+      /end REF_CHARACTERISTIC
+    /end GROUP
+    /begin GROUP Values "Measured every 10 ms"
+      ROOT
+      /begin REF_MEASUREMENT
+        time_ms
+        speed
+        acceleration
+        road_grip
+        gap
+        closing_speed
+        decision
+        mode
+        faults
+        brake_request
+        needed_decel
+        disagree_ms
+        skipped
+      /end REF_MEASUREMENT
+    /end GROUP
+  /end MODULE
+/end PROJECT

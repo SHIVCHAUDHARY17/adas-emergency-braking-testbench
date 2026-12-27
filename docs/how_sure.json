@@ -1,0 +1,101 @@
+{
+ "prevented": {
+  "all": {
+   "crashes": 523,
+   "prevented": 461,
+   "scenes": 118,
+   "all_prevented_scenes": 89,
+   "range": [
+    0.8265087027232776,
+    0.927856662090785
+   ],
+   "range_if_independent": [
+    0.8506154021241088,
+    0.9078919631902367
+   ],
+   "better_than_without_prediction": [
+    0.048507462686567165,
+    0.13214388341543512
+   ]
+  },
+  "ahead": {
+   "crashes": 441,
+   "prevented": 411,
+   "scenes": 85,
+   "all_prevented_scenes": 74,
+   "range": [
+    0.8809510433386838,
+    0.9726027397260274
+   ],
+   "range_if_independent": [
+    0.9043087776983993,
+    0.9536350279692312
+   ],
+   "better_than_without_prediction": [
+    0.0020325203252032522,
+    0.019417475728155338
+   ]
+  },
+  "crossing": {
+   "crashes": 61,
+   "prevented": 50,
+   "scenes": 29,
+   "all_prevented_scenes": 20,
+   "range": [
+    0.6851608187134506,
+    0.922077922077922
+   ],
+   "range_if_independent": [
+    0.7002136227320082,
+    0.9063902302056501
+   ],
+   "better_than_without_prediction": [
+    0.5254237288135594,
+    0.7971014492753623
+   ]
+  }
+ },
+ "network": {
+  "scenes": 150,
+  "network": 0.6614488731186307,
+  "rule": 0.3789616210050082,
+  "network_range": [
+   0.6295998513258838,
+   0.693098566012039
+  ],
+  "rule_range": [
+   0.348365662272675,
+   0.4115294449277977
+  ],
+  "difference_range": [
+   0.25595476899610814,
+   0.3054613372438265
+  ]
+ },
+ "false_brakings": {
+  "labels": {
+   "brakings": 0,
+   "km": 84.53475343619961,
+   "per_100_km": [
+    0.0,
+    3.543787793519668
+   ]
+  },
+  "radar and network, no camera": {
+   "brakings": 2,
+   "km": 15.517043073942222,
+   "per_100_km": [
+    1.560924187616049,
+    46.559693321057935
+   ]
+  }
+ },
+ "junction_with_radar": {
+  "predicted": 20,
+  "dangerous": 30,
+  "range": [
+   0.4718799552101195,
+   0.8271257784739607
+  ]
+ }
+}

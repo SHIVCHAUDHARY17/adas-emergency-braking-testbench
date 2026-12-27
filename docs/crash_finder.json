@@ -1,0 +1,130 @@
+{
+ "base": "Stopped car, 50 km/h",
+ "runs": 8727,
+ "singles": [
+  {
+   "name": "gap_offset_m",
+   "text": "Radar reports the car too far away by",
+   "unit": "m",
+   "normal": 0.0,
+   "fails_at": 5.828125000000001,
+   "badness": 1.1656250000000001
+  },
+  {
+   "name": "closing_scale",
+   "text": "Radar reports the closing speed too low, factor",
+   "unit": "x",
+   "normal": 1.0,
+   "fails_at": 0.8362499999999999,
+   "badness": 0.40937500000000004
+  },
+  {
+   "name": "gap_sigma",
+   "text": "Random error of the radar distance",
+   "unit": "m",
+   "normal": 0.25,
+   "fails_at": null,
+   "badness": null
+  },
+  {
+   "name": "latency_ms",
+   "text": "Delay of the sensor messages",
+   "unit": "ms",
+   "normal": 50,
+   "fails_at": 460.62500000000006,
+   "badness": 0.9125000000000001
+  },
+  {
+   "name": "lost_share",
+   "text": "Share of radar messages that are lost",
+   "unit": "",
+   "normal": 0.0,
+   "fails_at": 0.43125000000000013,
+   "badness": 0.5390625000000001
+  },
+  {
+   "name": "max_decel",
+   "text": "Braking the road allows",
+   "unit": "m/s2",
+   "normal": 9.0,
+   "fails_at": 5.643750000000001,
+   "badness": 0.559375
+  },
+  {
+   "name": "brake_delay_ms",
+   "text": "Time until the brakes react",
+   "unit": "ms",
+   "normal": 100,
+   "fails_at": 520.0,
+   "badness": 0.6000000000000001
+  }
+ ],
+ "combinations": [
+  {
+   "size": 0.27041531619258063,
+   "impact_kmh": 1.2948022348179864,
+   "badness": [
+    0.06998864038650028,
+    0.2033930320604378,
+    0.02248496705998436,
+    0.047384673069498534,
+    0.0310199623345779,
+    0.08049306290096504,
+    0.12909320560600795
+   ],
+   "values": {
+    "gap_offset_m": 0.3499432019325014,
+    "closing_scale": 0.9186427871758249,
+    "gap_sigma": 0.311833659414957,
+    "latency_ms": 71.32310288127434,
+    "lost_share": 0.024815969867662324,
+    "max_decel": 8.51704162259421,
+    "brake_delay_ms": 190.36524392420557
+   }
+  },
+  {
+   "size": 0.27235884050063847,
+   "impact_kmh": 2.02978439591144,
+   "badness": [
+    0.057923266494310816,
+    0.15957397358585676,
+    0.01942592548065308,
+    0.07119001509849433,
+    0.0,
+    0.13997168953980513,
+    0.1425584843086171
+   ],
+   "values": {
+    "gap_offset_m": 0.28961633247155405,
+    "closing_scale": 0.9361704105656573,
+    "gap_sigma": 0.303421295071796,
+    "latency_ms": 82.03550679432246,
+    "lost_share": 0.0,
+    "max_decel": 8.160169862761169,
+    "brake_delay_ms": 199.79093901603196
+   }
+  },
+  {
+   "size": 0.27257349009499776,
+   "impact_kmh": 1.6192210589286464,
+   "badness": [
+    0.08296163867673072,
+    0.2012570158392955,
+    0.009374432702870888,
+    0.07073438415811807,
+    0.04035710874654361,
+    0.06148215386106376,
+    0.12809880181171193
+   ],
+   "values": {
+    "gap_offset_m": 0.4148081933836536,
+    "closing_scale": 0.9194971936642817,
+    "gap_sigma": 0.2757796899328949,
+    "latency_ms": 81.83047287115313,
+    "lost_share": 0.032285686997234886,
+    "max_decel": 8.631107076833617,
+    "brake_delay_ms": 189.66916126819837
+   }
+  }
+ ]
+}

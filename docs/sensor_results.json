@@ -1,0 +1,200 @@
+{
+ "scenes": 10,
+ "measurements": 2635,
+ "own_speed_error_ms": 0.08903108033590001,
+ "methods": {
+  "camera only": {
+   "labelled": 1416,
+   "found": 476,
+   "wrong_vehicle": 198,
+   "nothing": 742,
+   "extra": 116,
+   "empty": 1187,
+   "found_percent": 33.61581920903955,
+   "extra_percent": 9.772535804549284,
+   "gap_error_m": 1.7250368749168752,
+   "closing_error_ms": null,
+   "ranges": [
+    {
+     "range": "0-20 m",
+     "labelled": 784,
+     "found_percent": 44.26020408163265,
+     "gap_error_m": 1.716868927882004
+    },
+    {
+     "range": "20-40 m",
+     "labelled": 396,
+     "found_percent": 23.232323232323232,
+     "gap_error_m": 1.3375577927228797
+    },
+    {
+     "range": "40-80 m",
+     "labelled": 236,
+     "found_percent": 15.677966101694915,
+     "gap_error_m": 4.490003222988612
+    }
+   ]
+  },
+  "radar only": {
+   "labelled": 1416,
+   "found": 962,
+   "wrong_vehicle": 271,
+   "nothing": 183,
+   "extra": 779,
+   "empty": 1187,
+   "found_percent": 67.93785310734464,
+   "extra_percent": 65.62763268744735,
+   "gap_error_m": 0.7130745752292427,
+   "closing_error_ms": 0.12788119108091947,
+   "ranges": [
+    {
+     "range": "0-20 m",
+     "labelled": 784,
+     "found_percent": 73.85204081632652,
+     "gap_error_m": 0.6299101558684725
+    },
+    {
+     "range": "20-40 m",
+     "labelled": 396,
+     "found_percent": 57.57575757575758,
+     "gap_error_m": 0.7247144521264755
+    },
+    {
+     "range": "40-80 m",
+     "labelled": 236,
+     "found_percent": 65.67796610169492,
+     "gap_error_m": 0.9960663027403243
+    }
+   ]
+  },
+  "radar + camera": {
+   "labelled": 1416,
+   "found": 896,
+   "wrong_vehicle": 182,
+   "nothing": 338,
+   "extra": 138,
+   "empty": 1187,
+   "found_percent": 63.27683615819209,
+   "extra_percent": 11.625947767481044,
+   "gap_error_m": 0.7002284539290109,
+   "closing_error_ms": 0.1266446683599436,
+   "ranges": [
+    {
+     "range": "0-20 m",
+     "labelled": 784,
+     "found_percent": 72.44897959183673,
+     "gap_error_m": 0.5916150101572821
+    },
+    {
+     "range": "20-40 m",
+     "labelled": 396,
+     "found_percent": 55.80808080808081,
+     "gap_error_m": 0.7284657241934447
+    },
+    {
+     "range": "40-80 m",
+     "labelled": 236,
+     "found_percent": 45.33898305084746,
+     "gap_error_m": 1.981226116132838
+    }
+   ]
+  }
+ },
+ "events": {
+  "radar only": [
+   {
+    "scene": "scene-1077",
+    "decision": "WARN",
+    "start_s": 1.43,
+    "duration_s": 0.79,
+    "ego_kmh": 26.47270618961342,
+    "gap_m": 11.797594964127697,
+    "closing_kmh": 22.705605040555543,
+    "lead": 0
+   }
+  ],
+  "radar + camera": []
+ },
+ "blind_radar": [
+  {
+   "scene": "scene-0061",
+   "false_report": false,
+   "vehicle_close_s": 0.0,
+   "reported_s": 0.84,
+   "close_share": 0.951417004048583,
+   "longest_disagreement_s": 0.15006804466247559
+  },
+  {
+   "scene": "scene-0103",
+   "false_report": false,
+   "vehicle_close_s": 0.4391021728515625,
+   "reported_s": 1.17,
+   "close_share": 0.30451127819548873,
+   "longest_disagreement_s": 0.0
+  },
+  {
+   "scene": "scene-0553",
+   "false_report": false,
+   "vehicle_close_s": null,
+   "reported_s": null,
+   "close_share": 0.0,
+   "longest_disagreement_s": 0.0
+  },
+  {
+   "scene": "scene-0655",
+   "false_report": false,
+   "vehicle_close_s": 9.738272905349731,
+   "reported_s": null,
+   "close_share": 0.08518518518518518,
+   "longest_disagreement_s": 0.0
+  },
+  {
+   "scene": "scene-0757",
+   "false_report": false,
+   "vehicle_close_s": 2.415767192840576,
+   "reported_s": null,
+   "close_share": 0.21033210332103322,
+   "longest_disagreement_s": 0.07508301734924316
+  },
+  {
+   "scene": "scene-0796",
+   "false_report": false,
+   "vehicle_close_s": 0.6852340698242188,
+   "reported_s": null,
+   "close_share": 0.04633204633204633,
+   "longest_disagreement_s": 0.0
+  },
+  {
+   "scene": "scene-0916",
+   "false_report": false,
+   "vehicle_close_s": 0.0,
+   "reported_s": 5.57,
+   "close_share": 0.6867924528301886,
+   "longest_disagreement_s": 0.22485613822937012
+  },
+  {
+   "scene": "scene-1077",
+   "false_report": false,
+   "vehicle_close_s": 2.18049693107605,
+   "reported_s": 3.09,
+   "close_share": 0.8872180451127819,
+   "longest_disagreement_s": 0.0
+  },
+  {
+   "scene": "scene-1094",
+   "false_report": false,
+   "vehicle_close_s": 2.9264750480651855,
+   "reported_s": 5.41,
+   "close_share": 0.6923076923076923,
+   "longest_disagreement_s": 0.22468209266662598
+  },
+  {
+   "scene": "scene-1100",
+   "false_report": false,
+   "vehicle_close_s": null,
+   "reported_s": null,
+   "close_share": 0.0,
+   "longest_disagreement_s": 0.0
+  }
+ ]
+}

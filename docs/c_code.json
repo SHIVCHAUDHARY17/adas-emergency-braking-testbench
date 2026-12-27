@@ -1,0 +1,15 @@
+{
+ "version": "80f37cf129",
+ "tool": "Cppcheck 2.13.0",
+ "files": 19,
+ "open": 0,
+ "kept": {
+  "misra-c2012-12.3": 23,
+  "misra-c2012-15.5": 88,
+  "misra-c2012-21.15": 5,
+  "misra-c2012-2.3": 1,
+  "misra-c2012-8.7": 1,
+  "badBitmaskCheck": 2,
+  "comparePointers": 2
+ }
+}

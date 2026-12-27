@@ -1,0 +1,5070 @@
+{
+ "training": {
+  "scenes": 694,
+  "km": 68.3409958984487,
+  "methods": {
+   "radar only": {
+    "labelled": 57214,
+    "found": 36967,
+    "wrong_vehicle": 11775,
+    "nothing": 8472,
+    "extra": 66198,
+    "empty": 123160,
+    "found_percent": 64.61180829866815,
+    "extra_percent": 53.749594024033776,
+    "gap_error_m": 0.4682832049950072,
+    "closing_error_ms": 0.10218489326202063,
+    "ranges": [
+     {
+      "range": "0-20 m",
+      "labelled": 24195,
+      "found_percent": 77.87972721636703,
+      "gap_error_m": 0.3378774621079863
+     },
+     {
+      "range": "20-40 m",
+      "labelled": 18825,
+      "found_percent": 56.568393094289505,
+      "gap_error_m": 0.6156083563123609
+     },
+     {
+      "range": "40-80 m",
+      "labelled": 14194,
+      "found_percent": 52.66309708327462,
+      "gap_error_m": 0.8654970888104785
+     }
+    ],
+    "warnings": 190,
+    "brakings": 44,
+    "events": [
+     {
+      "scene": "scene-0007",
+      "decision": "WARN",
+      "start_s": 12.31,
+      "duration_s": 0.57,
+      "ego_kmh": 11.765185820126579,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0010",
+      "decision": "WARN",
+      "start_s": 6.45,
+      "duration_s": 0.65,
+      "ego_kmh": 35.251702690245764,
+      "gap_m": 18.79768524229567,
+      "closing_kmh": 35.03951792637836,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0031",
+      "decision": "WARN",
+      "start_s": 1.22,
+      "duration_s": 0.64,
+      "ego_kmh": 30.713235617978864,
+      "gap_m": 12.799927683532758,
+      "closing_kmh": 25.658942127527066,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0031",
+      "decision": "WARN",
+      "start_s": 4.63,
+      "duration_s": 0.56,
+      "ego_kmh": 23.43573176456348,
+      "gap_m": 27.543902921395414,
+      "closing_kmh": 23.767116448922028,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0044",
+      "decision": "WARN",
+      "start_s": 5.38,
+      "duration_s": 0.94,
+      "ego_kmh": 28.7849532598664,
+      "gap_m": 21.012141875362012,
+      "closing_kmh": 41.50153372600839,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0044",
+      "decision": "WARN",
+      "start_s": 6.44,
+      "duration_s": 0.14,
+      "ego_kmh": 24.888720040450004,
+      "gap_m": 13.5947590590944,
+      "closing_kmh": 38.00555333753644,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0044",
+      "decision": "BRAKE",
+      "start_s": 6.58,
+      "duration_s": 1.15,
+      "ego_kmh": 24.75083468460378,
+      "gap_m": 12.835056258998605,
+      "closing_kmh": 37.224338544475735,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0047",
+      "decision": "WARN",
+      "start_s": 9.38,
+      "duration_s": 0.56,
+      "ego_kmh": 42.76680412639668,
+      "gap_m": 35.58215428065041,
+      "closing_kmh": 43.05799849333774,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0047",
+      "decision": "BRAKE",
+      "start_s": 13.07,
+      "duration_s": 6.36,
+      "ego_kmh": 33.8934333889055,
+      "gap_m": 29.30750343157365,
+      "closing_kmh": 33.5444822830944,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0048",
+      "decision": "WARN",
+      "start_s": 15.19,
+      "duration_s": 0.64,
+      "ego_kmh": 40.58000985832071,
+      "gap_m": 24.66996109647533,
+      "closing_kmh": 40.31780663539462,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0048",
+      "decision": "WARN",
+      "start_s": 16.32,
+      "duration_s": 0.72,
+      "ego_kmh": 43.12340195421513,
+      "gap_m": 27.800900636900394,
+      "closing_kmh": 43.03736166687292,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0049",
+      "decision": "WARN",
+      "start_s": 4.79,
+      "duration_s": 0.64,
+      "ego_kmh": 46.70091774290263,
+      "gap_m": 25.113128097367667,
+      "closing_kmh": 47.40580557297727,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0049",
+      "decision": "WARN",
+      "start_s": 15.09,
+      "duration_s": 0.65,
+      "ego_kmh": 21.108205860344786,
+      "gap_m": 9.598542021046587,
+      "closing_kmh": 20.818121350722894,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0050",
+      "decision": "WARN",
+      "start_s": 10.95,
+      "duration_s": 0.72,
+      "ego_kmh": 26.007788598405327,
+      "gap_m": 14.28485205307717,
+      "closing_kmh": 26.556630530786748,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0050",
+      "decision": "WARN",
+      "start_s": 16.31,
+      "duration_s": 1.17,
+      "ego_kmh": 24.36565977604882,
+      "gap_m": 12.44601880720127,
+      "closing_kmh": 23.761078311679153,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0055",
+      "decision": "WARN",
+      "start_s": 13.9,
+      "duration_s": 0.64,
+      "ego_kmh": 41.6732337860145,
+      "gap_m": 25.420282768005162,
+      "closing_kmh": 41.44250425154156,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0055",
+      "decision": "WARN",
+      "start_s": 18.68,
+      "duration_s": 0.54,
+      "ego_kmh": 47.91358858404625,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0056",
+      "decision": "WARN",
+      "start_s": 0.99,
+      "duration_s": 0.79,
+      "ego_kmh": 41.85836453803581,
+      "gap_m": 23.457482365136855,
+      "closing_kmh": 41.97007997461048,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0056",
+      "decision": "WARN",
+      "start_s": 3.8,
+      "duration_s": 0.71,
+      "ego_kmh": 44.05821187135989,
+      "gap_m": 29.433725183952966,
+      "closing_kmh": 44.39275234130381,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0056",
+      "decision": "WARN",
+      "start_s": 7.2,
+      "duration_s": 1.1,
+      "ego_kmh": 31.943484270659365,
+      "gap_m": 18.53354742823964,
+      "closing_kmh": 33.113052701419406,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0057",
+      "decision": "WARN",
+      "start_s": 1.07,
+      "duration_s": 1.25,
+      "ego_kmh": 28.311566327432402,
+      "gap_m": 12.90498704263685,
+      "closing_kmh": 28.03680279213261,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0057",
+      "decision": "WARN",
+      "start_s": 12.04,
+      "duration_s": 0.72,
+      "ego_kmh": 41.035548836805596,
+      "gap_m": 25.07274417374192,
+      "closing_kmh": 41.25447646631968,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0064",
+      "decision": "WARN",
+      "start_s": 0.36,
+      "duration_s": 0.03,
+      "ego_kmh": 17.022610412596393,
+      "gap_m": 4.141661577874209,
+      "closing_kmh": 16.91844071805791,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0064",
+      "decision": "BRAKE",
+      "start_s": 0.39,
+      "duration_s": 1.66,
+      "ego_kmh": 17.1591671228142,
+      "gap_m": 3.791473135672412,
+      "closing_kmh": 16.902709205467833,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0065",
+      "decision": "WARN",
+      "start_s": 4.24,
+      "duration_s": 0.64,
+      "ego_kmh": 14.225519953742777,
+      "gap_m": 20.86950431941968,
+      "closing_kmh": 38.45575433287195,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0068",
+      "decision": "BRAKE",
+      "start_s": 9.35,
+      "duration_s": 0.22,
+      "ego_kmh": 17.91697107967153,
+      "gap_m": 1.9080183709026564,
+      "closing_kmh": 20.023303446896797,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0121",
+      "decision": "WARN",
+      "start_s": 18.13,
+      "duration_s": 1.15,
+      "ego_kmh": 22.010154738532535,
+      "gap_m": 11.251822388818354,
+      "closing_kmh": 22.550699903941585,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0131",
+      "decision": "WARN",
+      "start_s": 9.51,
+      "duration_s": 0.56,
+      "ego_kmh": 18.070460603839006,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0135",
+      "decision": "WARN",
+      "start_s": 7.39,
+      "duration_s": 0.63,
+      "ego_kmh": 24.25042567492029,
+      "gap_m": 9.95943141419977,
+      "closing_kmh": 22.169936637013432,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0168",
+      "decision": "WARN",
+      "start_s": 2.58,
+      "duration_s": 1.09,
+      "ego_kmh": 32.741987037431755,
+      "gap_m": 35.42946982002765,
+      "closing_kmh": 52.250871783342824,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0171",
+      "decision": "WARN",
+      "start_s": 18.67,
+      "duration_s": 0.64,
+      "ego_kmh": 32.59084326612476,
+      "gap_m": 19.122925369338173,
+      "closing_kmh": 33.20911751344438,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0172",
+      "decision": "WARN",
+      "start_s": 4.14,
+      "duration_s": 0.57,
+      "ego_kmh": 24.144678033206876,
+      "gap_m": 19.541766239412034,
+      "closing_kmh": 24.98027938423968,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0174",
+      "decision": "WARN",
+      "start_s": 18.81,
+      "duration_s": 0.61,
+      "ego_kmh": 33.23099029323239,
+      "gap_m": 45.62181108294258,
+      "closing_kmh": 64.15111529628831,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0179",
+      "decision": "WARN",
+      "start_s": 15.51,
+      "duration_s": 0.73,
+      "ego_kmh": 15.481489165367755,
+      "gap_m": 6.492822168161692,
+      "closing_kmh": 16.112050712157224,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0179",
+      "decision": "BRAKE",
+      "start_s": 16.24,
+      "duration_s": 0.5,
+      "ego_kmh": 16.13778171716911,
+      "gap_m": 3.3039824900520136,
+      "closing_kmh": 16.407756015499764,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0185",
+      "decision": "WARN",
+      "start_s": 15.74,
+      "duration_s": 0.64,
+      "ego_kmh": 7.9064274082354284,
+      "gap_m": 2.9684358569074005,
+      "closing_kmh": 7.130563652569668,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0190",
+      "decision": "WARN",
+      "start_s": 0.84,
+      "duration_s": 0.64,
+      "ego_kmh": 27.24255262176611,
+      "gap_m": 24.668332784242743,
+      "closing_kmh": 53.78170961543903,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0196",
+      "decision": "WARN",
+      "start_s": 3.1,
+      "duration_s": 1.39,
+      "ego_kmh": 24.803591855842285,
+      "gap_m": 14.75203432962071,
+      "closing_kmh": 24.362221858649676,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0200",
+      "decision": "BRAKE",
+      "start_s": 1.39,
+      "duration_s": 0.3,
+      "ego_kmh": 20.930220335580213,
+      "gap_m": 2.953063359930905,
+      "closing_kmh": 20.435767064881365,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0203",
+      "decision": "WARN",
+      "start_s": 0.59,
+      "duration_s": 0.63,
+      "ego_kmh": 19.867736581374974,
+      "gap_m": 16.66038900090118,
+      "closing_kmh": 31.073854534411847,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0203",
+      "decision": "WARN",
+      "start_s": 13.65,
+      "duration_s": 0.57,
+      "ego_kmh": 9.662098554290926,
+      "gap_m": 24.874350359426796,
+      "closing_kmh": 8.605625930761441,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0203",
+      "decision": "WARN",
+      "start_s": 18.64,
+      "duration_s": 0.67,
+      "ego_kmh": 17.080708309630285,
+      "gap_m": 8.995110610480811,
+      "closing_kmh": 16.97457260520377,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0204",
+      "decision": "WARN",
+      "start_s": 9.88,
+      "duration_s": 0.56,
+      "ego_kmh": 30.990570700229355,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0212",
+      "decision": "WARN",
+      "start_s": 2.35,
+      "duration_s": 0.71,
+      "ego_kmh": 32.05807762233942,
+      "gap_m": 55.72880318720187,
+      "closing_kmh": 70.11283628100387,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0212",
+      "decision": "WARN",
+      "start_s": 3.15,
+      "duration_s": 0.29,
+      "ego_kmh": 32.6428574687985,
+      "gap_m": 40.35693068475988,
+      "closing_kmh": 69.44489581412388,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0212",
+      "decision": "BRAKE",
+      "start_s": 3.44,
+      "duration_s": 1.69,
+      "ego_kmh": 32.49879227856893,
+      "gap_m": 35.33043454208367,
+      "closing_kmh": 68.31420285408626,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0220",
+      "decision": "WARN",
+      "start_s": 1.32,
+      "duration_s": 1.0,
+      "ego_kmh": 29.18119653591827,
+      "gap_m": 60.470944727932384,
+      "closing_kmh": 74.04942054664834,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0220",
+      "decision": "WARN",
+      "start_s": 15.44,
+      "duration_s": 0.58,
+      "ego_kmh": 24.826196736799492,
+      "gap_m": 22.07099162777494,
+      "closing_kmh": 39.88840427928757,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0220",
+      "decision": "BRAKE",
+      "start_s": 16.02,
+      "duration_s": 0.66,
+      "ego_kmh": 24.631850155088006,
+      "gap_m": 15.954172422982026,
+      "closing_kmh": 43.00944012264741,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0229",
+      "decision": "WARN",
+      "start_s": 12.52,
+      "duration_s": 1.14,
+      "ego_kmh": 35.70314929414734,
+      "gap_m": 62.348742891165024,
+      "closing_kmh": 82.56885124816546,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0230",
+      "decision": "BRAKE",
+      "start_s": 3.15,
+      "duration_s": 0.3,
+      "ego_kmh": 20.37226528523706,
+      "gap_m": 27.75486030164058,
+      "closing_kmh": 66.24594179696352,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0236",
+      "decision": "WARN",
+      "start_s": 6.0,
+      "duration_s": 0.17,
+      "ego_kmh": 17.721336201142563,
+      "gap_m": 4.8028803084171665,
+      "closing_kmh": 18.080596416385053,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0236",
+      "decision": "BRAKE",
+      "start_s": 6.17,
+      "duration_s": 0.12,
+      "ego_kmh": 18.008225323362822,
+      "gap_m": 4.077944306322875,
+      "closing_kmh": 18.080596416385053,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0247",
+      "decision": "WARN",
+      "start_s": 6.07,
+      "duration_s": 0.63,
+      "ego_kmh": 28.961449102994795,
+      "gap_m": 50.695415252526765,
+      "closing_kmh": 69.47453997211764,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0259",
+      "decision": "WARN",
+      "start_s": 1.76,
+      "duration_s": 1.45,
+      "ego_kmh": 15.412746678800469,
+      "gap_m": 8.1641461891241,
+      "closing_kmh": 15.719840836347853,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0259",
+      "decision": "BRAKE",
+      "start_s": 3.21,
+      "duration_s": 0.67,
+      "ego_kmh": 12.563902669272586,
+      "gap_m": 2.941317227241224,
+      "closing_kmh": 12.917429398797239,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0261",
+      "decision": "WARN",
+      "start_s": 2.94,
+      "duration_s": 1.0,
+      "ego_kmh": 38.31047384639941,
+      "gap_m": 22.694109611304185,
+      "closing_kmh": 36.61166852649578,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0261",
+      "decision": "WARN",
+      "start_s": 3.97,
+      "duration_s": 1.29,
+      "ego_kmh": 38.63734199663624,
+      "gap_m": 21.422738023815782,
+      "closing_kmh": 37.63143482159239,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0263",
+      "decision": "WARN",
+      "start_s": 16.83,
+      "duration_s": 0.71,
+      "ego_kmh": 32.42593251712548,
+      "gap_m": 41.327012991095984,
+      "closing_kmh": 56.72839734292363,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0284",
+      "decision": "BRAKE",
+      "start_s": 6.19,
+      "duration_s": 0.08,
+      "ego_kmh": 22.54774325942605,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0286",
+      "decision": "WARN",
+      "start_s": 18.67,
+      "duration_s": 0.64,
+      "ego_kmh": 28.90285558055369,
+      "gap_m": 13.166437065971923,
+      "closing_kmh": 26.700523091286183,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0289",
+      "decision": "WARN",
+      "start_s": 3.33,
+      "duration_s": 1.17,
+      "ego_kmh": 36.28970455869319,
+      "gap_m": 21.054396709609318,
+      "closing_kmh": 35.96747958019713,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0290",
+      "decision": "WARN",
+      "start_s": 8.61,
+      "duration_s": 0.72,
+      "ego_kmh": 31.44829057721714,
+      "gap_m": 12.985204615474334,
+      "closing_kmh": 24.420408264944406,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0296",
+      "decision": "WARN",
+      "start_s": 14.99,
+      "duration_s": 1.4,
+      "ego_kmh": 8.105691623838029,
+      "gap_m": 3.998038202027125,
+      "closing_kmh": 8.437582045455752,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0299",
+      "decision": "WARN",
+      "start_s": 10.88,
+      "duration_s": 0.86,
+      "ego_kmh": 25.421656852999355,
+      "gap_m": 34.78428494190796,
+      "closing_kmh": 51.59927456860903,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0300",
+      "decision": "WARN",
+      "start_s": 0.98,
+      "duration_s": 0.64,
+      "ego_kmh": 28.45533687416147,
+      "gap_m": 10.64085858197464,
+      "closing_kmh": 25.587539919430377,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0302",
+      "decision": "WARN",
+      "start_s": 2.56,
+      "duration_s": 0.65,
+      "ego_kmh": 28.238053532254767,
+      "gap_m": 10.222510245981361,
+      "closing_kmh": 25.85851410326086,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0304",
+      "decision": "WARN",
+      "start_s": 8.21,
+      "duration_s": 0.57,
+      "ego_kmh": 29.387534667157492,
+      "gap_m": 21.764811826446827,
+      "closing_kmh": 28.355175912425,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0318",
+      "decision": "WARN",
+      "start_s": 1.1,
+      "duration_s": 1.23,
+      "ego_kmh": 26.532878004870337,
+      "gap_m": 51.00247216300457,
+      "closing_kmh": 65.56699964143391,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0321",
+      "decision": "WARN",
+      "start_s": 11.54,
+      "duration_s": 0.71,
+      "ego_kmh": 30.06925561658582,
+      "gap_m": 15.00370692997177,
+      "closing_kmh": 28.345722197179263,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0321",
+      "decision": "WARN",
+      "start_s": 16.38,
+      "duration_s": 0.93,
+      "ego_kmh": 36.1041233133979,
+      "gap_m": 13.78776939820056,
+      "closing_kmh": 32.11445245831144,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0349",
+      "decision": "WARN",
+      "start_s": 0.91,
+      "duration_s": 1.16,
+      "ego_kmh": 10.18642214538047,
+      "gap_m": 31.587815936848635,
+      "closing_kmh": 10.429582168261883,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0350",
+      "decision": "WARN",
+      "start_s": 5.38,
+      "duration_s": 0.79,
+      "ego_kmh": 33.18949025983601,
+      "gap_m": 19.91916933113864,
+      "closing_kmh": 34.11984880330797,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0351",
+      "decision": "WARN",
+      "start_s": 0.83,
+      "duration_s": 0.65,
+      "ego_kmh": 23.062751911867835,
+      "gap_m": 10.98548974419143,
+      "closing_kmh": 22.324777429630355,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0371",
+      "decision": "WARN",
+      "start_s": 1.68,
+      "duration_s": 0.78,
+      "ego_kmh": 35.644265086703484,
+      "gap_m": 63.04653306684536,
+      "closing_kmh": 79.70915418892798,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0372",
+      "decision": "WARN",
+      "start_s": 16.72,
+      "duration_s": 0.61,
+      "ego_kmh": 7.442195215119968,
+      "gap_m": 15.920432943272317,
+      "closing_kmh": 28.351391848417617,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0378",
+      "decision": "WARN",
+      "start_s": 15.68,
+      "duration_s": 0.57,
+      "ego_kmh": 36.53105004797324,
+      "gap_m": 27.819824401551035,
+      "closing_kmh": 36.15386584211931,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0385",
+      "decision": "WARN",
+      "start_s": 4.83,
+      "duration_s": 0.57,
+      "ego_kmh": 23.89559534067292,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0390",
+      "decision": "WARN",
+      "start_s": 14.13,
+      "duration_s": 0.56,
+      "ego_kmh": 37.197782223267026,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0393",
+      "decision": "WARN",
+      "start_s": 14.13,
+      "duration_s": 0.95,
+      "ego_kmh": 31.55807737028176,
+      "gap_m": 66.18516664290243,
+      "closing_kmh": 78.88219563613887,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0393",
+      "decision": "BRAKE",
+      "start_s": 15.08,
+      "duration_s": 0.33,
+      "ego_kmh": 31.51619060874132,
+      "gap_m": 48.774161736141224,
+      "closing_kmh": 78.88325942168763,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0395",
+      "decision": "WARN",
+      "start_s": 9.68,
+      "duration_s": 0.72,
+      "ego_kmh": 24.582536473645643,
+      "gap_m": 65.23288344172012,
+      "closing_kmh": 78.5021959452536,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0398",
+      "decision": "WARN",
+      "start_s": 10.87,
+      "duration_s": 1.77,
+      "ego_kmh": 24.73492742335335,
+      "gap_m": 15.619123410345598,
+      "closing_kmh": 25.393505300134322,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0398",
+      "decision": "WARN",
+      "start_s": 13.14,
+      "duration_s": 0.56,
+      "ego_kmh": 15.870906896449029,
+      "gap_m": 22.015120511059703,
+      "closing_kmh": 16.511982128299408,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0398",
+      "decision": "WARN",
+      "start_s": 13.74,
+      "duration_s": 0.72,
+      "ego_kmh": 15.532398902716233,
+      "gap_m": 14.179829416816045,
+      "closing_kmh": 25.68984891793348,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0403",
+      "decision": "WARN",
+      "start_s": 15.77,
+      "duration_s": 0.56,
+      "ego_kmh": 48.13898581805665,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0407",
+      "decision": "WARN",
+      "start_s": 13.47,
+      "duration_s": 1.0,
+      "ego_kmh": 29.035226568573794,
+      "gap_m": 54.36256074455726,
+      "closing_kmh": 28.966744155837993,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0410",
+      "decision": "WARN",
+      "start_s": 12.67,
+      "duration_s": 0.93,
+      "ego_kmh": 32.39677065236077,
+      "gap_m": 41.873028700486984,
+      "closing_kmh": 63.844131621809524,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0415",
+      "decision": "WARN",
+      "start_s": 13.69,
+      "duration_s": 0.56,
+      "ego_kmh": 23.334870582422745,
+      "gap_m": 15.332747114269537,
+      "closing_kmh": 23.52854422340107,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0416",
+      "decision": "WARN",
+      "start_s": 2.26,
+      "duration_s": 0.85,
+      "ego_kmh": 27.14334107002875,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0416",
+      "decision": "WARN",
+      "start_s": 17.01,
+      "duration_s": 0.64,
+      "ego_kmh": 29.821236485766473,
+      "gap_m": 16.46880291477549,
+      "closing_kmh": 30.238269272739263,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0418",
+      "decision": "WARN",
+      "start_s": 19.61,
+      "duration_s": 0.3,
+      "ego_kmh": 25.118308183795204,
+      "gap_m": 13.163355148743342,
+      "closing_kmh": 25.492531598462826,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0419",
+      "decision": "WARN",
+      "start_s": 3.58,
+      "duration_s": 1.14,
+      "ego_kmh": 20.23328504932304,
+      "gap_m": 10.013918477122651,
+      "closing_kmh": 20.439513021919854,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0421",
+      "decision": "WARN",
+      "start_s": 15.4,
+      "duration_s": 1.24,
+      "ego_kmh": 14.090806584142276,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0422",
+      "decision": "WARN",
+      "start_s": 4.3,
+      "duration_s": 1.16,
+      "ego_kmh": 17.77819130529128,
+      "gap_m": 20.048424509301444,
+      "closing_kmh": 36.45565156863303,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0424",
+      "decision": "WARN",
+      "start_s": 8.46,
+      "duration_s": 0.95,
+      "ego_kmh": 28.133430818355603,
+      "gap_m": 44.60580258873471,
+      "closing_kmh": 61.592156419403345,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0424",
+      "decision": "WARN",
+      "start_s": 10.73,
+      "duration_s": 0.64,
+      "ego_kmh": 31.313464678452746,
+      "gap_m": 41.33063303063287,
+      "closing_kmh": 63.367018525188975,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0425",
+      "decision": "WARN",
+      "start_s": 18.78,
+      "duration_s": 1.02,
+      "ego_kmh": 12.889113211535806,
+      "gap_m": 11.563854191072927,
+      "closing_kmh": 22.596058309893273,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0429",
+      "decision": "WARN",
+      "start_s": 17.77,
+      "duration_s": 0.64,
+      "ego_kmh": 33.03280011004936,
+      "gap_m": 65.14169377651501,
+      "closing_kmh": 82.16025543755632,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0431",
+      "decision": "WARN",
+      "start_s": 8.02,
+      "duration_s": 0.44,
+      "ego_kmh": 26.912030121997436,
+      "gap_m": 9.767489133673635,
+      "closing_kmh": 27.499965932689502,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0431",
+      "decision": "BRAKE",
+      "start_s": 8.46,
+      "duration_s": 2.73,
+      "ego_kmh": 25.29143640864967,
+      "gap_m": 7.017361135486339,
+      "closing_kmh": 25.754574439710527,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0439",
+      "decision": "WARN",
+      "start_s": 8.23,
+      "duration_s": 0.56,
+      "ego_kmh": 37.078504334265396,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0439",
+      "decision": "WARN",
+      "start_s": 11.4,
+      "duration_s": 0.56,
+      "ego_kmh": 36.26810611284051,
+      "gap_m": 74.06687366589745,
+      "closing_kmh": 80.89930837871103,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0441",
+      "decision": "WARN",
+      "start_s": 16.24,
+      "duration_s": 0.01,
+      "ego_kmh": 23.850781425352682,
+      "gap_m": 6.123347198541789,
+      "closing_kmh": 24.490295364433766,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0441",
+      "decision": "BRAKE",
+      "start_s": 16.25,
+      "duration_s": 0.45,
+      "ego_kmh": 23.673023041573597,
+      "gap_m": 5.578744595442532,
+      "closing_kmh": 24.490295364433766,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0444",
+      "decision": "WARN",
+      "start_s": 0.46,
+      "duration_s": 0.14,
+      "ego_kmh": 19.306545878442524,
+      "gap_m": 5.6451861553236435,
+      "closing_kmh": 19.802703398244965,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0444",
+      "decision": "BRAKE",
+      "start_s": 0.6,
+      "duration_s": 0.02,
+      "ego_kmh": 19.610691563276138,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0447",
+      "decision": "BRAKE",
+      "start_s": 7.33,
+      "duration_s": 0.22,
+      "ego_kmh": 9.410873192445994,
+      "gap_m": 7.784095951977597,
+      "closing_kmh": 34.7964985404407,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0471",
+      "decision": "WARN",
+      "start_s": 18.98,
+      "duration_s": 0.46,
+      "ego_kmh": 19.810162686356254,
+      "gap_m": 55.10075055329173,
+      "closing_kmh": 73.6467024713637,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0475",
+      "decision": "WARN",
+      "start_s": 3.92,
+      "duration_s": 0.73,
+      "ego_kmh": 23.3723778121308,
+      "gap_m": 9.716152743614693,
+      "closing_kmh": 24.15794826094067,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0475",
+      "decision": "BRAKE",
+      "start_s": 4.65,
+      "duration_s": 0.47,
+      "ego_kmh": 21.65099442587709,
+      "gap_m": 5.512950020966808,
+      "closing_kmh": 22.24696843729391,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0506",
+      "decision": "WARN",
+      "start_s": 12.87,
+      "duration_s": 1.22,
+      "ego_kmh": 36.731014619878025,
+      "gap_m": 21.35832635485497,
+      "closing_kmh": 36.368970559863605,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0518",
+      "decision": "WARN",
+      "start_s": 9.86,
+      "duration_s": 0.63,
+      "ego_kmh": 7.292790157381904,
+      "gap_m": 16.646152686745374,
+      "closing_kmh": 39.137746223039045,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0518",
+      "decision": "BRAKE",
+      "start_s": 13.07,
+      "duration_s": 0.15,
+      "ego_kmh": 10.559120159526618,
+      "gap_m": 11.059492323644836,
+      "closing_kmh": 38.04279930960527,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0525",
+      "decision": "WARN",
+      "start_s": 4.44,
+      "duration_s": 0.65,
+      "ego_kmh": 12.873352745717915,
+      "gap_m": 6.769616941337838,
+      "closing_kmh": 13.350651914142519,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0532",
+      "decision": "WARN",
+      "start_s": 3.6,
+      "duration_s": 1.0,
+      "ego_kmh": 22.508711705676134,
+      "gap_m": 37.85338833095257,
+      "closing_kmh": 55.935495008510834,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0536",
+      "decision": "WARN",
+      "start_s": 14.72,
+      "duration_s": 0.85,
+      "ego_kmh": 15.0883753347292,
+      "gap_m": 7.571448252357054,
+      "closing_kmh": 15.346754147285342,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0537",
+      "decision": "WARN",
+      "start_s": 0.66,
+      "duration_s": 0.91,
+      "ego_kmh": 23.29076837692364,
+      "gap_m": 12.240846622971151,
+      "closing_kmh": 23.309932959107506,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0537",
+      "decision": "BRAKE",
+      "start_s": 1.57,
+      "duration_s": 4.29,
+      "ego_kmh": 22.788941790292192,
+      "gap_m": 5.9444461535545985,
+      "closing_kmh": 23.705513726680927,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0543",
+      "decision": "WARN",
+      "start_s": 3.15,
+      "duration_s": 0.02,
+      "ego_kmh": 25.522941131231665,
+      "gap_m": 39.59898309079617,
+      "closing_kmh": 72.95117940333893,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0543",
+      "decision": "BRAKE",
+      "start_s": 3.17,
+      "duration_s": 0.56,
+      "ego_kmh": 25.522941131231665,
+      "gap_m": 39.59898309079617,
+      "closing_kmh": 72.95117940333893,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0543",
+      "decision": "WARN",
+      "start_s": 5.34,
+      "duration_s": 0.56,
+      "ego_kmh": 28.14682287852497,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0570",
+      "decision": "WARN",
+      "start_s": 9.03,
+      "duration_s": 0.72,
+      "ego_kmh": 8.67165636259318,
+      "gap_m": 9.543226967422868,
+      "closing_kmh": 18.599616642079283,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0571",
+      "decision": "WARN",
+      "start_s": 10.97,
+      "duration_s": 1.47,
+      "ego_kmh": 24.896316929243813,
+      "gap_m": 12.965195084201312,
+      "closing_kmh": 26.887254942300302,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0577",
+      "decision": "WARN",
+      "start_s": 1.22,
+      "duration_s": 0.64,
+      "ego_kmh": 23.26608218253371,
+      "gap_m": 12.42588286842605,
+      "closing_kmh": 23.198451854397952,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0580",
+      "decision": "WARN",
+      "start_s": 5.69,
+      "duration_s": 0.79,
+      "ego_kmh": 33.651570924281856,
+      "gap_m": 80.07858793729835,
+      "closing_kmh": 92.840406003537,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0598",
+      "decision": "WARN",
+      "start_s": 3.16,
+      "duration_s": 0.13,
+      "ego_kmh": 7.842637039007175,
+      "gap_m": 12.047009727610561,
+      "closing_kmh": 35.34860578314705,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0598",
+      "decision": "BRAKE",
+      "start_s": 3.29,
+      "duration_s": 0.09,
+      "ego_kmh": 7.787446980599019,
+      "gap_m": 13.11653170028275,
+      "closing_kmh": 39.970302064967434,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0648",
+      "decision": "BRAKE",
+      "start_s": 11.48,
+      "duration_s": 0.91,
+      "ego_kmh": 26.954993011958283,
+      "gap_m": 23.77636009574103,
+      "closing_kmh": 65.5774907731477,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0648",
+      "decision": "WARN",
+      "start_s": 17.87,
+      "duration_s": 0.56,
+      "ego_kmh": 24.935793072546286,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0658",
+      "decision": "BRAKE",
+      "start_s": 18.9,
+      "duration_s": 0.08,
+      "ego_kmh": 20.69806355199794,
+      "gap_m": 14.83628680488215,
+      "closing_kmh": 49.91394671059606,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0659",
+      "decision": "WARN",
+      "start_s": 3.01,
+      "duration_s": 0.56,
+      "ego_kmh": 35.15102987496767,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0667",
+      "decision": "BRAKE",
+      "start_s": 17.43,
+      "duration_s": 1.18,
+      "ego_kmh": 27.878140079890336,
+      "gap_m": 45.75683289036115,
+      "closing_kmh": 81.09130045013073,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0671",
+      "decision": "WARN",
+      "start_s": 3.73,
+      "duration_s": 0.56,
+      "ego_kmh": 26.14204466749804,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0685",
+      "decision": "WARN",
+      "start_s": 2.05,
+      "duration_s": 0.06,
+      "ego_kmh": 11.305756978672788,
+      "gap_m": 2.5772478441263837,
+      "closing_kmh": 10.3629280054228,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0685",
+      "decision": "BRAKE",
+      "start_s": 2.11,
+      "duration_s": 0.09,
+      "ego_kmh": 11.533070326037521,
+      "gap_m": 2.360995307044872,
+      "closing_kmh": 10.3629280054228,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0685",
+      "decision": "WARN",
+      "start_s": 13.91,
+      "duration_s": 0.57,
+      "ego_kmh": 22.129248007957557,
+      "gap_m": 84.84330199296616,
+      "closing_kmh": 22.550760395982493,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0686",
+      "decision": "WARN",
+      "start_s": 3.15,
+      "duration_s": 1.15,
+      "ego_kmh": 10.959570600375775,
+      "gap_m": 13.323674860635705,
+      "closing_kmh": 25.40767866462389,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0689",
+      "decision": "WARN",
+      "start_s": 15.33,
+      "duration_s": 0.63,
+      "ego_kmh": 12.680890450761265,
+      "gap_m": 25.45667416868431,
+      "closing_kmh": 48.86974534234162,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0695",
+      "decision": "WARN",
+      "start_s": 11.79,
+      "duration_s": 0.7,
+      "ego_kmh": 30.38549743086474,
+      "gap_m": 17.90604047389847,
+      "closing_kmh": 41.68790575228593,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0695",
+      "decision": "WARN",
+      "start_s": 12.59,
+      "duration_s": 0.71,
+      "ego_kmh": 19.903919468846254,
+      "gap_m": 11.975362630258505,
+      "closing_kmh": 31.60159985109425,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0697",
+      "decision": "BRAKE",
+      "start_s": 17.57,
+      "duration_s": 0.15,
+      "ego_kmh": 33.19422750762888,
+      "gap_m": 45.27492902421126,
+      "closing_kmh": 82.26678513436033,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0707",
+      "decision": "WARN",
+      "start_s": 12.15,
+      "duration_s": 0.71,
+      "ego_kmh": 31.94460358074898,
+      "gap_m": 17.32586197141902,
+      "closing_kmh": 31.40176599669935,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0708",
+      "decision": "WARN",
+      "start_s": 14.27,
+      "duration_s": 0.78,
+      "ego_kmh": 36.05477081412471,
+      "gap_m": 12.581476994243754,
+      "closing_kmh": 29.503082050662545,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0709",
+      "decision": "WARN",
+      "start_s": 10.19,
+      "duration_s": 0.86,
+      "ego_kmh": 20.240760351094572,
+      "gap_m": 49.7554514000725,
+      "closing_kmh": 67.0182394438725,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0712",
+      "decision": "WARN",
+      "start_s": 7.24,
+      "duration_s": 0.64,
+      "ego_kmh": 21.306558150553197,
+      "gap_m": 9.550748516558563,
+      "closing_kmh": 20.754057761112758,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0716",
+      "decision": "WARN",
+      "start_s": 11.38,
+      "duration_s": 0.36,
+      "ego_kmh": 13.646672503745899,
+      "gap_m": 4.333345647756517,
+      "closing_kmh": 13.005376675325547,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0716",
+      "decision": "BRAKE",
+      "start_s": 11.74,
+      "duration_s": 0.81,
+      "ego_kmh": 15.240434969569634,
+      "gap_m": 3.212170998635246,
+      "closing_kmh": 14.106381153675779,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0741",
+      "decision": "WARN",
+      "start_s": 6.88,
+      "duration_s": 0.85,
+      "ego_kmh": 7.3357009469935015,
+      "gap_m": 37.79387318371451,
+      "closing_kmh": 58.64770825505153,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0751",
+      "decision": "WARN",
+      "start_s": 11.99,
+      "duration_s": 1.36,
+      "ego_kmh": 22.609905492202476,
+      "gap_m": 34.26388213194455,
+      "closing_kmh": 50.85818930132965,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0760",
+      "decision": "WARN",
+      "start_s": 17.99,
+      "duration_s": 0.63,
+      "ego_kmh": 13.56582044420717,
+      "gap_m": 6.124865668901406,
+      "closing_kmh": 13.44391140513739,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0761",
+      "decision": "WARN",
+      "start_s": 4.69,
+      "duration_s": 1.22,
+      "ego_kmh": 22.58336204786574,
+      "gap_m": 11.76726563748283,
+      "closing_kmh": 22.843337325386738,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0761",
+      "decision": "WARN",
+      "start_s": 12.66,
+      "duration_s": 0.01,
+      "ego_kmh": 26.14066543628956,
+      "gap_m": 49.329835893705486,
+      "closing_kmh": 60.70792452462397,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0761",
+      "decision": "BRAKE",
+      "start_s": 12.67,
+      "duration_s": 1.16,
+      "ego_kmh": 26.14066543628956,
+      "gap_m": 49.329835893705486,
+      "closing_kmh": 60.70792452462397,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0763",
+      "decision": "WARN",
+      "start_s": 8.54,
+      "duration_s": 0.2,
+      "ego_kmh": 23.745479724500996,
+      "gap_m": 42.4078755832719,
+      "closing_kmh": 72.55560690528094,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0763",
+      "decision": "BRAKE",
+      "start_s": 8.74,
+      "duration_s": 0.02,
+      "ego_kmh": 23.726370727781486,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0764",
+      "decision": "WARN",
+      "start_s": 5.86,
+      "duration_s": 0.93,
+      "ego_kmh": 22.427276240727803,
+      "gap_m": 48.15643882883873,
+      "closing_kmh": 69.56698348767601,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0847",
+      "decision": "WARN",
+      "start_s": 10.8,
+      "duration_s": 1.08,
+      "ego_kmh": 34.492496448610424,
+      "gap_m": 18.45364978908984,
+      "closing_kmh": 35.10662254628498,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0848",
+      "decision": "BRAKE",
+      "start_s": 12.83,
+      "duration_s": 0.08,
+      "ego_kmh": 36.14276580189036,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0851",
+      "decision": "WARN",
+      "start_s": 0.99,
+      "duration_s": 0.01,
+      "ego_kmh": 38.555734996438346,
+      "gap_m": 12.054768751437113,
+      "closing_kmh": 36.880104759393774,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0851",
+      "decision": "BRAKE",
+      "start_s": 1.0,
+      "duration_s": 0.36,
+      "ego_kmh": 38.555734996438346,
+      "gap_m": 12.054768751437113,
+      "closing_kmh": 36.880104759393774,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0852",
+      "decision": "WARN",
+      "start_s": 12.65,
+      "duration_s": 0.64,
+      "ego_kmh": 26.953818181786342,
+      "gap_m": 11.194552336586568,
+      "closing_kmh": 24.498230007134662,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0858",
+      "decision": "WARN",
+      "start_s": 6.33,
+      "duration_s": 1.02,
+      "ego_kmh": 15.785830216441596,
+      "gap_m": 18.792596722038354,
+      "closing_kmh": 35.22417657194713,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0858",
+      "decision": "WARN",
+      "start_s": 8.29,
+      "duration_s": 0.13,
+      "ego_kmh": 12.490977280486053,
+      "gap_m": 11.737158278845808,
+      "closing_kmh": 34.85174704532434,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0858",
+      "decision": "BRAKE",
+      "start_s": 8.42,
+      "duration_s": 0.39,
+      "ego_kmh": 12.56199838294257,
+      "gap_m": 11.0629125989743,
+      "closing_kmh": 34.8442738922942,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0858",
+      "decision": "WARN",
+      "start_s": 9.04,
+      "duration_s": 0.18,
+      "ego_kmh": 13.821359271140947,
+      "gap_m": 12.801529207177495,
+      "closing_kmh": 36.112456731693015,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0858",
+      "decision": "BRAKE",
+      "start_s": 9.22,
+      "duration_s": 0.27,
+      "ego_kmh": 14.147336012490827,
+      "gap_m": 29.356333083264992,
+      "closing_kmh": 14.259729548654427,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0863",
+      "decision": "BRAKE",
+      "start_s": 7.53,
+      "duration_s": 0.22,
+      "ego_kmh": 16.36706438354851,
+      "gap_m": 10.53786769915408,
+      "closing_kmh": 40.70604950804383,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0868",
+      "decision": "WARN",
+      "start_s": 17.38,
+      "duration_s": 1.25,
+      "ego_kmh": 26.390027624420128,
+      "gap_m": 40.11477371032063,
+      "closing_kmh": 56.37687626937332,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0872",
+      "decision": "WARN",
+      "start_s": 19.88,
+      "duration_s": 0.01,
+      "ego_kmh": 26.687494286496772,
+      "gap_m": 34.546585565390444,
+      "closing_kmh": 50.37044528369569,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0876",
+      "decision": "WARN",
+      "start_s": 17.65,
+      "duration_s": 0.64,
+      "ego_kmh": 36.771274409484995,
+      "gap_m": 19.56505047988172,
+      "closing_kmh": 34.67661975355987,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0876",
+      "decision": "WARN",
+      "start_s": 19.3,
+      "duration_s": 0.62,
+      "ego_kmh": 38.23993756557002,
+      "gap_m": 22.089265461180744,
+      "closing_kmh": 36.772224122612776,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0885",
+      "decision": "WARN",
+      "start_s": 18.12,
+      "duration_s": 0.57,
+      "ego_kmh": 29.908358983187497,
+      "gap_m": 16.323250804619892,
+      "closing_kmh": 28.862555841627493,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0891",
+      "decision": "WARN",
+      "start_s": 5.57,
+      "duration_s": 0.11,
+      "ego_kmh": 19.75861375706395,
+      "gap_m": 15.247464509828426,
+      "closing_kmh": 41.515781270782625,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0891",
+      "decision": "BRAKE",
+      "start_s": 5.68,
+      "duration_s": 0.04,
+      "ego_kmh": 20.26989909860139,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0891",
+      "decision": "WARN",
+      "start_s": 5.87,
+      "duration_s": 0.64,
+      "ego_kmh": 21.371247634851354,
+      "gap_m": 25.100721881616305,
+      "closing_kmh": 51.08663246258248,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0893",
+      "decision": "WARN",
+      "start_s": 14.13,
+      "duration_s": 0.27,
+      "ego_kmh": 19.130282013319217,
+      "gap_m": 17.737134392209395,
+      "closing_kmh": 42.47322414958985,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0893",
+      "decision": "BRAKE",
+      "start_s": 14.4,
+      "duration_s": 0.72,
+      "ego_kmh": 19.47429445809919,
+      "gap_m": 15.116053335074891,
+      "closing_kmh": 42.34418691497991,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0896",
+      "decision": "WARN",
+      "start_s": 7.77,
+      "duration_s": 1.02,
+      "ego_kmh": 16.649798969841065,
+      "gap_m": 8.421406004486524,
+      "closing_kmh": 16.759275074453583,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0896",
+      "decision": "WARN",
+      "start_s": 15.09,
+      "duration_s": 1.09,
+      "ego_kmh": 22.68943459410587,
+      "gap_m": 21.952733549820767,
+      "closing_kmh": 36.83973876680305,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1002",
+      "decision": "WARN",
+      "start_s": 1.52,
+      "duration_s": 0.64,
+      "ego_kmh": 25.891434148875117,
+      "gap_m": 13.30796118743929,
+      "closing_kmh": 26.57000652461546,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1003",
+      "decision": "WARN",
+      "start_s": 6.03,
+      "duration_s": 1.24,
+      "ego_kmh": 26.036964101477697,
+      "gap_m": 71.6289031157722,
+      "closing_kmh": 26.49568114526825,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1003",
+      "decision": "WARN",
+      "start_s": 12.38,
+      "duration_s": 0.64,
+      "ego_kmh": 29.15168717036254,
+      "gap_m": 54.24988084829376,
+      "closing_kmh": 72.61139792026674,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1007",
+      "decision": "WARN",
+      "start_s": 1.22,
+      "duration_s": 1.47,
+      "ego_kmh": 11.065207527520467,
+      "gap_m": 11.80472363020358,
+      "closing_kmh": 22.147128825549476,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1007",
+      "decision": "WARN",
+      "start_s": 9.14,
+      "duration_s": 0.72,
+      "ego_kmh": 22.961345415614385,
+      "gap_m": 8.265942869306308,
+      "closing_kmh": 20.05785257246564,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1008",
+      "decision": "WARN",
+      "start_s": 0.46,
+      "duration_s": 0.01,
+      "ego_kmh": 22.09645981841762,
+      "gap_m": 5.030062847667534,
+      "closing_kmh": 22.126806090930568,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1008",
+      "decision": "BRAKE",
+      "start_s": 0.47,
+      "duration_s": 0.44,
+      "ego_kmh": 22.09645981841762,
+      "gap_m": 5.030062847667534,
+      "closing_kmh": 22.126806090930568,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1008",
+      "decision": "WARN",
+      "start_s": 9.73,
+      "duration_s": 1.02,
+      "ego_kmh": 25.968794578072192,
+      "gap_m": 29.8558209044567,
+      "closing_kmh": 55.5193283308368,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1008",
+      "decision": "BRAKE",
+      "start_s": 10.75,
+      "duration_s": 0.41,
+      "ego_kmh": 25.985684553868435,
+      "gap_m": 25.187380292612485,
+      "closing_kmh": 57.07867603157224,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1009",
+      "decision": "BRAKE",
+      "start_s": 4.24,
+      "duration_s": 0.38,
+      "ego_kmh": 23.816742900231038,
+      "gap_m": 17.325904946779367,
+      "closing_kmh": 61.91270570594818,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1012",
+      "decision": "WARN",
+      "start_s": 6.27,
+      "duration_s": 0.8,
+      "ego_kmh": 20.860375119565457,
+      "gap_m": 36.41317176098436,
+      "closing_kmh": 56.7496090629389,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1012",
+      "decision": "WARN",
+      "start_s": 8.08,
+      "duration_s": 0.95,
+      "ego_kmh": 22.324403859294115,
+      "gap_m": 35.61965445548435,
+      "closing_kmh": 58.03831147427424,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1012",
+      "decision": "WARN",
+      "start_s": 9.44,
+      "duration_s": 1.7,
+      "ego_kmh": 21.662781493600423,
+      "gap_m": 39.62223631190121,
+      "closing_kmh": 56.86952878606608,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1013",
+      "decision": "WARN",
+      "start_s": 10.27,
+      "duration_s": 0.01,
+      "ego_kmh": 26.066539853603267,
+      "gap_m": 33.390531010564594,
+      "closing_kmh": 67.5757788258508,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1013",
+      "decision": "BRAKE",
+      "start_s": 10.28,
+      "duration_s": 0.52,
+      "ego_kmh": 26.066539853603267,
+      "gap_m": 33.390531010564594,
+      "closing_kmh": 67.5757788258508,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1015",
+      "decision": "WARN",
+      "start_s": 14.7,
+      "duration_s": 0.56,
+      "ego_kmh": 23.373474500280373,
+      "gap_m": 16.310908570356137,
+      "closing_kmh": 23.751998100424153,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1016",
+      "decision": "WARN",
+      "start_s": 17.16,
+      "duration_s": 0.87,
+      "ego_kmh": 16.341296937300037,
+      "gap_m": 21.64772592184552,
+      "closing_kmh": 37.67919215936758,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1017",
+      "decision": "WARN",
+      "start_s": 0.23,
+      "duration_s": 0.57,
+      "ego_kmh": 20.28736071095681,
+      "gap_m": 34.442625349403244,
+      "closing_kmh": 55.944161670525254,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1017",
+      "decision": "WARN",
+      "start_s": 1.9,
+      "duration_s": 0.57,
+      "ego_kmh": 18.989211458093724,
+      "gap_m": 44.56824710095523,
+      "closing_kmh": 56.17348326038972,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1050",
+      "decision": "BRAKE",
+      "start_s": 15.81,
+      "duration_s": 3.62,
+      "ego_kmh": 48.376030691363844,
+      "gap_m": 1.564061296186389,
+      "closing_kmh": 48.53772218925811,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1052",
+      "decision": "WARN",
+      "start_s": 14.39,
+      "duration_s": 0.64,
+      "ego_kmh": 38.79789514524589,
+      "gap_m": 22.829180315569797,
+      "closing_kmh": 38.406973733648755,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1053",
+      "decision": "WARN",
+      "start_s": 15.24,
+      "duration_s": 1.17,
+      "ego_kmh": 38.636134767799575,
+      "gap_m": 56.977080371604835,
+      "closing_kmh": 71.99383734570827,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1053",
+      "decision": "WARN",
+      "start_s": 19.46,
+      "duration_s": 0.31,
+      "ego_kmh": 40.441305387094204,
+      "gap_m": 23.99940591721236,
+      "closing_kmh": 40.182675915006165,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1054",
+      "decision": "WARN",
+      "start_s": 0.75,
+      "duration_s": 0.95,
+      "ego_kmh": 17.750288451777603,
+      "gap_m": 8.225773298343402,
+      "closing_kmh": 17.15726220969947,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1054",
+      "decision": "WARN",
+      "start_s": 10.33,
+      "duration_s": 0.64,
+      "ego_kmh": 29.395518225664425,
+      "gap_m": 12.576699229854917,
+      "closing_kmh": 24.799102761016574,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1056",
+      "decision": "WARN",
+      "start_s": 5.96,
+      "duration_s": 1.01,
+      "ego_kmh": 24.259676131086014,
+      "gap_m": 17.95485907953172,
+      "closing_kmh": 30.365914217001226,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1056",
+      "decision": "WARN",
+      "start_s": 15.14,
+      "duration_s": 0.95,
+      "ego_kmh": 39.82223317168901,
+      "gap_m": 24.129565674409193,
+      "closing_kmh": 40.12474811106966,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1058",
+      "decision": "WARN",
+      "start_s": 2.95,
+      "duration_s": 1.11,
+      "ego_kmh": 39.629617607204686,
+      "gap_m": 48.479260868377025,
+      "closing_kmh": 64.78384155429322,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1058",
+      "decision": "BRAKE",
+      "start_s": 4.06,
+      "duration_s": 4.31,
+      "ego_kmh": 35.27240953442157,
+      "gap_m": 29.990320669259326,
+      "closing_kmh": 61.46799390423936,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1058",
+      "decision": "WARN",
+      "start_s": 10.69,
+      "duration_s": 2.07,
+      "ego_kmh": 29.875108785059552,
+      "gap_m": 15.696240432917943,
+      "closing_kmh": 29.46732152535959,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1058",
+      "decision": "BRAKE",
+      "start_s": 18.58,
+      "duration_s": 0.45,
+      "ego_kmh": 28.33515083590881,
+      "gap_m": 18.185794673369337,
+      "closing_kmh": 50.46382241445077,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1078",
+      "decision": "WARN",
+      "start_s": 3.17,
+      "duration_s": 1.01,
+      "ego_kmh": 56.357160250052154,
+      "gap_m": 40.49625800784453,
+      "closing_kmh": 56.68980094185216,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1078",
+      "decision": "WARN",
+      "start_s": 7.89,
+      "duration_s": 0.72,
+      "ego_kmh": 60.91088846333342,
+      "gap_m": 44.28008812997422,
+      "closing_kmh": 61.11243807316356,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1080",
+      "decision": "WARN",
+      "start_s": 12.39,
+      "duration_s": 1.16,
+      "ego_kmh": 45.70471874951623,
+      "gap_m": 33.211587067491664,
+      "closing_kmh": 45.75847200978216,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1087",
+      "decision": "WARN",
+      "start_s": 18.42,
+      "duration_s": 1.14,
+      "ego_kmh": 27.578396753574744,
+      "gap_m": 15.874593274312264,
+      "closing_kmh": 28.122206381347905,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1088",
+      "decision": "WARN",
+      "start_s": 2.41,
+      "duration_s": 0.57,
+      "ego_kmh": 20.368918970590293,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-1089",
+      "decision": "WARN",
+      "start_s": 3.69,
+      "duration_s": 0.56,
+      "ego_kmh": 16.403955106943236,
+      "gap_m": 13.738602140246105,
+      "closing_kmh": 16.74461918113717,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1091",
+      "decision": "WARN",
+      "start_s": 7.59,
+      "duration_s": 0.64,
+      "ego_kmh": 17.686095495536005,
+      "gap_m": 8.869652954912262,
+      "closing_kmh": 24.73954396301413,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1092",
+      "decision": "WARN",
+      "start_s": 11.88,
+      "duration_s": 0.64,
+      "ego_kmh": 22.901604548644062,
+      "gap_m": 11.843483759522723,
+      "closing_kmh": 25.7336024863919,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1095",
+      "decision": "WARN",
+      "start_s": 8.57,
+      "duration_s": 1.24,
+      "ego_kmh": 53.61925094905647,
+      "gap_m": 36.37980963207144,
+      "closing_kmh": 54.04565262249933,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1105",
+      "decision": "WARN",
+      "start_s": 5.11,
+      "duration_s": 0.71,
+      "ego_kmh": 26.189771500575528,
+      "gap_m": 13.54709836353955,
+      "closing_kmh": 26.816784253901787,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1105",
+      "decision": "WARN",
+      "start_s": 12.1,
+      "duration_s": 0.64,
+      "ego_kmh": 17.098386993194694,
+      "gap_m": 8.958653018351246,
+      "closing_kmh": 17.532082293972078,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1106",
+      "decision": "WARN",
+      "start_s": 1.96,
+      "duration_s": 0.57,
+      "ego_kmh": 62.59283059257198,
+      "gap_m": 91.48334490221197,
+      "closing_kmh": 63.552920044108184,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1106",
+      "decision": "WARN",
+      "start_s": 5.88,
+      "duration_s": 1.09,
+      "ego_kmh": 65.11874880596706,
+      "gap_m": 51.13826586643531,
+      "closing_kmh": 65.20919568439396,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1106",
+      "decision": "WARN",
+      "start_s": 16.93,
+      "duration_s": 1.33,
+      "ego_kmh": 62.139747636561076,
+      "gap_m": 48.45359849350635,
+      "closing_kmh": 62.67045955815195,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1107",
+      "decision": "WARN",
+      "start_s": 11.43,
+      "duration_s": 1.62,
+      "ego_kmh": 57.28819423521929,
+      "gap_m": 40.81171526141111,
+      "closing_kmh": 56.89681287029971,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1107",
+      "decision": "WARN",
+      "start_s": 13.76,
+      "duration_s": 1.09,
+      "ego_kmh": 57.229759099310165,
+      "gap_m": 35.5065549289486,
+      "closing_kmh": 57.57027209283619,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1107",
+      "decision": "WARN",
+      "start_s": 15.64,
+      "duration_s": 0.64,
+      "ego_kmh": 58.57782484474055,
+      "gap_m": 42.73419829014083,
+      "closing_kmh": 58.993210692930475,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1107",
+      "decision": "WARN",
+      "start_s": 17.22,
+      "duration_s": 0.86,
+      "ego_kmh": 57.361277942768616,
+      "gap_m": 41.459829259858324,
+      "closing_kmh": 57.717523786800655,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1107",
+      "decision": "WARN",
+      "start_s": 18.43,
+      "duration_s": 0.63,
+      "ego_kmh": 56.265867778631254,
+      "gap_m": 34.761224795323905,
+      "closing_kmh": 56.327359270556485,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1107",
+      "decision": "WARN",
+      "start_s": 19.78,
+      "duration_s": 0.01,
+      "ego_kmh": 56.49246291883285,
+      "gap_m": 38.76009746348835,
+      "closing_kmh": 56.91316442778707,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1108",
+      "decision": "WARN",
+      "start_s": 10.55,
+      "duration_s": 1.16,
+      "ego_kmh": 8.736853201048575,
+      "gap_m": 4.058095330215395,
+      "closing_kmh": 8.485086946273183,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1109",
+      "decision": "WARN",
+      "start_s": 15.1,
+      "duration_s": 0.86,
+      "ego_kmh": 9.04558665344576,
+      "gap_m": 2.882385783998262,
+      "closing_kmh": 5.603234040105942,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1110",
+      "decision": "WARN",
+      "start_s": 11.64,
+      "duration_s": 1.4,
+      "ego_kmh": 36.588436492629405,
+      "gap_m": 16.40679965345362,
+      "closing_kmh": 36.56955189608927,
+      "lead": 0
+     }
+    ]
+   },
+   "radar + network": {
+    "labelled": 57214,
+    "found": 30355,
+    "wrong_vehicle": 3363,
+    "nothing": 23496,
+    "extra": 9395,
+    "empty": 123160,
+    "found_percent": 53.05519628063062,
+    "extra_percent": 7.628288405326405,
+    "gap_error_m": 0.4187593304912376,
+    "closing_error_ms": 0.1120691530300042,
+    "ranges": [
+     {
+      "range": "0-20 m",
+      "labelled": 24195,
+      "found_percent": 75.1808224839843,
+      "gap_error_m": 0.32750560479749513
+     },
+     {
+      "range": "20-40 m",
+      "labelled": 18825,
+      "found_percent": 43.35192563081009,
+      "gap_error_m": 0.589759723460979
+     },
+     {
+      "range": "40-80 m",
+      "labelled": 14194,
+      "found_percent": 28.20910243764971,
+      "gap_error_m": 0.6838292039322909
+     }
+    ],
+    "warnings": 99,
+    "brakings": 35,
+    "events": [
+     {
+      "scene": "scene-0007",
+      "decision": "WARN",
+      "start_s": 12.31,
+      "duration_s": 0.57,
+      "ego_kmh": 11.765185820126579,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0031",
+      "decision": "WARN",
+      "start_s": 1.22,
+      "duration_s": 0.64,
+      "ego_kmh": 30.713235617978864,
+      "gap_m": 12.799927683532758,
+      "closing_kmh": 25.658942127527066,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0044",
+      "decision": "WARN",
+      "start_s": 5.38,
+      "duration_s": 0.94,
+      "ego_kmh": 28.7849532598664,
+      "gap_m": 21.012141875362012,
+      "closing_kmh": 41.50153372600839,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0044",
+      "decision": "WARN",
+      "start_s": 6.44,
+      "duration_s": 0.14,
+      "ego_kmh": 24.888720040450004,
+      "gap_m": 13.5947590590944,
+      "closing_kmh": 38.00555333753644,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0044",
+      "decision": "BRAKE",
+      "start_s": 6.58,
+      "duration_s": 0.24,
+      "ego_kmh": 24.75083468460378,
+      "gap_m": 12.835056258998605,
+      "closing_kmh": 37.224338544475735,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0064",
+      "decision": "WARN",
+      "start_s": 0.36,
+      "duration_s": 0.03,
+      "ego_kmh": 17.022610412596393,
+      "gap_m": 4.141661577874209,
+      "closing_kmh": 16.91844071805791,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0064",
+      "decision": "BRAKE",
+      "start_s": 0.39,
+      "duration_s": 0.27,
+      "ego_kmh": 17.1591671228142,
+      "gap_m": 3.791473135672412,
+      "closing_kmh": 16.902709205467833,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0065",
+      "decision": "WARN",
+      "start_s": 4.24,
+      "duration_s": 0.64,
+      "ego_kmh": 14.225519953742777,
+      "gap_m": 20.86950431941968,
+      "closing_kmh": 38.45575433287195,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0068",
+      "decision": "BRAKE",
+      "start_s": 9.35,
+      "duration_s": 0.22,
+      "ego_kmh": 17.91697107967153,
+      "gap_m": 1.9080183709026564,
+      "closing_kmh": 20.023303446896797,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0168",
+      "decision": "WARN",
+      "start_s": 2.58,
+      "duration_s": 1.09,
+      "ego_kmh": 32.741987037431755,
+      "gap_m": 35.42946982002765,
+      "closing_kmh": 52.250871783342824,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0171",
+      "decision": "WARN",
+      "start_s": 18.74,
+      "duration_s": 0.57,
+      "ego_kmh": 32.56756026425886,
+      "gap_m": 23.95596622446471,
+      "closing_kmh": 33.309395726626356,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0172",
+      "decision": "WARN",
+      "start_s": 4.14,
+      "duration_s": 0.57,
+      "ego_kmh": 24.144678033206876,
+      "gap_m": 19.541766239412034,
+      "closing_kmh": 24.98027938423968,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0174",
+      "decision": "WARN",
+      "start_s": 18.81,
+      "duration_s": 0.61,
+      "ego_kmh": 33.23099029323239,
+      "gap_m": 45.62181108294258,
+      "closing_kmh": 64.15111529628831,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0185",
+      "decision": "WARN",
+      "start_s": 15.74,
+      "duration_s": 0.64,
+      "ego_kmh": 7.9064274082354284,
+      "gap_m": 2.9684358569074005,
+      "closing_kmh": 7.130563652569668,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0190",
+      "decision": "WARN",
+      "start_s": 0.84,
+      "duration_s": 0.64,
+      "ego_kmh": 27.24255262176611,
+      "gap_m": 24.668332784242743,
+      "closing_kmh": 53.78170961543903,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0196",
+      "decision": "WARN",
+      "start_s": 3.1,
+      "duration_s": 1.39,
+      "ego_kmh": 24.803591855842285,
+      "gap_m": 14.75203432962071,
+      "closing_kmh": 24.362221858649676,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0200",
+      "decision": "BRAKE",
+      "start_s": 1.39,
+      "duration_s": 0.15,
+      "ego_kmh": 20.930220335580213,
+      "gap_m": 2.953063359930905,
+      "closing_kmh": 20.435767064881365,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0203",
+      "decision": "WARN",
+      "start_s": 0.59,
+      "duration_s": 0.63,
+      "ego_kmh": 19.867736581374974,
+      "gap_m": 16.66038900090118,
+      "closing_kmh": 31.073854534411847,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0203",
+      "decision": "WARN",
+      "start_s": 13.65,
+      "duration_s": 0.57,
+      "ego_kmh": 9.662098554290926,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0203",
+      "decision": "WARN",
+      "start_s": 18.64,
+      "duration_s": 0.67,
+      "ego_kmh": 17.080708309630285,
+      "gap_m": 32.60011779909819,
+      "closing_kmh": 47.56521846354719,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0204",
+      "decision": "WARN",
+      "start_s": 9.88,
+      "duration_s": 0.56,
+      "ego_kmh": 30.990570700229355,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0212",
+      "decision": "WARN",
+      "start_s": 2.35,
+      "duration_s": 0.71,
+      "ego_kmh": 32.05807762233942,
+      "gap_m": 55.72880318720187,
+      "closing_kmh": 70.11283628100387,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0212",
+      "decision": "WARN",
+      "start_s": 3.15,
+      "duration_s": 0.29,
+      "ego_kmh": 32.6428574687985,
+      "gap_m": 40.35693068475988,
+      "closing_kmh": 69.44489581412388,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0212",
+      "decision": "BRAKE",
+      "start_s": 3.44,
+      "duration_s": 1.69,
+      "ego_kmh": 32.49879227856893,
+      "gap_m": 35.33043454208367,
+      "closing_kmh": 68.31420285408626,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0220",
+      "decision": "WARN",
+      "start_s": 1.32,
+      "duration_s": 1.0,
+      "ego_kmh": 29.18119653591827,
+      "gap_m": 60.470944727932384,
+      "closing_kmh": 74.04942054664834,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0220",
+      "decision": "WARN",
+      "start_s": 15.44,
+      "duration_s": 0.58,
+      "ego_kmh": 24.826196736799492,
+      "gap_m": 22.07099162777494,
+      "closing_kmh": 39.88840427928757,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0220",
+      "decision": "BRAKE",
+      "start_s": 16.02,
+      "duration_s": 0.66,
+      "ego_kmh": 24.631850155088006,
+      "gap_m": 15.954172422982026,
+      "closing_kmh": 43.00944012264741,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0229",
+      "decision": "WARN",
+      "start_s": 12.52,
+      "duration_s": 1.07,
+      "ego_kmh": 35.70314929414734,
+      "gap_m": 62.348742891165024,
+      "closing_kmh": 82.56885124816546,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0230",
+      "decision": "BRAKE",
+      "start_s": 3.15,
+      "duration_s": 0.3,
+      "ego_kmh": 20.37226528523706,
+      "gap_m": 27.75486030164058,
+      "closing_kmh": 66.24594179696352,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0247",
+      "decision": "WARN",
+      "start_s": 6.07,
+      "duration_s": 0.63,
+      "ego_kmh": 28.961449102994795,
+      "gap_m": 50.695415252526765,
+      "closing_kmh": 69.47453997211764,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0263",
+      "decision": "WARN",
+      "start_s": 16.83,
+      "duration_s": 0.71,
+      "ego_kmh": 32.42593251712548,
+      "gap_m": 41.327012991095984,
+      "closing_kmh": 56.72839734292363,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0284",
+      "decision": "BRAKE",
+      "start_s": 6.19,
+      "duration_s": 0.08,
+      "ego_kmh": 22.54774325942605,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0286",
+      "decision": "WARN",
+      "start_s": 18.67,
+      "duration_s": 0.64,
+      "ego_kmh": 28.90285558055369,
+      "gap_m": 13.166437065971923,
+      "closing_kmh": 26.700523091286183,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0299",
+      "decision": "WARN",
+      "start_s": 10.88,
+      "duration_s": 0.86,
+      "ego_kmh": 25.421656852999355,
+      "gap_m": 34.78428494190796,
+      "closing_kmh": 51.59927456860903,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0318",
+      "decision": "WARN",
+      "start_s": 1.1,
+      "duration_s": 1.23,
+      "ego_kmh": 26.532878004870337,
+      "gap_m": 51.00247216300457,
+      "closing_kmh": 65.56699964143391,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0321",
+      "decision": "WARN",
+      "start_s": 16.38,
+      "duration_s": 0.93,
+      "ego_kmh": 36.1041233133979,
+      "gap_m": 13.78776939820056,
+      "closing_kmh": 32.11445245831144,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0349",
+      "decision": "WARN",
+      "start_s": 0.91,
+      "duration_s": 1.16,
+      "ego_kmh": 10.18642214538047,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0350",
+      "decision": "WARN",
+      "start_s": 5.53,
+      "duration_s": 0.64,
+      "ego_kmh": 32.9638867571477,
+      "gap_m": 48.99035360867087,
+      "closing_kmh": 67.51338505504863,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0372",
+      "decision": "WARN",
+      "start_s": 16.72,
+      "duration_s": 0.61,
+      "ego_kmh": 7.442195215119968,
+      "gap_m": 15.920432943272317,
+      "closing_kmh": 28.351391848417617,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0385",
+      "decision": "WARN",
+      "start_s": 4.83,
+      "duration_s": 0.57,
+      "ego_kmh": 23.89559534067292,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0393",
+      "decision": "WARN",
+      "start_s": 14.13,
+      "duration_s": 0.95,
+      "ego_kmh": 31.55807737028176,
+      "gap_m": 66.18516664290243,
+      "closing_kmh": 78.88219563613887,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0393",
+      "decision": "BRAKE",
+      "start_s": 15.08,
+      "duration_s": 0.33,
+      "ego_kmh": 31.51619060874132,
+      "gap_m": 48.774161736141224,
+      "closing_kmh": 78.88325942168763,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0395",
+      "decision": "WARN",
+      "start_s": 9.68,
+      "duration_s": 0.72,
+      "ego_kmh": 24.582536473645643,
+      "gap_m": 65.23288344172012,
+      "closing_kmh": 78.5021959452536,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0398",
+      "decision": "WARN",
+      "start_s": 10.87,
+      "duration_s": 1.77,
+      "ego_kmh": 24.73492742335335,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0398",
+      "decision": "WARN",
+      "start_s": 13.14,
+      "duration_s": 0.56,
+      "ego_kmh": 15.870906896449029,
+      "gap_m": 22.015120511059703,
+      "closing_kmh": 16.511982128299408,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0398",
+      "decision": "WARN",
+      "start_s": 13.74,
+      "duration_s": 0.72,
+      "ego_kmh": 15.532398902716233,
+      "gap_m": 14.179829416816045,
+      "closing_kmh": 25.68984891793348,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0403",
+      "decision": "WARN",
+      "start_s": 15.77,
+      "duration_s": 0.56,
+      "ego_kmh": 48.13898581805665,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0407",
+      "decision": "WARN",
+      "start_s": 13.47,
+      "duration_s": 1.0,
+      "ego_kmh": 29.035226568573794,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0410",
+      "decision": "WARN",
+      "start_s": 12.67,
+      "duration_s": 0.93,
+      "ego_kmh": 32.39677065236077,
+      "gap_m": 41.873028700486984,
+      "closing_kmh": 63.844131621809524,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0421",
+      "decision": "WARN",
+      "start_s": 15.4,
+      "duration_s": 1.24,
+      "ego_kmh": 14.090806584142276,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0422",
+      "decision": "WARN",
+      "start_s": 4.3,
+      "duration_s": 1.16,
+      "ego_kmh": 17.77819130529128,
+      "gap_m": 20.048424509301444,
+      "closing_kmh": 36.45565156863303,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0424",
+      "decision": "WARN",
+      "start_s": 8.46,
+      "duration_s": 0.95,
+      "ego_kmh": 28.133430818355603,
+      "gap_m": 44.60580258873471,
+      "closing_kmh": 61.592156419403345,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0424",
+      "decision": "WARN",
+      "start_s": 10.73,
+      "duration_s": 0.64,
+      "ego_kmh": 31.313464678452746,
+      "gap_m": 41.33063303063287,
+      "closing_kmh": 63.367018525188975,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0425",
+      "decision": "WARN",
+      "start_s": 18.78,
+      "duration_s": 1.02,
+      "ego_kmh": 12.889113211535806,
+      "gap_m": 11.563854191072927,
+      "closing_kmh": 22.596058309893273,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0431",
+      "decision": "BRAKE",
+      "start_s": 9.08,
+      "duration_s": 0.15,
+      "ego_kmh": 22.729234652108552,
+      "gap_m": 2.4212053318757984,
+      "closing_kmh": 24.06042899971487,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0439",
+      "decision": "WARN",
+      "start_s": 11.4,
+      "duration_s": 0.56,
+      "ego_kmh": 36.26810611284051,
+      "gap_m": 74.06687366589745,
+      "closing_kmh": 80.89930837871103,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0447",
+      "decision": "WARN",
+      "start_s": 5.3,
+      "duration_s": 0.56,
+      "ego_kmh": 18.340700082238847,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0447",
+      "decision": "BRAKE",
+      "start_s": 7.33,
+      "duration_s": 0.22,
+      "ego_kmh": 9.410873192445994,
+      "gap_m": 7.784095951977597,
+      "closing_kmh": 34.7964985404407,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0471",
+      "decision": "WARN",
+      "start_s": 18.98,
+      "duration_s": 0.46,
+      "ego_kmh": 19.810162686356254,
+      "gap_m": 55.10075055329173,
+      "closing_kmh": 73.6467024713637,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0518",
+      "decision": "WARN",
+      "start_s": 9.86,
+      "duration_s": 0.63,
+      "ego_kmh": 7.292790157381904,
+      "gap_m": 16.646152686745374,
+      "closing_kmh": 39.137746223039045,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0518",
+      "decision": "BRAKE",
+      "start_s": 13.07,
+      "duration_s": 0.15,
+      "ego_kmh": 10.559120159526618,
+      "gap_m": 11.059492323644836,
+      "closing_kmh": 38.04279930960527,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0532",
+      "decision": "WARN",
+      "start_s": 3.6,
+      "duration_s": 1.0,
+      "ego_kmh": 22.508711705676134,
+      "gap_m": 37.85338833095257,
+      "closing_kmh": 55.935495008510834,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0537",
+      "decision": "WARN",
+      "start_s": 1.62,
+      "duration_s": 0.01,
+      "ego_kmh": 22.647869592664605,
+      "gap_m": 5.483704895088844,
+      "closing_kmh": 23.705513726680927,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0537",
+      "decision": "BRAKE",
+      "start_s": 1.63,
+      "duration_s": 0.14,
+      "ego_kmh": 22.647869592664605,
+      "gap_m": 5.483704895088844,
+      "closing_kmh": 23.705513726680927,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0543",
+      "decision": "WARN",
+      "start_s": 3.15,
+      "duration_s": 0.02,
+      "ego_kmh": 25.522941131231665,
+      "gap_m": 39.59898309079617,
+      "closing_kmh": 72.95117940333893,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0543",
+      "decision": "BRAKE",
+      "start_s": 3.17,
+      "duration_s": 0.56,
+      "ego_kmh": 25.522941131231665,
+      "gap_m": 39.59898309079617,
+      "closing_kmh": 72.95117940333893,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0570",
+      "decision": "WARN",
+      "start_s": 9.03,
+      "duration_s": 0.72,
+      "ego_kmh": 8.67165636259318,
+      "gap_m": 9.543226967422868,
+      "closing_kmh": 18.599616642079283,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0577",
+      "decision": "WARN",
+      "start_s": 1.29,
+      "duration_s": 0.57,
+      "ego_kmh": 23.26608218253371,
+      "gap_m": 12.42588286842605,
+      "closing_kmh": 23.198451854397952,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0598",
+      "decision": "WARN",
+      "start_s": 3.16,
+      "duration_s": 0.13,
+      "ego_kmh": 7.842637039007175,
+      "gap_m": 12.047009727610561,
+      "closing_kmh": 35.34860578314705,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0598",
+      "decision": "BRAKE",
+      "start_s": 3.29,
+      "duration_s": 0.09,
+      "ego_kmh": 7.787446980599019,
+      "gap_m": 13.11653170028275,
+      "closing_kmh": 39.970302064967434,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0648",
+      "decision": "BRAKE",
+      "start_s": 11.48,
+      "duration_s": 0.31,
+      "ego_kmh": 26.954993011958283,
+      "gap_m": 23.77636009574103,
+      "closing_kmh": 65.5774907731477,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0648",
+      "decision": "WARN",
+      "start_s": 17.87,
+      "duration_s": 0.56,
+      "ego_kmh": 24.935793072546286,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0658",
+      "decision": "BRAKE",
+      "start_s": 18.9,
+      "duration_s": 0.08,
+      "ego_kmh": 20.69806355199794,
+      "gap_m": 14.83628680488215,
+      "closing_kmh": 49.91394671059606,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0667",
+      "decision": "BRAKE",
+      "start_s": 17.43,
+      "duration_s": 0.3,
+      "ego_kmh": 27.878140079890336,
+      "gap_m": 45.75683289036115,
+      "closing_kmh": 81.09130045013073,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0667",
+      "decision": "BRAKE",
+      "start_s": 18.24,
+      "duration_s": 0.22,
+      "ego_kmh": 24.953319876926447,
+      "gap_m": 26.908980021368492,
+      "closing_kmh": 76.89460462084571,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0671",
+      "decision": "WARN",
+      "start_s": 3.73,
+      "duration_s": 0.56,
+      "ego_kmh": 26.14204466749804,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0686",
+      "decision": "WARN",
+      "start_s": 3.15,
+      "duration_s": 1.15,
+      "ego_kmh": 10.959570600375775,
+      "gap_m": 13.323674860635705,
+      "closing_kmh": 25.40767866462389,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0689",
+      "decision": "WARN",
+      "start_s": 15.33,
+      "duration_s": 0.63,
+      "ego_kmh": 12.680890450761265,
+      "gap_m": 25.45667416868431,
+      "closing_kmh": 48.86974534234162,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0695",
+      "decision": "WARN",
+      "start_s": 11.79,
+      "duration_s": 0.7,
+      "ego_kmh": 30.38549743086474,
+      "gap_m": 17.90604047389847,
+      "closing_kmh": 41.68790575228593,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0695",
+      "decision": "WARN",
+      "start_s": 12.59,
+      "duration_s": 0.71,
+      "ego_kmh": 19.903919468846254,
+      "gap_m": 11.975362630258505,
+      "closing_kmh": 31.60159985109425,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0697",
+      "decision": "BRAKE",
+      "start_s": 17.57,
+      "duration_s": 0.15,
+      "ego_kmh": 33.19422750762888,
+      "gap_m": 45.27492902421126,
+      "closing_kmh": 82.26678513436033,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0708",
+      "decision": "WARN",
+      "start_s": 14.27,
+      "duration_s": 0.78,
+      "ego_kmh": 36.05477081412471,
+      "gap_m": 12.581476994243754,
+      "closing_kmh": 29.503082050662545,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0709",
+      "decision": "WARN",
+      "start_s": 10.19,
+      "duration_s": 0.86,
+      "ego_kmh": 20.240760351094572,
+      "gap_m": 49.7554514000725,
+      "closing_kmh": 67.0182394438725,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0716",
+      "decision": "WARN",
+      "start_s": 11.38,
+      "duration_s": 0.36,
+      "ego_kmh": 13.646672503745899,
+      "gap_m": 4.333345647756517,
+      "closing_kmh": 13.005376675325547,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0716",
+      "decision": "BRAKE",
+      "start_s": 11.74,
+      "duration_s": 0.3,
+      "ego_kmh": 15.240434969569634,
+      "gap_m": 3.212170998635246,
+      "closing_kmh": 14.106381153675779,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0741",
+      "decision": "WARN",
+      "start_s": 6.88,
+      "duration_s": 0.85,
+      "ego_kmh": 7.3357009469935015,
+      "gap_m": 37.79387318371451,
+      "closing_kmh": 58.64770825505153,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0751",
+      "decision": "WARN",
+      "start_s": 11.99,
+      "duration_s": 1.36,
+      "ego_kmh": 22.609905492202476,
+      "gap_m": 34.26388213194455,
+      "closing_kmh": 50.85818930132965,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0761",
+      "decision": "WARN",
+      "start_s": 12.66,
+      "duration_s": 0.01,
+      "ego_kmh": 26.14066543628956,
+      "gap_m": 49.329835893705486,
+      "closing_kmh": 60.70792452462397,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0761",
+      "decision": "BRAKE",
+      "start_s": 12.67,
+      "duration_s": 0.94,
+      "ego_kmh": 26.14066543628956,
+      "gap_m": 49.329835893705486,
+      "closing_kmh": 60.70792452462397,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0763",
+      "decision": "WARN",
+      "start_s": 8.54,
+      "duration_s": 0.2,
+      "ego_kmh": 23.745479724500996,
+      "gap_m": 42.4078755832719,
+      "closing_kmh": 72.55560690528094,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0763",
+      "decision": "BRAKE",
+      "start_s": 8.74,
+      "duration_s": 0.02,
+      "ego_kmh": 23.726370727781486,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0764",
+      "decision": "WARN",
+      "start_s": 5.86,
+      "duration_s": 0.93,
+      "ego_kmh": 22.427276240727803,
+      "gap_m": 48.15643882883873,
+      "closing_kmh": 69.56698348767601,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0848",
+      "decision": "BRAKE",
+      "start_s": 12.83,
+      "duration_s": 0.08,
+      "ego_kmh": 36.14276580189036,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0858",
+      "decision": "WARN",
+      "start_s": 6.33,
+      "duration_s": 1.02,
+      "ego_kmh": 15.785830216441596,
+      "gap_m": 18.792596722038354,
+      "closing_kmh": 35.22417657194713,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0858",
+      "decision": "WARN",
+      "start_s": 8.29,
+      "duration_s": 0.13,
+      "ego_kmh": 12.490977280486053,
+      "gap_m": 11.737158278845808,
+      "closing_kmh": 34.85174704532434,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0858",
+      "decision": "BRAKE",
+      "start_s": 8.42,
+      "duration_s": 0.17,
+      "ego_kmh": 12.56199838294257,
+      "gap_m": 11.0629125989743,
+      "closing_kmh": 34.8442738922942,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0858",
+      "decision": "WARN",
+      "start_s": 9.04,
+      "duration_s": 0.18,
+      "ego_kmh": 13.821359271140947,
+      "gap_m": 12.801529207177495,
+      "closing_kmh": 36.112456731693015,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0858",
+      "decision": "BRAKE",
+      "start_s": 9.22,
+      "duration_s": 0.05,
+      "ego_kmh": 14.147336012490827,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0863",
+      "decision": "BRAKE",
+      "start_s": 7.53,
+      "duration_s": 0.15,
+      "ego_kmh": 16.36706438354851,
+      "gap_m": 10.53786769915408,
+      "closing_kmh": 40.70604950804383,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0868",
+      "decision": "WARN",
+      "start_s": 17.38,
+      "duration_s": 1.25,
+      "ego_kmh": 26.390027624420128,
+      "gap_m": 40.11477371032063,
+      "closing_kmh": 56.37687626937332,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0872",
+      "decision": "WARN",
+      "start_s": 19.88,
+      "duration_s": 0.01,
+      "ego_kmh": 26.687494286496772,
+      "gap_m": 34.546585565390444,
+      "closing_kmh": 50.37044528369569,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0891",
+      "decision": "WARN",
+      "start_s": 5.57,
+      "duration_s": 0.11,
+      "ego_kmh": 19.75861375706395,
+      "gap_m": 15.247464509828426,
+      "closing_kmh": 41.515781270782625,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0891",
+      "decision": "BRAKE",
+      "start_s": 5.68,
+      "duration_s": 0.04,
+      "ego_kmh": 20.26989909860139,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0891",
+      "decision": "WARN",
+      "start_s": 5.87,
+      "duration_s": 0.64,
+      "ego_kmh": 21.371247634851354,
+      "gap_m": 25.100721881616305,
+      "closing_kmh": 51.08663246258248,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0893",
+      "decision": "WARN",
+      "start_s": 14.13,
+      "duration_s": 0.27,
+      "ego_kmh": 19.130282013319217,
+      "gap_m": 17.737134392209395,
+      "closing_kmh": 42.47322414958985,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0893",
+      "decision": "BRAKE",
+      "start_s": 14.4,
+      "duration_s": 0.41,
+      "ego_kmh": 19.47429445809919,
+      "gap_m": 15.116053335074891,
+      "closing_kmh": 42.34418691497991,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0896",
+      "decision": "WARN",
+      "start_s": 7.77,
+      "duration_s": 1.02,
+      "ego_kmh": 16.649798969841065,
+      "gap_m": 8.421406004486524,
+      "closing_kmh": 16.759275074453583,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0896",
+      "decision": "WARN",
+      "start_s": 15.09,
+      "duration_s": 1.09,
+      "ego_kmh": 22.68943459410587,
+      "gap_m": 21.952733549820767,
+      "closing_kmh": 36.83973876680305,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1003",
+      "decision": "WARN",
+      "start_s": 6.03,
+      "duration_s": 1.24,
+      "ego_kmh": 26.036964101477697,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-1003",
+      "decision": "WARN",
+      "start_s": 12.38,
+      "duration_s": 0.64,
+      "ego_kmh": 29.15168717036254,
+      "gap_m": 54.24988084829376,
+      "closing_kmh": 72.61139792026674,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1007",
+      "decision": "WARN",
+      "start_s": 1.22,
+      "duration_s": 1.47,
+      "ego_kmh": 11.065207527520467,
+      "gap_m": 11.80472363020358,
+      "closing_kmh": 22.147128825549476,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1008",
+      "decision": "WARN",
+      "start_s": 9.73,
+      "duration_s": 1.02,
+      "ego_kmh": 25.968794578072192,
+      "gap_m": 29.8558209044567,
+      "closing_kmh": 55.5193283308368,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1008",
+      "decision": "BRAKE",
+      "start_s": 10.75,
+      "duration_s": 0.41,
+      "ego_kmh": 25.985684553868435,
+      "gap_m": 25.187380292612485,
+      "closing_kmh": 57.07867603157224,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1009",
+      "decision": "BRAKE",
+      "start_s": 4.24,
+      "duration_s": 0.23,
+      "ego_kmh": 23.816742900231038,
+      "gap_m": 17.325904946779367,
+      "closing_kmh": 61.91270570594818,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1012",
+      "decision": "WARN",
+      "start_s": 6.27,
+      "duration_s": 0.8,
+      "ego_kmh": 20.860375119565457,
+      "gap_m": 36.41317176098436,
+      "closing_kmh": 56.7496090629389,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1012",
+      "decision": "WARN",
+      "start_s": 8.08,
+      "duration_s": 0.95,
+      "ego_kmh": 22.324403859294115,
+      "gap_m": 35.61965445548435,
+      "closing_kmh": 58.03831147427424,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1012",
+      "decision": "WARN",
+      "start_s": 9.44,
+      "duration_s": 1.7,
+      "ego_kmh": 21.662781493600423,
+      "gap_m": 39.62223631190121,
+      "closing_kmh": 56.86952878606608,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1013",
+      "decision": "WARN",
+      "start_s": 10.27,
+      "duration_s": 0.01,
+      "ego_kmh": 26.066539853603267,
+      "gap_m": 33.390531010564594,
+      "closing_kmh": 67.5757788258508,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1013",
+      "decision": "BRAKE",
+      "start_s": 10.28,
+      "duration_s": 0.44,
+      "ego_kmh": 26.066539853603267,
+      "gap_m": 33.390531010564594,
+      "closing_kmh": 67.5757788258508,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1016",
+      "decision": "WARN",
+      "start_s": 17.16,
+      "duration_s": 0.87,
+      "ego_kmh": 16.341296937300037,
+      "gap_m": 21.64772592184552,
+      "closing_kmh": 37.67919215936758,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1017",
+      "decision": "WARN",
+      "start_s": 0.23,
+      "duration_s": 0.57,
+      "ego_kmh": 20.28736071095681,
+      "gap_m": 34.442625349403244,
+      "closing_kmh": 55.944161670525254,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1017",
+      "decision": "WARN",
+      "start_s": 1.9,
+      "duration_s": 0.57,
+      "ego_kmh": 18.989211458093724,
+      "gap_m": 44.56824710095523,
+      "closing_kmh": 56.17348326038972,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1053",
+      "decision": "WARN",
+      "start_s": 15.24,
+      "duration_s": 1.17,
+      "ego_kmh": 38.636134767799575,
+      "gap_m": 56.977080371604835,
+      "closing_kmh": 71.99383734570827,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1056",
+      "decision": "WARN",
+      "start_s": 5.96,
+      "duration_s": 1.01,
+      "ego_kmh": 24.259676131086014,
+      "gap_m": 17.95485907953172,
+      "closing_kmh": 30.365914217001226,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1058",
+      "decision": "WARN",
+      "start_s": 2.95,
+      "duration_s": 1.11,
+      "ego_kmh": 39.629617607204686,
+      "gap_m": 48.479260868377025,
+      "closing_kmh": 64.78384155429322,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1058",
+      "decision": "BRAKE",
+      "start_s": 4.06,
+      "duration_s": 0.1,
+      "ego_kmh": 35.27240953442157,
+      "gap_m": 29.990320669259326,
+      "closing_kmh": 61.46799390423936,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1058",
+      "decision": "WARN",
+      "start_s": 10.69,
+      "duration_s": 0.94,
+      "ego_kmh": 29.875108785059552,
+      "gap_m": 15.696240432917943,
+      "closing_kmh": 29.46732152535959,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1058",
+      "decision": "BRAKE",
+      "start_s": 18.58,
+      "duration_s": 0.3,
+      "ego_kmh": 28.33515083590881,
+      "gap_m": 18.185794673369337,
+      "closing_kmh": 50.46382241445077,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1087",
+      "decision": "WARN",
+      "start_s": 18.42,
+      "duration_s": 1.14,
+      "ego_kmh": 27.578396753574744,
+      "gap_m": 15.874593274312264,
+      "closing_kmh": 28.122206381347905,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1088",
+      "decision": "WARN",
+      "start_s": 2.41,
+      "duration_s": 0.57,
+      "ego_kmh": 20.368918970590293,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-1095",
+      "decision": "BRAKE",
+      "start_s": 9.1,
+      "duration_s": 0.3,
+      "ego_kmh": 54.09757379909799,
+      "gap_m": 52.36159008255704,
+      "closing_kmh": 92.16290849562264,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1105",
+      "decision": "WARN",
+      "start_s": 12.1,
+      "duration_s": 0.64,
+      "ego_kmh": 17.098386993194694,
+      "gap_m": 8.958653018351246,
+      "closing_kmh": 17.532082293972078,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1108",
+      "decision": "WARN",
+      "start_s": 10.55,
+      "duration_s": 1.16,
+      "ego_kmh": 8.736853201048575,
+      "gap_m": 4.058095330215395,
+      "closing_kmh": 8.485086946273183,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1109",
+      "decision": "WARN",
+      "start_s": 15.1,
+      "duration_s": 0.86,
+      "ego_kmh": 9.04558665344576,
+      "gap_m": 2.882385783998262,
+      "closing_kmh": 5.603234040105942,
+      "lead": 0
+     }
+    ]
+   },
+   "network, no oncoming": {
+    "labelled": 57214,
+    "found": 30275,
+    "wrong_vehicle": 2841,
+    "nothing": 24098,
+    "extra": 5138,
+    "empty": 123160,
+    "found_percent": 52.91537036389695,
+    "extra_percent": 4.171809028905489,
+    "gap_error_m": 0.41889617850164385,
+    "closing_error_ms": 0.11102870292241895,
+    "ranges": [
+     {
+      "range": "0-20 m",
+      "labelled": 24195,
+      "found_percent": 74.97416821657367,
+      "gap_error_m": 0.327191373320459
+     },
+     {
+      "range": "20-40 m",
+      "labelled": 18825,
+      "found_percent": 43.15006640106242,
+      "gap_error_m": 0.5904020538544295
+     },
+     {
+      "range": "40-80 m",
+      "labelled": 14194,
+      "found_percent": 28.26546428068198,
+      "gap_error_m": 0.6839827989515399
+     }
+    ],
+    "warnings": 23,
+    "brakings": 6,
+    "events": [
+     {
+      "scene": "scene-0007",
+      "decision": "WARN",
+      "start_s": 12.31,
+      "duration_s": 0.57,
+      "ego_kmh": 11.765185820126579,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0031",
+      "decision": "WARN",
+      "start_s": 1.22,
+      "duration_s": 0.64,
+      "ego_kmh": 30.713235617978864,
+      "gap_m": 12.799927683532758,
+      "closing_kmh": 25.658942127527066,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0064",
+      "decision": "WARN",
+      "start_s": 0.36,
+      "duration_s": 0.03,
+      "ego_kmh": 17.022610412596393,
+      "gap_m": 4.141661577874209,
+      "closing_kmh": 16.91844071805791,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0064",
+      "decision": "BRAKE",
+      "start_s": 0.39,
+      "duration_s": 0.27,
+      "ego_kmh": 17.1591671228142,
+      "gap_m": 3.791473135672412,
+      "closing_kmh": 16.902709205467833,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0068",
+      "decision": "BRAKE",
+      "start_s": 9.35,
+      "duration_s": 0.22,
+      "ego_kmh": 17.91697107967153,
+      "gap_m": 1.9080183709026564,
+      "closing_kmh": 20.023303446896797,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0171",
+      "decision": "WARN",
+      "start_s": 18.74,
+      "duration_s": 0.57,
+      "ego_kmh": 32.56756026425886,
+      "gap_m": 23.95596622446471,
+      "closing_kmh": 33.309395726626356,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0172",
+      "decision": "WARN",
+      "start_s": 4.14,
+      "duration_s": 0.57,
+      "ego_kmh": 24.144678033206876,
+      "gap_m": 19.541766239412034,
+      "closing_kmh": 24.98027938423968,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0185",
+      "decision": "WARN",
+      "start_s": 15.74,
+      "duration_s": 0.64,
+      "ego_kmh": 7.9064274082354284,
+      "gap_m": 2.9684358569074005,
+      "closing_kmh": 7.130563652569668,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0196",
+      "decision": "WARN",
+      "start_s": 3.55,
+      "duration_s": 0.94,
+      "ego_kmh": 24.936278239599275,
+      "gap_m": 12.170064899500996,
+      "closing_kmh": 28.114892764050396,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0200",
+      "decision": "BRAKE",
+      "start_s": 1.39,
+      "duration_s": 0.15,
+      "ego_kmh": 20.930220335580213,
+      "gap_m": 2.953063359930905,
+      "closing_kmh": 20.435767064881365,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0286",
+      "decision": "WARN",
+      "start_s": 18.67,
+      "duration_s": 0.64,
+      "ego_kmh": 28.90285558055369,
+      "gap_m": 13.166437065971923,
+      "closing_kmh": 26.700523091286183,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0321",
+      "decision": "WARN",
+      "start_s": 16.38,
+      "duration_s": 0.93,
+      "ego_kmh": 36.1041233133979,
+      "gap_m": 13.78776939820056,
+      "closing_kmh": 32.11445245831144,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0385",
+      "decision": "WARN",
+      "start_s": 4.83,
+      "duration_s": 0.57,
+      "ego_kmh": 23.89559534067292,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0398",
+      "decision": "WARN",
+      "start_s": 10.87,
+      "duration_s": 1.77,
+      "ego_kmh": 24.73492742335335,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0421",
+      "decision": "WARN",
+      "start_s": 15.4,
+      "duration_s": 1.24,
+      "ego_kmh": 14.090806584142276,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0431",
+      "decision": "BRAKE",
+      "start_s": 9.08,
+      "duration_s": 0.15,
+      "ego_kmh": 22.729234652108552,
+      "gap_m": 2.4212053318757984,
+      "closing_kmh": 24.06042899971487,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0537",
+      "decision": "WARN",
+      "start_s": 1.62,
+      "duration_s": 0.01,
+      "ego_kmh": 22.647869592664605,
+      "gap_m": 5.483704895088844,
+      "closing_kmh": 23.705513726680927,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0537",
+      "decision": "BRAKE",
+      "start_s": 1.63,
+      "duration_s": 0.14,
+      "ego_kmh": 22.647869592664605,
+      "gap_m": 5.483704895088844,
+      "closing_kmh": 23.705513726680927,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0577",
+      "decision": "WARN",
+      "start_s": 1.29,
+      "duration_s": 0.57,
+      "ego_kmh": 23.26608218253371,
+      "gap_m": 12.42588286842605,
+      "closing_kmh": 23.198451854397952,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0708",
+      "decision": "WARN",
+      "start_s": 14.27,
+      "duration_s": 0.78,
+      "ego_kmh": 36.05477081412471,
+      "gap_m": 12.581476994243754,
+      "closing_kmh": 29.503082050662545,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0716",
+      "decision": "WARN",
+      "start_s": 11.38,
+      "duration_s": 0.36,
+      "ego_kmh": 13.646672503745899,
+      "gap_m": 4.333345647756517,
+      "closing_kmh": 13.005376675325547,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0716",
+      "decision": "BRAKE",
+      "start_s": 11.74,
+      "duration_s": 0.3,
+      "ego_kmh": 15.240434969569634,
+      "gap_m": 3.212170998635246,
+      "closing_kmh": 14.106381153675779,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0896",
+      "decision": "WARN",
+      "start_s": 7.77,
+      "duration_s": 1.02,
+      "ego_kmh": 16.649798969841065,
+      "gap_m": 8.421406004486524,
+      "closing_kmh": 16.759275074453583,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1058",
+      "decision": "WARN",
+      "start_s": 10.69,
+      "duration_s": 0.94,
+      "ego_kmh": 29.875108785059552,
+      "gap_m": 15.696240432917943,
+      "closing_kmh": 29.46732152535959,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1087",
+      "decision": "WARN",
+      "start_s": 18.42,
+      "duration_s": 1.14,
+      "ego_kmh": 27.578396753574744,
+      "gap_m": 15.874593274312264,
+      "closing_kmh": 28.122206381347905,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1088",
+      "decision": "WARN",
+      "start_s": 2.41,
+      "duration_s": 0.57,
+      "ego_kmh": 20.368918970590293,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-1105",
+      "decision": "WARN",
+      "start_s": 12.1,
+      "duration_s": 0.64,
+      "ego_kmh": 17.098386993194694,
+      "gap_m": 8.958653018351246,
+      "closing_kmh": 17.532082293972078,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1108",
+      "decision": "WARN",
+      "start_s": 10.55,
+      "duration_s": 1.16,
+      "ego_kmh": 8.736853201048575,
+      "gap_m": 4.058095330215395,
+      "closing_kmh": 8.485086946273183,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1109",
+      "decision": "WARN",
+      "start_s": 15.1,
+      "duration_s": 0.86,
+      "ego_kmh": 9.04558665344576,
+      "gap_m": 2.882385783998262,
+      "closing_kmh": 5.603234040105942,
+      "lead": 0
+     }
+    ]
+   },
+   "network, no oncoming, steady 2": {
+    "labelled": 57214,
+    "found": 28567,
+    "wrong_vehicle": 2657,
+    "nothing": 25990,
+    "extra": 4401,
+    "empty": 123160,
+    "found_percent": 49.930087041633165,
+    "extra_percent": 3.573400454693082,
+    "gap_error_m": 0.4137001930771902,
+    "closing_error_ms": 0.10754314498839079,
+    "ranges": [
+     {
+      "range": "0-20 m",
+      "labelled": 24195,
+      "found_percent": 72.63484190948543,
+      "gap_error_m": 0.326155986674749
+     },
+     {
+      "range": "20-40 m",
+      "labelled": 18825,
+      "found_percent": 39.78220451527225,
+      "gap_error_m": 0.5961066218904421
+     },
+     {
+      "range": "40-80 m",
+      "labelled": 14194,
+      "found_percent": 24.686487248133012,
+      "gap_error_m": 0.690981953873937
+     }
+    ],
+    "warnings": 21,
+    "brakings": 6,
+    "events": [
+     {
+      "scene": "scene-0031",
+      "decision": "WARN",
+      "start_s": 1.3,
+      "duration_s": 0.56,
+      "ego_kmh": 30.7838590124504,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0064",
+      "decision": "WARN",
+      "start_s": 0.44,
+      "duration_s": 0.01,
+      "ego_kmh": 17.325741473407014,
+      "gap_m": 3.4402905785937614,
+      "closing_kmh": 16.902709205467833,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0064",
+      "decision": "BRAKE",
+      "start_s": 0.45,
+      "duration_s": 0.21,
+      "ego_kmh": 17.325741473407014,
+      "gap_m": 3.4402905785937614,
+      "closing_kmh": 16.902709205467833,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0068",
+      "decision": "BRAKE",
+      "start_s": 9.49,
+      "duration_s": 0.08,
+      "ego_kmh": 17.428407939463657,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0171",
+      "decision": "WARN",
+      "start_s": 18.74,
+      "duration_s": 0.57,
+      "ego_kmh": 32.56756026425886,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0185",
+      "decision": "WARN",
+      "start_s": 15.82,
+      "duration_s": 0.56,
+      "ego_kmh": 8.50011733603629,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0196",
+      "decision": "WARN",
+      "start_s": 3.62,
+      "duration_s": 0.87,
+      "ego_kmh": 25.0091750533563,
+      "gap_m": 11.951129591371888,
+      "closing_kmh": 27.986584732098233,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0200",
+      "decision": "BRAKE",
+      "start_s": 1.47,
+      "duration_s": 0.07,
+      "ego_kmh": 21.6281551857087,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0286",
+      "decision": "WARN",
+      "start_s": 18.74,
+      "duration_s": 0.57,
+      "ego_kmh": 29.025007547877536,
+      "gap_m": 48.23555101089245,
+      "closing_kmh": -9.665333208628851,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0321",
+      "decision": "WARN",
+      "start_s": 16.45,
+      "duration_s": 0.86,
+      "ego_kmh": 36.103972908075285,
+      "gap_m": 13.188671757186597,
+      "closing_kmh": 30.27939399785885,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0385",
+      "decision": "WARN",
+      "start_s": 4.83,
+      "duration_s": 0.57,
+      "ego_kmh": 23.89559534067292,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0398",
+      "decision": "WARN",
+      "start_s": 11.25,
+      "duration_s": 1.39,
+      "ego_kmh": 22.71381018687946,
+      "gap_m": 10.27293039607812,
+      "closing_kmh": 23.789686504957086,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0421",
+      "decision": "WARN",
+      "start_s": 16.0,
+      "duration_s": 0.64,
+      "ego_kmh": 11.776000808478996,
+      "gap_m": 4.296840376240661,
+      "closing_kmh": 12.604563569895639,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0431",
+      "decision": "BRAKE",
+      "start_s": 9.08,
+      "duration_s": 0.15,
+      "ego_kmh": 22.729234652108552,
+      "gap_m": 2.4212053318757984,
+      "closing_kmh": 24.06042899971487,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0537",
+      "decision": "WARN",
+      "start_s": 1.62,
+      "duration_s": 0.01,
+      "ego_kmh": 22.647869592664605,
+      "gap_m": 5.483704895088844,
+      "closing_kmh": 23.705513726680927,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0537",
+      "decision": "BRAKE",
+      "start_s": 1.63,
+      "duration_s": 0.14,
+      "ego_kmh": 22.647869592664605,
+      "gap_m": 5.483704895088844,
+      "closing_kmh": 23.705513726680927,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0577",
+      "decision": "WARN",
+      "start_s": 1.29,
+      "duration_s": 0.57,
+      "ego_kmh": 23.26608218253371,
+      "gap_m": 12.42588286842605,
+      "closing_kmh": 23.198451854397952,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0708",
+      "decision": "WARN",
+      "start_s": 14.35,
+      "duration_s": 0.7,
+      "ego_kmh": 36.05135194896119,
+      "gap_m": 12.007959218718558,
+      "closing_kmh": 29.503082050662545,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0716",
+      "decision": "WARN",
+      "start_s": 11.46,
+      "duration_s": 0.28,
+      "ego_kmh": 14.073985987807832,
+      "gap_m": 4.062149119849685,
+      "closing_kmh": 13.005376675325547,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0716",
+      "decision": "BRAKE",
+      "start_s": 11.74,
+      "duration_s": 0.3,
+      "ego_kmh": 15.240434969569634,
+      "gap_m": 3.212170998635246,
+      "closing_kmh": 14.106381153675779,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0896",
+      "decision": "WARN",
+      "start_s": 7.77,
+      "duration_s": 1.02,
+      "ego_kmh": 16.649798969841065,
+      "gap_m": 8.421406004486524,
+      "closing_kmh": 16.759275074453583,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1058",
+      "decision": "WARN",
+      "start_s": 10.69,
+      "duration_s": 0.94,
+      "ego_kmh": 29.875108785059552,
+      "gap_m": 15.696240432917943,
+      "closing_kmh": 29.46732152535959,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1087",
+      "decision": "WARN",
+      "start_s": 18.42,
+      "duration_s": 1.14,
+      "ego_kmh": 27.578396753574744,
+      "gap_m": 15.874593274312264,
+      "closing_kmh": 28.122206381347905,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1088",
+      "decision": "WARN",
+      "start_s": 2.41,
+      "duration_s": 0.57,
+      "ego_kmh": 20.368918970590293,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-1105",
+      "decision": "WARN",
+      "start_s": 12.1,
+      "duration_s": 0.64,
+      "ego_kmh": 17.098386993194694,
+      "gap_m": 8.958653018351246,
+      "closing_kmh": 17.532082293972078,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1108",
+      "decision": "WARN",
+      "start_s": 10.55,
+      "duration_s": 1.16,
+      "ego_kmh": 8.736853201048575,
+      "gap_m": 4.058095330215395,
+      "closing_kmh": 8.485086946273183,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1109",
+      "decision": "WARN",
+      "start_s": 15.1,
+      "duration_s": 0.86,
+      "ego_kmh": 9.04558665344576,
+      "gap_m": 2.882385783998262,
+      "closing_kmh": 5.603234040105942,
+      "lead": 0
+     }
+    ]
+   },
+   "network, no oncoming, steady 3": {
+    "labelled": 57214,
+    "found": 27003,
+    "wrong_vehicle": 2470,
+    "nothing": 27741,
+    "extra": 3808,
+    "empty": 123160,
+    "found_percent": 47.196490369489986,
+    "extra_percent": 3.091912958752842,
+    "gap_error_m": 0.4092029006167728,
+    "closing_error_ms": 0.10447210799120604,
+    "ranges": [
+     {
+      "range": "0-20 m",
+      "labelled": 24195,
+      "found_percent": 70.40297582145071,
+      "gap_error_m": 0.32610116661565947
+     },
+     {
+      "range": "20-40 m",
+      "labelled": 18825,
+      "found_percent": 36.743691899070384,
+      "gap_error_m": 0.6013728355708672
+     },
+     {
+      "range": "40-80 m",
+      "labelled": 14194,
+      "found_percent": 21.50204311680992,
+      "gap_error_m": 0.695275979636925
+     }
+    ],
+    "warnings": 17,
+    "brakings": 4,
+    "events": [
+     {
+      "scene": "scene-0064",
+      "decision": "BRAKE",
+      "start_s": 0.51,
+      "duration_s": 0.15,
+      "ego_kmh": 17.325741473407014,
+      "gap_m": 3.4402905785937614,
+      "closing_kmh": 16.902709205467833,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0171",
+      "decision": "WARN",
+      "start_s": 18.74,
+      "duration_s": 0.57,
+      "ego_kmh": 32.56756026425886,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0196",
+      "decision": "WARN",
+      "start_s": 3.69,
+      "duration_s": 0.8,
+      "ego_kmh": 25.0091750533563,
+      "gap_m": 11.951129591371888,
+      "closing_kmh": 27.986584732098233,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0321",
+      "decision": "WARN",
+      "start_s": 16.52,
+      "duration_s": 0.79,
+      "ego_kmh": 36.001540016284395,
+      "gap_m": 12.595558928193292,
+      "closing_kmh": 29.51232309920342,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0385",
+      "decision": "WARN",
+      "start_s": 4.83,
+      "duration_s": 0.57,
+      "ego_kmh": 23.89559534067292,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0398",
+      "decision": "WARN",
+      "start_s": 11.33,
+      "duration_s": 1.31,
+      "ego_kmh": 22.053767118319346,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0421",
+      "decision": "WARN",
+      "start_s": 16.07,
+      "duration_s": 0.57,
+      "ego_kmh": 11.494215959408361,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0431",
+      "decision": "BRAKE",
+      "start_s": 9.08,
+      "duration_s": 0.15,
+      "ego_kmh": 22.729234652108552,
+      "gap_m": 2.4212053318757984,
+      "closing_kmh": 24.06042899971487,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0537",
+      "decision": "WARN",
+      "start_s": 1.62,
+      "duration_s": 0.01,
+      "ego_kmh": 22.647869592664605,
+      "gap_m": 5.483704895088844,
+      "closing_kmh": 23.705513726680927,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0537",
+      "decision": "BRAKE",
+      "start_s": 1.63,
+      "duration_s": 0.14,
+      "ego_kmh": 22.647869592664605,
+      "gap_m": 5.483704895088844,
+      "closing_kmh": 23.705513726680927,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0577",
+      "decision": "WARN",
+      "start_s": 1.29,
+      "duration_s": 0.57,
+      "ego_kmh": 23.26608218253371,
+      "gap_m": 12.42588286842605,
+      "closing_kmh": 23.198451854397952,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0708",
+      "decision": "WARN",
+      "start_s": 14.42,
+      "duration_s": 0.63,
+      "ego_kmh": 36.023561466426365,
+      "gap_m": 11.392478720171173,
+      "closing_kmh": 29.503082050662545,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0716",
+      "decision": "WARN",
+      "start_s": 11.53,
+      "duration_s": 0.21,
+      "ego_kmh": 14.486875897072412,
+      "gap_m": 3.7757767627405032,
+      "closing_kmh": 14.106381153675779,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0716",
+      "decision": "BRAKE",
+      "start_s": 11.74,
+      "duration_s": 0.3,
+      "ego_kmh": 15.240434969569634,
+      "gap_m": 3.212170998635246,
+      "closing_kmh": 14.106381153675779,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0896",
+      "decision": "WARN",
+      "start_s": 7.77,
+      "duration_s": 1.02,
+      "ego_kmh": 16.649798969841065,
+      "gap_m": 8.421406004486524,
+      "closing_kmh": 16.759275074453583,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1058",
+      "decision": "WARN",
+      "start_s": 10.69,
+      "duration_s": 0.94,
+      "ego_kmh": 29.875108785059552,
+      "gap_m": 15.696240432917943,
+      "closing_kmh": 29.46732152535959,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1087",
+      "decision": "WARN",
+      "start_s": 18.42,
+      "duration_s": 1.14,
+      "ego_kmh": 27.578396753574744,
+      "gap_m": 15.874593274312264,
+      "closing_kmh": 28.122206381347905,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1088",
+      "decision": "WARN",
+      "start_s": 2.41,
+      "duration_s": 0.57,
+      "ego_kmh": 20.368918970590293,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-1105",
+      "decision": "WARN",
+      "start_s": 12.1,
+      "duration_s": 0.64,
+      "ego_kmh": 17.098386993194694,
+      "gap_m": 8.958653018351246,
+      "closing_kmh": 17.532082293972078,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1108",
+      "decision": "WARN",
+      "start_s": 10.55,
+      "duration_s": 1.16,
+      "ego_kmh": 8.736853201048575,
+      "gap_m": 4.058095330215395,
+      "closing_kmh": 8.485086946273183,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1109",
+      "decision": "WARN",
+      "start_s": 15.1,
+      "duration_s": 0.86,
+      "ego_kmh": 9.04558665344576,
+      "gap_m": 2.882385783998262,
+      "closing_kmh": 5.603234040105942,
+      "lead": 0
+     }
+    ]
+   },
+   "network, no oncoming, steady 4": {
+    "labelled": 57214,
+    "found": 25638,
+    "wrong_vehicle": 2283,
+    "nothing": 29293,
+    "extra": 3334,
+    "empty": 123160,
+    "found_percent": 44.8107106652218,
+    "extra_percent": 2.7070477427736277,
+    "gap_error_m": 0.40335379751197253,
+    "closing_error_ms": 0.10197150361235113,
+    "ranges": [
+     {
+      "range": "0-20 m",
+      "labelled": 24195,
+      "found_percent": 68.35296548873734,
+      "gap_error_m": 0.32540307020299863
+     },
+     {
+      "range": "20-40 m",
+      "labelled": 18825,
+      "found_percent": 34.066401062417,
+      "gap_error_m": 0.6052051276290271
+     },
+     {
+      "range": "40-80 m",
+      "labelled": 14194,
+      "found_percent": 18.93053402846273,
+      "gap_error_m": 0.6980269356048439
+     }
+    ],
+    "warnings": 16,
+    "brakings": 4,
+    "events": [
+     {
+      "scene": "scene-0064",
+      "decision": "BRAKE",
+      "start_s": 0.58,
+      "duration_s": 0.08,
+      "ego_kmh": 17.492902287458953,
+      "gap_m": 3.111079033923816,
+      "closing_kmh": 16.902709205467833,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0171",
+      "decision": "WARN",
+      "start_s": 18.74,
+      "duration_s": 0.57,
+      "ego_kmh": 32.56756026425886,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0196",
+      "decision": "WARN",
+      "start_s": 3.77,
+      "duration_s": 0.64,
+      "ego_kmh": 25.159471317636513,
+      "gap_m": 10.735679017257066,
+      "closing_kmh": 27.986584732098233,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0321",
+      "decision": "WARN",
+      "start_s": 16.6,
+      "duration_s": 0.71,
+      "ego_kmh": 35.88460101505365,
+      "gap_m": 12.018988491152179,
+      "closing_kmh": 29.51232309920342,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0385",
+      "decision": "WARN",
+      "start_s": 4.83,
+      "duration_s": 0.57,
+      "ego_kmh": 23.89559534067292,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0398",
+      "decision": "WARN",
+      "start_s": 11.78,
+      "duration_s": 0.86,
+      "ego_kmh": 19.25420247887684,
+      "gap_m": 10.405360970267264,
+      "closing_kmh": 20.255079806279703,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0431",
+      "decision": "BRAKE",
+      "start_s": 9.08,
+      "duration_s": 0.15,
+      "ego_kmh": 22.729234652108552,
+      "gap_m": 2.4212053318757984,
+      "closing_kmh": 24.06042899971487,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0537",
+      "decision": "WARN",
+      "start_s": 1.62,
+      "duration_s": 0.01,
+      "ego_kmh": 22.647869592664605,
+      "gap_m": 5.483704895088844,
+      "closing_kmh": 23.705513726680927,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0537",
+      "decision": "BRAKE",
+      "start_s": 1.63,
+      "duration_s": 0.14,
+      "ego_kmh": 22.647869592664605,
+      "gap_m": 5.483704895088844,
+      "closing_kmh": 23.705513726680927,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0577",
+      "decision": "WARN",
+      "start_s": 1.29,
+      "duration_s": 0.57,
+      "ego_kmh": 23.26608218253371,
+      "gap_m": 12.42588286842605,
+      "closing_kmh": 23.198451854397952,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0708",
+      "decision": "WARN",
+      "start_s": 14.49,
+      "duration_s": 0.56,
+      "ego_kmh": 35.99415905061779,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0716",
+      "decision": "WARN",
+      "start_s": 11.6,
+      "duration_s": 0.14,
+      "ego_kmh": 14.886793309700154,
+      "gap_m": 3.48270934239158,
+      "closing_kmh": 14.106381153675779,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0716",
+      "decision": "BRAKE",
+      "start_s": 11.74,
+      "duration_s": 0.3,
+      "ego_kmh": 15.240434969569634,
+      "gap_m": 3.212170998635246,
+      "closing_kmh": 14.106381153675779,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0896",
+      "decision": "WARN",
+      "start_s": 7.77,
+      "duration_s": 1.02,
+      "ego_kmh": 16.649798969841065,
+      "gap_m": 8.421406004486524,
+      "closing_kmh": 16.759275074453583,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1058",
+      "decision": "WARN",
+      "start_s": 10.69,
+      "duration_s": 0.94,
+      "ego_kmh": 29.875108785059552,
+      "gap_m": 15.696240432917943,
+      "closing_kmh": 29.46732152535959,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1087",
+      "decision": "WARN",
+      "start_s": 18.42,
+      "duration_s": 1.14,
+      "ego_kmh": 27.578396753574744,
+      "gap_m": 15.874593274312264,
+      "closing_kmh": 28.122206381347905,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1088",
+      "decision": "WARN",
+      "start_s": 2.41,
+      "duration_s": 0.57,
+      "ego_kmh": 20.368918970590293,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-1105",
+      "decision": "WARN",
+      "start_s": 12.1,
+      "duration_s": 0.64,
+      "ego_kmh": 17.098386993194694,
+      "gap_m": 8.958653018351246,
+      "closing_kmh": 17.532082293972078,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1108",
+      "decision": "WARN",
+      "start_s": 10.55,
+      "duration_s": 1.16,
+      "ego_kmh": 8.736853201048575,
+      "gap_m": 4.058095330215395,
+      "closing_kmh": 8.485086946273183,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1109",
+      "decision": "WARN",
+      "start_s": 15.1,
+      "duration_s": 0.86,
+      "ego_kmh": 9.04558665344576,
+      "gap_m": 2.882385783998262,
+      "closing_kmh": 5.603234040105942,
+      "lead": 0
+     }
+    ]
+   },
+   "network, no oncoming, steady 6": {
+    "labelled": 57214,
+    "found": 23465,
+    "wrong_vehicle": 1947,
+    "nothing": 31802,
+    "extra": 2644,
+    "empty": 123160,
+    "found_percent": 41.01268920194358,
+    "extra_percent": 2.1468009093861644,
+    "gap_error_m": 0.39385820048863707,
+    "closing_error_ms": 0.09576780380150662,
+    "ranges": [
+     {
+      "range": "0-20 m",
+      "labelled": 24195,
+      "found_percent": 64.97210167389956,
+      "gap_error_m": 0.32184605867623883
+     },
+     {
+      "range": "20-40 m",
+      "labelled": 18825,
+      "found_percent": 29.68393094289509,
+      "gap_error_m": 0.6111465563837335
+     },
+     {
+      "range": "40-80 m",
+      "labelled": 14194,
+      "found_percent": 15.196561927575031,
+      "gap_error_m": 0.704053524765925
+     }
+    ],
+    "warnings": 13,
+    "brakings": 3,
+    "events": [
+     {
+      "scene": "scene-0171",
+      "decision": "WARN",
+      "start_s": 18.74,
+      "duration_s": 0.57,
+      "ego_kmh": 32.56756026425886,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0321",
+      "decision": "WARN",
+      "start_s": 16.75,
+      "duration_s": 0.56,
+      "ego_kmh": 35.45596853495032,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0398",
+      "decision": "WARN",
+      "start_s": 11.78,
+      "duration_s": 0.86,
+      "ego_kmh": 19.25420247887684,
+      "gap_m": 10.405360970267264,
+      "closing_kmh": 20.255079806279703,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0431",
+      "decision": "BRAKE",
+      "start_s": 9.08,
+      "duration_s": 0.15,
+      "ego_kmh": 22.729234652108552,
+      "gap_m": 2.4212053318757984,
+      "closing_kmh": 24.06042899971487,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0537",
+      "decision": "WARN",
+      "start_s": 1.62,
+      "duration_s": 0.01,
+      "ego_kmh": 22.647869592664605,
+      "gap_m": 5.483704895088844,
+      "closing_kmh": 23.705513726680927,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0537",
+      "decision": "BRAKE",
+      "start_s": 1.63,
+      "duration_s": 0.14,
+      "ego_kmh": 22.647869592664605,
+      "gap_m": 5.483704895088844,
+      "closing_kmh": 23.705513726680927,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0577",
+      "decision": "WARN",
+      "start_s": 1.29,
+      "duration_s": 0.57,
+      "ego_kmh": 23.26608218253371,
+      "gap_m": 12.42588286842605,
+      "closing_kmh": 23.198451854397952,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0716",
+      "decision": "WARN",
+      "start_s": 11.75,
+      "duration_s": 0.01,
+      "ego_kmh": 15.677980179620238,
+      "gap_m": 2.851909858788063,
+      "closing_kmh": 15.469553202072136,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0716",
+      "decision": "BRAKE",
+      "start_s": 11.76,
+      "duration_s": 0.28,
+      "ego_kmh": 15.677980179620238,
+      "gap_m": 2.851909858788063,
+      "closing_kmh": 15.469553202072136,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0896",
+      "decision": "WARN",
+      "start_s": 7.77,
+      "duration_s": 1.02,
+      "ego_kmh": 16.649798969841065,
+      "gap_m": 8.421406004486524,
+      "closing_kmh": 16.759275074453583,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1058",
+      "decision": "WARN",
+      "start_s": 10.69,
+      "duration_s": 0.94,
+      "ego_kmh": 29.875108785059552,
+      "gap_m": 15.696240432917943,
+      "closing_kmh": 29.46732152535959,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1087",
+      "decision": "WARN",
+      "start_s": 18.42,
+      "duration_s": 1.14,
+      "ego_kmh": 27.578396753574744,
+      "gap_m": 15.874593274312264,
+      "closing_kmh": 28.122206381347905,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1088",
+      "decision": "WARN",
+      "start_s": 2.41,
+      "duration_s": 0.57,
+      "ego_kmh": 20.368918970590293,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-1105",
+      "decision": "WARN",
+      "start_s": 12.1,
+      "duration_s": 0.64,
+      "ego_kmh": 17.098386993194694,
+      "gap_m": 8.958653018351246,
+      "closing_kmh": 17.532082293972078,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1108",
+      "decision": "WARN",
+      "start_s": 10.55,
+      "duration_s": 1.16,
+      "ego_kmh": 8.736853201048575,
+      "gap_m": 4.058095330215395,
+      "closing_kmh": 8.485086946273183,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1109",
+      "decision": "WARN",
+      "start_s": 15.1,
+      "duration_s": 0.86,
+      "ego_kmh": 9.04558665344576,
+      "gap_m": 2.882385783998262,
+      "closing_kmh": 5.603234040105942,
+      "lead": 0
+     }
+    ]
+   }
+  }
+ }
+}

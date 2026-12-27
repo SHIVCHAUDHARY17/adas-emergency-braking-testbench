@@ -1,0 +1,322 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="adas-emergency-braking-testbench" tests="101" failures="0" errors="0" skipped="8">
+  <testsuite name="Requirements" tests="7" failures="0" errors="0" skipped="0">
+    <testcase classname="brakeguard.requirements" name="R1 Warn at least 0.8 s before braking when there is enough time">
+      <system-out>shortest warning time 0.88 s</system-out>
+    </testcase>
+    <testcase classname="brakeguard.requirements" name="R2 Avoid the crash with a stopped or slower car up to 60 km/h">
+      <system-out>140 of 140 runs avoided</system-out>
+    </testcase>
+    <testcase classname="brakeguard.requirements" name="R3 Do not brake during normal driving">
+      <system-out>0 brakings in 84.5 real km, 0 in 60 simulated runs</system-out>
+    </testcase>
+    <testcase classname="brakeguard.requirements" name="R4 Missing messages: report and go to a safe mode within 400 ms">
+      <system-out>3 of 3 faults, slowest 270 ms</system-out>
+    </testcase>
+    <testcase classname="brakeguard.requirements" name="R5 Wrong checksum, frozen counter or frozen radar values: report and go to a safe mode within 400 ms">
+      <system-out>7 of 7 faults, slowest 290 ms</system-out>
+    </testcase>
+    <testcase classname="brakeguard.requirements" name="R6 Same input gives the same output">
+      <system-out>13 scenarios run twice, all output bytes compared</system-out>
+    </testcase>
+    <testcase classname="brakeguard.requirements" name="R7 Blind radar: report within 700 ms if the camera sees a vehicle up to 50 m ahead">
+      <system-out>1 of 1 faults, 540 ms</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="Scenarios" tests="13" failures="0" errors="0" skipped="0">
+    <testcase classname="brakeguard.scenarios" name="Stopped car, 20 km/h">
+      <system-out>20 runs, braked in 20, worst run: no collision, without the function: collision with 20.0 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.scenarios" name="Stopped car, 30 km/h">
+      <system-out>20 runs, braked in 20, worst run: no collision, without the function: collision with 30.0 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.scenarios" name="Stopped car, 40 km/h">
+      <system-out>20 runs, braked in 20, worst run: no collision, without the function: collision with 40.0 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.scenarios" name="Stopped car, 50 km/h">
+      <system-out>20 runs, braked in 20, worst run: no collision, without the function: collision with 50.0 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.scenarios" name="Stopped car, 60 km/h">
+      <system-out>20 runs, braked in 20, worst run: no collision, without the function: collision with 60.0 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.scenarios" name="Slower car, 50 behind 20 km/h">
+      <system-out>20 runs, braked in 20, worst run: no collision, without the function: collision with 30.0 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.scenarios" name="Slower car, 60 behind 20 km/h">
+      <system-out>20 runs, braked in 20, worst run: no collision, without the function: collision with 40.0 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.scenarios" name="Car ahead brakes at 6 m/s2, 40 m gap">
+      <system-out>20 runs, braked in 20, worst run: no collision, without the function: collision with 50.0 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.scenarios" name="Car ahead brakes at 6 m/s2, 12 m gap">
+      <system-out>20 runs, braked in 20, worst run: collision with 27.1 km/h, without the function: collision with 43.4 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.scenarios" name="Stopped car appears late, 50 km/h, 15 m">
+      <system-out>20 runs, braked in 20, worst run: collision with 10.1 km/h, without the function: collision with 50.0 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.scenarios" name="Normal following, 15 m gap">
+      <system-out>20 runs, braked in 0, worst run: no collision, without the function: no collision</system-out>
+    </testcase>
+    <testcase classname="brakeguard.scenarios" name="Driver stops normally behind a car">
+      <system-out>20 runs, braked in 0, worst run: no collision, without the function: no collision</system-out>
+    </testcase>
+    <testcase classname="brakeguard.scenarios" name="Both cars brake gently">
+      <system-out>20 runs, braked in 0, worst run: no collision, without the function: no collision</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="Faults" tests="11" failures="0" errors="0" skipped="0">
+    <testcase classname="brakeguard.faults" name="Radar silent">
+      <system-out>"radar missing" reported after 240 ms, safe mode after 240 ms</system-out>
+    </testcase>
+    <testcase classname="brakeguard.faults" name="Camera silent">
+      <system-out>"camera missing" reported after 270 ms, safe mode after 270 ms</system-out>
+    </testcase>
+    <testcase classname="brakeguard.faults" name="Vehicle signals silent">
+      <system-out>"vehicle signals missing" reported after 90 ms, safe mode after 90 ms</system-out>
+    </testcase>
+    <testcase classname="brakeguard.faults" name="Radar checksum wrong">
+      <system-out>"wrong checksum" reported after 60 ms, safe mode after 240 ms</system-out>
+    </testcase>
+    <testcase classname="brakeguard.faults" name="Camera checksum wrong">
+      <system-out>"wrong checksum" reported after 40 ms, safe mode after 270 ms</system-out>
+    </testcase>
+    <testcase classname="brakeguard.faults" name="Vehicle signals checksum wrong">
+      <system-out>"wrong checksum" reported after 0 ms, safe mode after 90 ms</system-out>
+    </testcase>
+    <testcase classname="brakeguard.faults" name="Radar repeats old message">
+      <system-out>"wrong counter" reported after 60 ms, safe mode after 240 ms</system-out>
+    </testcase>
+    <testcase classname="brakeguard.faults" name="Camera repeats old message">
+      <system-out>"wrong counter" reported after 40 ms, safe mode after 270 ms</system-out>
+    </testcase>
+    <testcase classname="brakeguard.faults" name="Radar values frozen, counter correct">
+      <system-out>"radar frozen" reported after 290 ms, safe mode after 290 ms</system-out>
+    </testcase>
+    <testcase classname="brakeguard.faults" name="Radar blind, but sends correct messages">
+      <system-out>"radar blind" reported after 540 ms, safe mode after 540 ms</system-out>
+    </testcase>
+    <testcase classname="brakeguard.faults" name="Vehicle signals repeat old message">
+      <system-out>"wrong counter" reported after 0 ms, safe mode after 90 ms</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="Chip in the loop scenarios" tests="13" failures="0" errors="0" skipped="0">
+    <testcase classname="brakeguard.chip_in_the_loop_scenarios" name="Stopped car, 20 km/h">
+      <system-out>no collision, 1078 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_scenarios" name="Stopped car, 30 km/h">
+      <system-out>no collision, 850 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_scenarios" name="Stopped car, 40 km/h">
+      <system-out>no collision, 743 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_scenarios" name="Stopped car, 50 km/h">
+      <system-out>no collision, 681 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_scenarios" name="Stopped car, 60 km/h">
+      <system-out>no collision, 641 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_scenarios" name="Slower car, 50 behind 20 km/h">
+      <system-out>no collision, 1600 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_scenarios" name="Slower car, 60 behind 20 km/h">
+      <system-out>no collision, 1600 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_scenarios" name="Car ahead brakes at 6 m/s2, 40 m gap">
+      <system-out>no collision, 636 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_scenarios" name="Car ahead brakes at 6 m/s2, 12 m gap">
+      <system-out>collision with 25.1 km/h, 417 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_scenarios" name="Stopped car appears late, 50 km/h, 15 m">
+      <system-out>collision with 10.1 km/h, 157 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_scenarios" name="Normal following, 15 m gap">
+      <system-out>no collision, 1600 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_scenarios" name="Driver stops normally behind a car">
+      <system-out>no collision, 833 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_scenarios" name="Both cars brake gently">
+      <system-out>no collision, 914 decisions, 0 different from the PC</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="Chip in the loop faults" tests="11" failures="0" errors="0" skipped="0">
+    <testcase classname="brakeguard.chip_in_the_loop_faults" name="Radar silent">
+      <system-out>found after 230 ms, 500 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_faults" name="Camera silent">
+      <system-out>found after 260 ms, 500 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_faults" name="Vehicle signals silent">
+      <system-out>found after 80 ms, 500 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_faults" name="Radar checksum wrong">
+      <system-out>found after 230 ms, 500 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_faults" name="Camera checksum wrong">
+      <system-out>found after 260 ms, 500 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_faults" name="Vehicle signals checksum wrong">
+      <system-out>found after 80 ms, 500 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_faults" name="Radar repeats old message">
+      <system-out>found after 230 ms, 500 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_faults" name="Camera repeats old message">
+      <system-out>found after 260 ms, 500 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_faults" name="Radar values frozen, counter correct">
+      <system-out>found after 290 ms, 500 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_faults" name="Radar blind, but sends correct messages">
+      <system-out>found after 540 ms, 500 decisions, 0 different from the PC</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_the_loop_faults" name="Vehicle signals repeat old message">
+      <system-out>found after 80 ms, 500 decisions, 0 different from the PC</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="Chip in real traffic same as PC" tests="30" failures="0" errors="0" skipped="0">
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0005 from 7.5 s, ahead">
+      <system-out>no collision, without the function: collision with 22.6 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0035 from 9.5 s, oncoming">
+      <system-out>collision with 43.4 km/h, without the function: collision with 43.4 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0043 from 8.5 s, crossing">
+      <system-out>no collision, without the function: collision with 27.5 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0061 from 0.5 s, ahead">
+      <system-out>no collision, without the function: collision with 19.5 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0094 from 6.5 s, ahead">
+      <system-out>no collision, without the function: collision with 32.9 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0190 from 0.5 s, ahead">
+      <system-out>no collision, without the function: collision with 28.4 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0235 from 5.5 s, ahead">
+      <system-out>no collision, without the function: collision with 12.7 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0249 from 9.5 s, ahead">
+      <system-out>no collision, without the function: collision with 21.3 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0256 from 0.5 s, ahead">
+      <system-out>no collision, without the function: collision with 25.2 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0283 from 8.5 s, crossing">
+      <system-out>no collision, without the function: collision with 24.6 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0349 from 0.5 s, oncoming">
+      <system-out>collision with 39.6 km/h, without the function: collision with 39.6 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0368 from 1.5 s, ahead">
+      <system-out>no collision, without the function: collision with 5.6 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0373 from 2.5 s, ahead">
+      <system-out>no collision, without the function: collision with 19.1 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0436 from 7.5 s, ahead">
+      <system-out>no collision, without the function: collision with 18.3 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0479 from 9.5 s, ahead">
+      <system-out>no collision, without the function: collision with 27.5 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0530 from 9.5 s, ahead">
+      <system-out>no collision, without the function: collision with 6.9 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0562 from 10.5 s, ahead">
+      <system-out>no collision, without the function: collision with 24.3 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0594 from 8.5 s, ahead">
+      <system-out>no collision, without the function: collision with 23.9 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0645 from 8.5 s, oncoming">
+      <system-out>collision with 50.1 km/h, without the function: collision with 50.1 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0688 from 0.5 s, ahead">
+      <system-out>no collision, without the function: collision with 21.1 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0757 from 3.5 s, crossing">
+      <system-out>no collision, without the function: collision with 18.1 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0805 from 5.5 s, crossing">
+      <system-out>no collision, without the function: collision with 20.1 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0860 from 5.5 s, crossing">
+      <system-out>no collision, without the function: collision with 9.6 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0897 from 1.5 s, ahead">
+      <system-out>no collision, without the function: collision with 16.2 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0907 from 3.5 s, ahead">
+      <system-out>no collision, without the function: collision with 24.3 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-0984 from 7.5 s, ahead">
+      <system-out>no collision, without the function: collision with 21.0 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-1044 from 1.5 s, ahead">
+      <system-out>no collision, without the function: collision with 5.6 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-1067 from 0.5 s, ahead">
+      <system-out>no collision, without the function: collision with 8.5 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-1072 from 8.5 s, ahead">
+      <system-out>collision with 8.5 km/h, without the function: collision with 8.5 km/h</system-out>
+    </testcase>
+    <testcase classname="brakeguard.chip_in_real_traffic_same_as_pc" name="scene-1083 from 10.5 s, ahead">
+      <system-out>no collision, without the function: collision with 6.8 km/h</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="Robot" tests="8" failures="0" errors="0" skipped="0">
+    <testcase classname="brakeguard.robot" name="Wall ahead, with the guard">
+      <system-out>closest 0.80 m, no collision</system-out>
+    </testcase>
+    <testcase classname="brakeguard.robot" name="Person steps in front, 1.2 m away, with the guard">
+      <system-out>closest 0.54 m, no collision</system-out>
+    </testcase>
+    <testcase classname="brakeguard.robot" name="Person steps in front, 0.3 m away, with the guard">
+      <system-out>closest -0.03 m, collision</system-out>
+    </testcase>
+    <testcase classname="brakeguard.robot" name="Corridor, 0.9 m wide, with the guard">
+      <system-out>closest 0.20 m, no collision</system-out>
+    </testcase>
+    <testcase classname="brakeguard.robot" name="Curve in front of a wall, with the guard">
+      <system-out>closest 0.47 m, no collision</system-out>
+    </testcase>
+    <testcase classname="brakeguard.robot" name="Wall ahead, laser scanner is blind, with the guard">
+      <system-out>closest 2.02 m, no collision</system-out>
+    </testcase>
+    <testcase classname="brakeguard.robot" name="Laser scanner stops sending, with the guard">
+      <system-out>closest 6.97 m, no collision</system-out>
+    </testcase>
+    <testcase classname="brakeguard.robot" name="Wall ahead, depth camera stops sending, with the guard">
+      <system-out>closest 0.19 m, no collision</system-out>
+    </testcase>
+  </testsuite>
+  <testsuite name="Known gaps" tests="8" failures="0" errors="0" skipped="8">
+    <testcase classname="brakeguard.known_gaps" name="GAP1 for H2">
+      <skipped message="With a blind radar the function reports the fault and switches off. It cannot help any more, and it only notices the fault when the camera sees a vehicle up to 50 m ahead. In real recordings this took up to 5.6 s." />
+    </testcase>
+    <testcase classname="brakeguard.known_gaps" name="GAP2 for H6">
+      <skipped message="If nobody measures the road grip, the function assumes a dry road. Then only 146 of 523 crashes on snow are prevented." />
+    </testcase>
+    <testcase classname="brakeguard.known_gaps" name="GAP3 for H1">
+      <skipped message="A radar error that looks real and lasts longer than two messages, while the camera sees any object, starts a braking. There is no limit for how long or how much speed is removed." />
+    </testcase>
+    <testcase classname="brakeguard.known_gaps" name="GAP4 for H1, H2">
+      <skipped message="Memory errors inside the chip are not checked. A real product needs a safety processor with two cores, or a second calculation." />
+    </testcase>
+    <testcase classname="brakeguard.known_gaps" name="GAP5 for H1, H2">
+      <skipped message="The diagnostic access has no protection. Everybody on the bus can delete stored faults. Tuning needs a key, but the rule for the key is simple and stops only mistakes, no attackers. In a series car this access must be closed." />
+    </testcase>
+    <testcase classname="brakeguard.known_gaps" name="GAP6 for H2">
+      <skipped message="Real radar and camera data covers only 10 scenes. Together they find the right vehicle in 63 % of the labelled moments." />
+    </testcase>
+    <testcase classname="brakeguard.known_gaps" name="GAP7 for H1, H2, H3">
+      <skipped message="No real car, no real chip, no real brakes. Tyres and brakes are simple formulas." />
+    </testcase>
+    <testcase classname="brakeguard.known_gaps" name="GAP8 for H1, H2">
+      <skipped message="The prediction of crossing vehicles uses human labels. With the real front radar it finds only 20 of 30 dangerous vehicles, and it would brake falsely 15 times in 84.5 km. So no real sensor provides this input yet." />
+    </testcase>
+  </testsuite>
+</testsuites>

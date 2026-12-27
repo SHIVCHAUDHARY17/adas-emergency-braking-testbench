@@ -1,0 +1,17 @@
+# Findings of the static check that stay in the code on purpose, and why.
+# scripts/check_c_code.py fails if it finds anything that is not listed here.
+# The names of the rules are from MISRA C:2012. Their texts are not free, so they are not copied here.
+- {rule: misra-c2012-15.5, where: controller/, about: "only one return in each function",
+   why: "Every command first checks its input and leaves at once if something is wrong. With one single return, these checks would be nested several levels deep, and mistakes are harder to see. The tests reach every line."}
+- {rule: misra-c2012-12.3, where: controller/, about: "no comma operator",
+   why: "Wrong alarm of the tool. All places are lists of variables such as 'float gap, closing;', where the comma is not an operator."}
+- {rule: misra-c2012-21.15, where: controller/src/xcp.c, about: "copying memory between different types",
+   why: "The tuning tool sends and expects plain bytes. The size of the table is checked when the code is compiled, and every value is checked before it is used."}
+- {rule: misra-c2012-2.3, where: controller/src/xcp.c, about: "a type that nobody uses",
+   why: "It is the check of the table size mentioned above. C99 has no better way: the type cannot be built if the size is wrong."}
+- {rule: misra-c2012-8.7, where: controller/src/xcp.c, about: "a function that only one file uses",
+   why: "The tuning tool on the PC uses it too, but the check looks only at the C files."}
+- {rule: comparePointers, where: firmware/src/startup.c, about: "comparing addresses of different variables",
+   why: "Start and end of the memory areas are set by the linker script. This is the usual way to fill them after a reset."}
+- {rule: badBitmaskCheck, where: firmware/src/board.c, about: "a part of a setting is zero",
+   why: "The zero is written on purpose. It shows which settings of the chip were chosen, not forgotten."}

@@ -1,0 +1,33 @@
+# Simulated car-following. Inspired by UN R152 and Euro NCAP car-to-car tests, not a compliance test.
+sensors:
+  radar_period_ms: 77
+  camera_period_ms: 83
+  ego_period_ms: 20
+  latency_ms: 50            # from measurement to CAN message
+  gap_sigma: 0.25           # m, random error of the radar distance
+  closing_sigma: 0.10       # m/s
+  range_m: 100
+  accel_sigma: 4.0          # m/s2, model error of the target filter
+  gap_drift_sigma: 0.1      # m per measurement, how much the filter doubts its own distance
+vehicle:
+  brake_delay_ms: 100       # request until the first deceleration
+  brake_ramp: 40.0          # m/s3
+  max_decel: 9.0            # m/s2, dry road
+
+# kind: must_avoid  -> no collision allowed (R2)
+#       hard        -> reported, collision speed must be lower than without the function
+#       must_ignore -> no BRAKE allowed
+scenarios:
+  - {name: "Stopped car, 20 km/h", kind: must_avoid, ego_kmh: 20, lead_kmh: 0, gap_m: 60}
+  - {name: "Stopped car, 30 km/h", kind: must_avoid, ego_kmh: 30, lead_kmh: 0, gap_m: 70}
+  - {name: "Stopped car, 40 km/h", kind: must_avoid, ego_kmh: 40, lead_kmh: 0, gap_m: 80}
+  - {name: "Stopped car, 50 km/h", kind: must_avoid, ego_kmh: 50, lead_kmh: 0, gap_m: 90}
+  - {name: "Stopped car, 60 km/h", kind: must_avoid, ego_kmh: 60, lead_kmh: 0, gap_m: 100}
+  - {name: "Slower car, 50 behind 20 km/h", kind: must_avoid, ego_kmh: 50, lead_kmh: 20, gap_m: 60}
+  - {name: "Slower car, 60 behind 20 km/h", kind: must_avoid, ego_kmh: 60, lead_kmh: 20, gap_m: 80}
+  - {name: "Car ahead brakes at 6 m/s2, 40 m gap", kind: hard, ego_kmh: 50, lead_kmh: 50, gap_m: 40, lead_decel: 6.0, lead_brakes_at_s: 2.0}
+  - {name: "Car ahead brakes at 6 m/s2, 12 m gap", kind: hard, ego_kmh: 50, lead_kmh: 50, gap_m: 12, lead_decel: 6.0, lead_brakes_at_s: 2.0}
+  - {name: "Stopped car appears late, 50 km/h, 15 m", kind: hard, ego_kmh: 50, lead_kmh: 0, gap_m: 15}
+  - {name: "Normal following, 15 m gap", kind: must_ignore, ego_kmh: 50, lead_kmh: 50, gap_m: 15}
+  - {name: "Driver stops normally behind a car", kind: must_ignore, ego_kmh: 50, lead_kmh: 0, gap_m: 80, driver_brakes_at_m: 42, driver_decel: 2.5}
+  - {name: "Both cars brake gently", kind: must_ignore, ego_kmh: 50, lead_kmh: 50, gap_m: 20, lead_decel: 2.0, lead_brakes_at_s: 2.0, driver_brakes_at_s: 2.8, driver_decel: 2.2}

@@ -1,0 +1,39 @@
+{
+ "chip": "STM32H753, simulated with Renode",
+ "scene": "scene-0796",
+ "measurements": 259,
+ "points": 27307,
+ "points_that_matter": 14740,
+ "runs": {
+  "inputs only": {
+   "weight_bytes": 0,
+   "different_from_pc": null,
+   "average_instructions": 840765.4922779923,
+   "most_instructions": 1087850.0
+  },
+  "float": {
+   "weight_bytes": 12292,
+   "different_from_pc": 0,
+   "average_instructions": 6099871.253619691,
+   "most_instructions": 8323878.125
+  },
+  "8 bits, plain C": {
+   "weight_bytes": 3864,
+   "different_from_pc": 0,
+   "average_instructions": 7239368.852557915,
+   "most_instructions": 9948662.5
+  },
+  "8 bits, special instructions": {
+   "weight_bytes": 3864,
+   "different_from_pc": 0,
+   "average_instructions": 5099207.655646718,
+   "most_instructions": 6942365.625
+  },
+  "8 bits, only points that matter": {
+   "weight_bytes": 3864,
+   "different_from_pc": 0,
+   "average_instructions": 2825876.405646718,
+   "most_instructions": 4735464.0625
+  }
+ }
+}

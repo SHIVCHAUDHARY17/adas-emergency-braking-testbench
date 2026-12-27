@@ -1,0 +1,237 @@
+{
+ "vehicle ahead only": {
+  "runs": 10239,
+  "crashes_without": 523,
+  "side_or_back": 349,
+  "situations": 126,
+  "calm": 9367,
+  "calm_braked": 149,
+  "calm_warned": 459,
+  "kinds": {
+   "all": {
+    "crashes": 523,
+    "situations": 126,
+    "avoided": 416,
+    "left": 105,
+    "other": 2,
+    "impact_before": 24.790570529437993,
+    "impact_after": 23.415418918532907
+   },
+   "ahead": {
+    "crashes": 441,
+    "situations": 86,
+    "avoided": 407,
+    "left": 32,
+    "other": 2,
+    "impact_before": 15.982254614230042,
+    "impact_after": 12.743300825543802
+   },
+   "crossing": {
+    "crashes": 61,
+    "situations": 34,
+    "avoided": 9,
+    "left": 52,
+    "other": 0,
+    "impact_before": 23.760346014684753,
+    "impact_after": 22.976799901087187
+   },
+   "oncoming": {
+    "crashes": 21,
+    "situations": 10,
+    "avoided": 0,
+    "left": 21,
+    "other": 0,
+    "impact_before": 40.76379834152477,
+    "impact_after": 40.76379834152477
+   }
+  }
+ },
+ "with crossing prediction": {
+  "runs": 10239,
+  "crashes_without": 523,
+  "side_or_back": 349,
+  "situations": 126,
+  "calm": 9367,
+  "calm_braked": 182,
+  "calm_warned": 583,
+  "kinds": {
+   "all": {
+    "crashes": 523,
+    "situations": 126,
+    "avoided": 461,
+    "left": 58,
+    "other": 4,
+    "impact_before": 29.12644382231886,
+    "impact_after": 27.023020548959867
+   },
+   "ahead": {
+    "crashes": 441,
+    "situations": 86,
+    "avoided": 411,
+    "left": 28,
+    "other": 2,
+    "impact_before": 17.38481120950347,
+    "impact_after": 13.960507382353695
+   },
+   "crossing": {
+    "crashes": 61,
+    "situations": 34,
+    "avoided": 50,
+    "left": 9,
+    "other": 2,
+    "impact_before": 38.502140295152955,
+    "impact_after": 35.678535551305416
+   },
+   "oncoming": {
+    "crashes": 21,
+    "situations": 10,
+    "avoided": 0,
+    "left": 21,
+    "other": 0,
+    "impact_before": 40.76379834152477,
+    "impact_after": 40.73019834152477
+   }
+  }
+ },
+ "snow, road unknown": {
+  "runs": 10239,
+  "crashes_without": 523,
+  "side_or_back": 349,
+  "situations": 126,
+  "calm": 9367,
+  "calm_braked": 182,
+  "calm_warned": 583,
+  "kinds": {
+   "all": {
+    "crashes": 523,
+    "situations": 126,
+    "avoided": 146,
+    "left": 374,
+    "other": 3,
+    "impact_before": 23.276560945387786,
+    "impact_after": 14.46525145744022
+   },
+   "ahead": {
+    "crashes": 441,
+    "situations": 86,
+    "avoided": 136,
+    "left": 304,
+    "other": 1,
+    "impact_before": 21.7113130263281,
+    "impact_after": 12.081465658964262
+   },
+   "crossing": {
+    "crashes": 61,
+    "situations": 34,
+    "avoided": 10,
+    "left": 49,
+    "other": 2,
+    "impact_before": 25.492956497944334,
+    "impact_after": 17.99804733847936
+   },
+   "oncoming": {
+    "crashes": 21,
+    "situations": 10,
+    "avoided": 0,
+    "left": 21,
+    "other": 0,
+    "impact_before": 40.76379834152477,
+    "impact_after": 40.73019834152477
+   }
+  }
+ },
+ "snow, road known": {
+  "runs": 10239,
+  "crashes_without": 523,
+  "side_or_back": 349,
+  "situations": 126,
+  "calm": 9367,
+  "calm_braked": 654,
+  "calm_warned": 1128,
+  "kinds": {
+   "all": {
+    "crashes": 523,
+    "situations": 126,
+    "avoided": 448,
+    "left": 67,
+    "other": 8,
+    "impact_before": 27.262724333936895,
+    "impact_after": 21.71299380967141
+   },
+   "ahead": {
+    "crashes": 441,
+    "situations": 86,
+    "avoided": 402,
+    "left": 36,
+    "other": 3,
+    "impact_before": 18.4391772307333,
+    "impact_after": 10.286350642795432
+   },
+   "crossing": {
+    "crashes": 61,
+    "situations": 34,
+    "avoided": 43,
+    "left": 13,
+    "other": 5,
+    "impact_before": 33.72044117536617,
+    "impact_after": 28.189084512378923
+   },
+   "oncoming": {
+    "crashes": 21,
+    "situations": 10,
+    "avoided": 3,
+    "left": 18,
+    "other": 0,
+    "impact_before": 40.24591193264516,
+    "impact_after": 39.88910352480126
+   }
+  }
+ },
+ "with people": {
+  "runs": 10239,
+  "crashes_without": 568,
+  "side_or_back": 361,
+  "situations": 146,
+  "calm": 9310,
+  "calm_braked": 233,
+  "calm_warned": 766,
+  "kinds": {
+   "all": {
+    "crashes": 568,
+    "situations": 146,
+    "avoided": 511,
+    "left": 52,
+    "other": 5,
+    "impact_before": 29.13162841852562,
+    "impact_after": 26.465300512277125
+   },
+   "person": {
+    "crashes": 57,
+    "situations": 25,
+    "avoided": 56,
+    "left": 1,
+    "other": 0,
+    "impact_before": 23.852551875098882,
+    "impact_after": 19.283650604999135
+   },
+   "two-wheeler": {
+    "crashes": 5,
+    "situations": 1,
+    "avoided": 5,
+    "left": 0,
+    "other": 0,
+    "impact_before": null,
+    "impact_after": null
+   },
+   "other vehicle": {
+    "crashes": 506,
+    "situations": 120,
+    "avoided": 450,
+    "left": 51,
+    "other": 5,
+    "impact_before": 29.23513972329869,
+    "impact_after": 26.60611717712571
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+# Limits of the C controller. Names match aeb_config_t in controller/include/aeb.h.
+brake_threshold: 6.0      # m/s2 needed to avoid the crash before we brake
+max_brake: 9.0            # m/s2 requested (dry road)
+brake_delay_s: 0.25
+warn_lead_s: 1.1          # must give at least 0.8 s of warning (R1)
+standstill_gap_m: 1.0
+min_ego_speed: 2.0        # m/s
+min_closing: 1.0          # m/s
+blind_max_gap_m: 50.0     # m, the radar must see what the camera sees up to here
+confirm_frames: 2
+frozen_frames: 5           # identical radar messages in a row while driving
+radar_timeout_ms: 250     # radar sends about every 77 ms
+camera_timeout_ms: 300    # camera sends about every 83 ms
+ego_timeout_ms: 100       # vehicle signals come every 20 ms
+warn_hold_ms: 500
+fault_hold_ms: 1000
+blind_ms: 500             # camera and radar may disagree this long (longest in real driving: see docs)

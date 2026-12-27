@@ -1,0 +1,314 @@
+{
+ "kind": "trial with 10 scenes, each tested with a network trained on the other 9",
+ "weights": 3073,
+ "bytes_8bit": 3864,
+ "scenes": 10,
+ "result": {
+  "all": {
+   "points": 208115,
+   "vehicles": 32141,
+   "network": 0.6848016180911302,
+   "network_8bit": 0.6825182543939875,
+   "same_answer": 0.9932345097662351,
+   "simple_rule": 0.4611940939298581,
+   "guessing": 0.15443865170698892,
+   "found": 0.6111508664945086,
+   "correct": 0.6031010132023334
+  },
+  "standing": {
+   "points": 191391,
+   "vehicles": 19561,
+   "network": 0.40552329641158597,
+   "network_8bit": 0.4011391882810586,
+   "same_answer": 0.9941219806573977,
+   "simple_rule": 0.1237793363614451,
+   "guessing": 0.10220438787612793,
+   "found": 0.39369152906293137,
+   "correct": 0.4153497653848228
+  }
+ },
+ "per_scene": {
+  "scene-0061": {
+   "points": 21419,
+   "vehicles": 3320,
+   "network": 0.598878692017162,
+   "network_8bit": 0.5982925615634503,
+   "same_answer": 0.9946776226714599,
+   "simple_rule": 0.4776122034748899,
+   "guessing": 0.15500256781362343,
+   "found": 0.5274096385542169,
+   "correct": 0.5223747016706444
+  },
+  "scene-0103": {
+   "points": 25949,
+   "vehicles": 4916,
+   "network": 0.5236326106072715,
+   "network_8bit": 0.5231653988793582,
+   "same_answer": 0.9940652818991098,
+   "simple_rule": 0.23241015747070987,
+   "guessing": 0.1894485336621835,
+   "found": 0.4247355573637103,
+   "correct": 0.5779130916136175
+  },
+  "scene-0553": {
+   "points": 14034,
+   "vehicles": 3172,
+   "network": 0.9278181639739848,
+   "network_8bit": 0.9279062988909005,
+   "same_answer": 0.9971497791078808,
+   "simple_rule": 0.8623152401570422,
+   "guessing": 0.22602251674504775,
+   "found": 0.9057377049180327,
+   "correct": 0.8507551080840983
+  },
+  "scene-0655": {
+   "points": 24096,
+   "vehicles": 5860,
+   "network": 0.6588483850066558,
+   "network_8bit": 0.6532283256368936,
+   "same_answer": 0.9949784196547145,
+   "simple_rule": 0.2845647122308302,
+   "guessing": 0.24319389110225764,
+   "found": 0.26996587030716723,
+   "correct": 0.8137860082304527
+  },
+  "scene-0757": {
+   "points": 20853,
+   "vehicles": 4862,
+   "network": 0.9474305620595098,
+   "network_8bit": 0.9488741175121213,
+   "same_answer": 0.995636119503189,
+   "simple_rule": 0.7853601110793489,
+   "guessing": 0.23315590082961685,
+   "found": 0.9498148909913616,
+   "correct": 0.7145288565681572
+  },
+  "scene-0796": {
+   "points": 26449,
+   "vehicles": 1461,
+   "network": 0.5079874247921679,
+   "network_8bit": 0.4985887169800395,
+   "same_answer": 0.9924004688267988,
+   "simple_rule": 0.5219763879017972,
+   "guessing": 0.05523838330371659,
+   "found": 0.648186173853525,
+   "correct": 0.37342271293375395
+  },
+  "scene-0916": {
+   "points": 17229,
+   "vehicles": 3444,
+   "network": 0.7205351798852944,
+   "network_8bit": 0.7218849941930386,
+   "same_answer": 0.9936154158685937,
+   "simple_rule": 0.2562908234909476,
+   "guessing": 0.19989552498694063,
+   "found": 0.556910569105691,
+   "correct": 0.706966457795798
+  },
+  "scene-1077": {
+   "points": 22725,
+   "vehicles": 2297,
+   "network": 0.7552472198468162,
+   "network_8bit": 0.7547079291304395,
+   "same_answer": 0.9852585258525852,
+   "simple_rule": 0.6300234089521042,
+   "guessing": 0.10107810781078108,
+   "found": 0.7757945145842403,
+   "correct": 0.47698072805139186
+  },
+  "scene-1094": {
+   "points": 21185,
+   "vehicles": 2255,
+   "network": 0.7258497507034561,
+   "network_8bit": 0.72405697027972,
+   "same_answer": 0.9921170639603493,
+   "simple_rule": 0.48016023268754493,
+   "guessing": 0.10644323814019353,
+   "found": 0.6904656319290465,
+   "correct": 0.515051273569302
+  },
+  "scene-1100": {
+   "points": 14176,
+   "vehicles": 554,
+   "network": 0.8706121544636359,
+   "network_8bit": 0.874385241945932,
+   "same_answer": 0.9947093679458239,
+   "simple_rule": 0.6888593575036098,
+   "guessing": 0.03908013544018059,
+   "found": 0.9512635379061372,
+   "correct": 0.2906784335355764
+  }
+ },
+ "whole_function": {
+  "radar only": {
+   "labelled": 1416,
+   "found": 962,
+   "wrong_vehicle": 271,
+   "nothing": 183,
+   "extra": 779,
+   "empty": 1187,
+   "found_percent": 67.93785310734464,
+   "extra_percent": 65.62763268744735,
+   "gap_error_m": 0.7130745752292427,
+   "closing_error_ms": 0.12788119108091947,
+   "ranges": [
+    {
+     "range": "0-20 m",
+     "labelled": 784,
+     "found_percent": 73.85204081632652,
+     "gap_error_m": 0.6299101558684725
+    },
+    {
+     "range": "20-40 m",
+     "labelled": 396,
+     "found_percent": 57.57575757575758,
+     "gap_error_m": 0.7247144521264755
+    },
+    {
+     "range": "40-80 m",
+     "labelled": 236,
+     "found_percent": 65.67796610169492,
+     "gap_error_m": 0.9960663027403243
+    }
+   ],
+   "warnings": 1,
+   "brakings": 0
+  },
+  "radar + camera": {
+   "labelled": 1416,
+   "found": 896,
+   "wrong_vehicle": 182,
+   "nothing": 338,
+   "extra": 138,
+   "empty": 1187,
+   "found_percent": 63.27683615819209,
+   "extra_percent": 11.625947767481044,
+   "gap_error_m": 0.7002284539290109,
+   "closing_error_ms": 0.1266446683599436,
+   "ranges": [
+    {
+     "range": "0-20 m",
+     "labelled": 784,
+     "found_percent": 72.44897959183673,
+     "gap_error_m": 0.5916150101572821
+    },
+    {
+     "range": "20-40 m",
+     "labelled": 396,
+     "found_percent": 55.80808080808081,
+     "gap_error_m": 0.7284657241934447
+    },
+    {
+     "range": "40-80 m",
+     "labelled": 236,
+     "found_percent": 45.33898305084746,
+     "gap_error_m": 1.981226116132838
+    }
+   ],
+   "warnings": 0,
+   "brakings": 0
+  },
+  "radar + network": {
+   "labelled": 1416,
+   "found": 829,
+   "wrong_vehicle": 64,
+   "nothing": 523,
+   "extra": 194,
+   "empty": 1187,
+   "found_percent": 58.545197740113,
+   "extra_percent": 16.343723673125528,
+   "gap_error_m": 0.7051810184340148,
+   "closing_error_ms": 0.12716807360689514,
+   "ranges": [
+    {
+     "range": "0-20 m",
+     "labelled": 784,
+     "found_percent": 72.70408163265306,
+     "gap_error_m": 0.6101425961908848
+    },
+    {
+     "range": "20-40 m",
+     "labelled": 396,
+     "found_percent": 44.94949494949495,
+     "gap_error_m": 0.7201258501362222
+    },
+    {
+     "range": "40-80 m",
+     "labelled": 236,
+     "found_percent": 34.32203389830508,
+     "gap_error_m": 0.85857781820485
+    }
+   ],
+   "warnings": 0,
+   "brakings": 0
+  },
+  "radar + camera or network": {
+   "labelled": 1416,
+   "found": 918,
+   "wrong_vehicle": 210,
+   "nothing": 288,
+   "extra": 243,
+   "empty": 1187,
+   "found_percent": 64.83050847457628,
+   "extra_percent": 20.471777590564447,
+   "gap_error_m": 0.705005842929749,
+   "closing_error_ms": 0.1289930033424268,
+   "ranges": [
+    {
+     "range": "0-20 m",
+     "labelled": 784,
+     "found_percent": 73.21428571428571,
+     "gap_error_m": 0.614653573860366
+    },
+    {
+     "range": "20-40 m",
+     "labelled": 396,
+     "found_percent": 56.060606060606055,
+     "gap_error_m": 0.7232337779705045
+    },
+    {
+     "range": "40-80 m",
+     "labelled": 236,
+     "found_percent": 51.69491525423729,
+     "gap_error_m": 0.8614049953551053
+    }
+   ],
+   "warnings": 0,
+   "brakings": 0
+  },
+  "radar + network with 8 bits": {
+   "labelled": 1416,
+   "found": 827,
+   "wrong_vehicle": 63,
+   "nothing": 526,
+   "extra": 196,
+   "empty": 1187,
+   "found_percent": 58.40395480225989,
+   "extra_percent": 16.512215669755687,
+   "gap_error_m": 0.7074712818537208,
+   "closing_error_ms": 0.12679957990803983,
+   "ranges": [
+    {
+     "range": "0-20 m",
+     "labelled": 784,
+     "found_percent": 72.44897959183673,
+     "gap_error_m": 0.614653573860366
+    },
+    {
+     "range": "20-40 m",
+     "labelled": 396,
+     "found_percent": 44.696969696969695,
+     "gap_error_m": 0.7219219118073568
+    },
+    {
+     "range": "40-80 m",
+     "labelled": 236,
+     "found_percent": 34.74576271186441,
+     "gap_error_m": 0.8614049953551053
+    }
+   ],
+   "warnings": 0,
+   "brakings": 0
+  }
+ }
+}

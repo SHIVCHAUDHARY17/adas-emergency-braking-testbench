@@ -1,0 +1,56 @@
+{
+ "training": {
+  "now": {
+   "crashes": 412,
+   "prevented": 358,
+   "oncoming": 18,
+   "oncoming_prevented": 0,
+   "calm": 7695,
+   "calm_braked": 146,
+   "calm_warned": 479,
+   "false_brakings": 0,
+   "warnings": 31
+  },
+  "follow turns": {
+   "crashes": 412,
+   "prevented": 379,
+   "oncoming": 18,
+   "oncoming_prevented": 14,
+   "calm": 7695,
+   "calm_braked": 145,
+   "calm_warned": 560,
+   "false_brakings": 0,
+   "warnings": 45
+  },
+  "scenes": 700,
+  "scenes_better": 13,
+  "scenes_worse": 1
+ },
+ "validation": {
+  "now": {
+   "crashes": 111,
+   "prevented": 103,
+   "oncoming": 3,
+   "oncoming_prevented": 0,
+   "calm": 1672,
+   "calm_braked": 36,
+   "calm_warned": 104,
+   "false_brakings": 0,
+   "warnings": 7
+  },
+  "follow turns": {
+   "crashes": 111,
+   "prevented": 103,
+   "oncoming": 3,
+   "oncoming_prevented": 0,
+   "calm": 1672,
+   "calm_braked": 43,
+   "calm_warned": 113,
+   "false_brakings": 0,
+   "warnings": 11
+  },
+  "scenes": 150,
+  "scenes_better": 0,
+  "scenes_worse": 0
+ }
+}

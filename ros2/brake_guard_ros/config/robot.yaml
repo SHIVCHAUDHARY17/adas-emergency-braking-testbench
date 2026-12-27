@@ -1,0 +1,34 @@
+# Limits for a slow indoor robot. Same names as in configs/controller.yaml for the car.
+brake_guard:
+  ros__parameters:
+    brake_threshold: 0.6      # m/s2 needed to avoid the crash before the guard brakes
+    max_brake: 1.0            # m/s2
+    brake_delay_s: 0.20
+    warn_lead_s: 0.8
+    standstill_gap_m: 0.35
+    min_ego_speed: 0.12       # m/s, must be above 0.1
+    min_closing: 0.05
+    blind_max_gap_m: 3.0
+    confirm_frames: 2
+    frozen_frames: 10
+    main_timeout_ms: 250
+    second_timeout_ms: 300
+    odometry_timeout_ms: 150
+    warn_hold_ms: 300
+    fault_hold_ms: 1000
+    blind_ms: 500
+    # The robot
+    half_width: 0.30          # m, half of its width plus a margin
+    front: 0.25               # m from the centre to the front
+    range: 8.0
+    min_points: 3
+    agree: 0.5                # m, both sensors mean the same object
+    stop_gap: 0.30            # m, start to stop at this distance at the latest
+    restart_gap: 1.00         # m, needed to go on after a stop ...
+    restart_time: 1.0         # s, ... for this time
+    warn_factor: 0.5          # share of the wanted speed during a warning
+    degraded_speed: 0.3       # m/s without the second sensor
+    command_timeout: 0.5      # s
+    # Where the sensors are mounted, seen from the robot centre
+    main_scan: {x: 0.0, y: 0.0, yaw: 0.0}
+    second_scan: {x: 0.2, y: 0.0, yaw: 0.0}

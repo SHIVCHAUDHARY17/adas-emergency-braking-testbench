@@ -1,0 +1,1040 @@
+{
+ "validation": {
+  "scenes": 150,
+  "km": 15.517043073942222,
+  "methods": {
+   "radar only": {
+    "labelled": 18276,
+    "found": 13741,
+    "wrong_vehicle": 2404,
+    "nothing": 2131,
+    "extra": 11470,
+    "empty": 20674,
+    "found_percent": 75.18603633180128,
+    "extra_percent": 55.48031343716746,
+    "gap_error_m": 0.6223888586139523,
+    "closing_error_ms": 0.12079062612462543,
+    "ranges": [
+     {
+      "range": "0-20 m",
+      "labelled": 8593,
+      "found_percent": 86.6402886070057,
+      "gap_error_m": 0.510067761522631
+     },
+     {
+      "range": "20-40 m",
+      "labelled": 6432,
+      "found_percent": 69.32524875621891,
+      "gap_error_m": 0.7207798969904218
+     },
+     {
+      "range": "40-80 m",
+      "labelled": 3251,
+      "found_percent": 56.505690556751766,
+      "gap_error_m": 0.7818400757454285
+     }
+    ],
+    "warnings": 33,
+    "brakings": 7,
+    "events": [
+     {
+      "scene": "scene-0003",
+      "decision": "WARN",
+      "start_s": 16.3,
+      "duration_s": 0.57,
+      "ego_kmh": 12.836158716564093,
+      "gap_m": 7.930965456485601,
+      "closing_kmh": 15.309853793069893,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0018",
+      "decision": "WARN",
+      "start_s": 16.58,
+      "duration_s": 0.91,
+      "ego_kmh": 9.477280169770811,
+      "gap_m": 4.678793984987519,
+      "closing_kmh": 9.50953642587609,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0018",
+      "decision": "BRAKE",
+      "start_s": 17.49,
+      "duration_s": 0.15,
+      "ego_kmh": 9.600560486407373,
+      "gap_m": 1.7833349469398971,
+      "closing_kmh": 9.08601912986563,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0038",
+      "decision": "WARN",
+      "start_s": 12.01,
+      "duration_s": 0.64,
+      "ego_kmh": 32.55540111714363,
+      "gap_m": 19.28138948014015,
+      "closing_kmh": 33.28132633934572,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0038",
+      "decision": "WARN",
+      "start_s": 12.76,
+      "duration_s": 0.57,
+      "ego_kmh": 30.969201731344732,
+      "gap_m": 25.0082807200832,
+      "closing_kmh": 31.542228615216327,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0093",
+      "decision": "WARN",
+      "start_s": 18.68,
+      "duration_s": 0.45,
+      "ego_kmh": 37.97178061599955,
+      "gap_m": 21.88735507272289,
+      "closing_kmh": 37.41508382462698,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0097",
+      "decision": "WARN",
+      "start_s": 16.84,
+      "duration_s": 0.63,
+      "ego_kmh": 30.273868206030503,
+      "gap_m": 15.088716591998441,
+      "closing_kmh": 28.471492469079827,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0099",
+      "decision": "BRAKE",
+      "start_s": 6.81,
+      "duration_s": 0.07,
+      "ego_kmh": 13.203951349339741,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0102",
+      "decision": "WARN",
+      "start_s": 18.99,
+      "duration_s": 0.38,
+      "ego_kmh": 36.379481897609246,
+      "gap_m": 56.07115590462727,
+      "closing_kmh": 78.28720215713054,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0106",
+      "decision": "WARN",
+      "start_s": 1.61,
+      "duration_s": 0.19,
+      "ego_kmh": 24.998094995302562,
+      "gap_m": 28.285513474359714,
+      "closing_kmh": 57.63505334472485,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0106",
+      "decision": "BRAKE",
+      "start_s": 1.8,
+      "duration_s": 0.17,
+      "ego_kmh": 25.09617212449356,
+      "gap_m": 28.4074832334226,
+      "closing_kmh": 58.44634593253708,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0109",
+      "decision": "WARN",
+      "start_s": 12.35,
+      "duration_s": 0.56,
+      "ego_kmh": 22.10895479491908,
+      "gap_m": 23.6495423677543,
+      "closing_kmh": 22.10236131198297,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0278",
+      "decision": "WARN",
+      "start_s": 13.63,
+      "duration_s": 0.64,
+      "ego_kmh": 20.89548115609554,
+      "gap_m": 8.138587744206177,
+      "closing_kmh": 18.871537844744648,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0345",
+      "decision": "WARN",
+      "start_s": 12.25,
+      "duration_s": 0.57,
+      "ego_kmh": 25.10818583377035,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0345",
+      "decision": "BRAKE",
+      "start_s": 15.12,
+      "duration_s": 0.6,
+      "ego_kmh": 34.91421238820661,
+      "gap_m": 4.276777556545516,
+      "closing_kmh": 35.03171193723338,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0521",
+      "decision": "WARN",
+      "start_s": 7.01,
+      "duration_s": 0.63,
+      "ego_kmh": 30.42421805187115,
+      "gap_m": 16.95973517646554,
+      "closing_kmh": 30.31464060600221,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0523",
+      "decision": "WARN",
+      "start_s": 12.79,
+      "duration_s": 0.57,
+      "ego_kmh": 26.50754762986858,
+      "gap_m": 19.66102261148982,
+      "closing_kmh": 26.562210389797343,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0523",
+      "decision": "WARN",
+      "start_s": 16.9,
+      "duration_s": 0.78,
+      "ego_kmh": 29.173816177589313,
+      "gap_m": 58.404120318142326,
+      "closing_kmh": 71.76605017151573,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0524",
+      "decision": "WARN",
+      "start_s": 10.88,
+      "duration_s": 1.15,
+      "ego_kmh": 28.010815195874088,
+      "gap_m": 40.959636172830365,
+      "closing_kmh": 65.68055528878466,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0625",
+      "decision": "WARN",
+      "start_s": 19.32,
+      "duration_s": 0.23,
+      "ego_kmh": 28.308253785800638,
+      "gap_m": 51.56302132536269,
+      "closing_kmh": 67.9838165127481,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0629",
+      "decision": "WARN",
+      "start_s": 16.71,
+      "duration_s": 2.61,
+      "ego_kmh": 26.08598341853398,
+      "gap_m": 31.369649668283785,
+      "closing_kmh": 49.5357897592786,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0636",
+      "decision": "WARN",
+      "start_s": 11.68,
+      "duration_s": 0.57,
+      "ego_kmh": 8.748978155297792,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0778",
+      "decision": "WARN",
+      "start_s": 16.22,
+      "duration_s": 0.63,
+      "ego_kmh": 17.854608473820715,
+      "gap_m": 34.660760710135065,
+      "closing_kmh": 50.88096360477899,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0908",
+      "decision": "BRAKE",
+      "start_s": 14.02,
+      "duration_s": 0.23,
+      "ego_kmh": 27.966129512341258,
+      "gap_m": 3.698633120566634,
+      "closing_kmh": 27.967738246556078,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0909",
+      "decision": "WARN",
+      "start_s": 8.96,
+      "duration_s": 1.39,
+      "ego_kmh": 29.479014464872407,
+      "gap_m": 15.858133230307377,
+      "closing_kmh": 28.376021995162073,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0916",
+      "decision": "WARN",
+      "start_s": 9.25,
+      "duration_s": 0.72,
+      "ego_kmh": 16.205409976621095,
+      "gap_m": 7.729439913397203,
+      "closing_kmh": 16.35983444342029,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0920",
+      "decision": "WARN",
+      "start_s": 9.34,
+      "duration_s": 0.68,
+      "ego_kmh": 20.145993652457626,
+      "gap_m": 8.03934482612517,
+      "closing_kmh": 19.87205740417486,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0920",
+      "decision": "BRAKE",
+      "start_s": 10.02,
+      "duration_s": 0.31,
+      "ego_kmh": 18.099929379173922,
+      "gap_m": 4.281747929825683,
+      "closing_kmh": 18.906983937841055,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0921",
+      "decision": "WARN",
+      "start_s": 19.2,
+      "duration_s": 0.57,
+      "ego_kmh": 13.74436090274827,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0923",
+      "decision": "WARN",
+      "start_s": 5.06,
+      "duration_s": 0.57,
+      "ego_kmh": 31.606478590947926,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0929",
+      "decision": "WARN",
+      "start_s": 10.56,
+      "duration_s": 1.1,
+      "ego_kmh": 13.286245940703724,
+      "gap_m": 6.1730134994078325,
+      "closing_kmh": 13.632750951878686,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0931",
+      "decision": "WARN",
+      "start_s": 8.65,
+      "duration_s": 1.96,
+      "ego_kmh": 11.802186307695562,
+      "gap_m": 6.1812353925929235,
+      "closing_kmh": 12.514670338860272,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0966",
+      "decision": "BRAKE",
+      "start_s": 1.84,
+      "duration_s": 0.21,
+      "ego_kmh": 11.887172131441636,
+      "gap_m": 9.9690833610275,
+      "closing_kmh": 35.77801264111965,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0966",
+      "decision": "WARN",
+      "start_s": 14.4,
+      "duration_s": 0.63,
+      "ego_kmh": 23.88091740576596,
+      "gap_m": 52.080233961781346,
+      "closing_kmh": 72.55902354808524,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1061",
+      "decision": "WARN",
+      "start_s": 18.65,
+      "duration_s": 0.57,
+      "ego_kmh": 25.821396277282943,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-1062",
+      "decision": "WARN",
+      "start_s": 2.86,
+      "duration_s": 0.86,
+      "ego_kmh": 19.411192383785686,
+      "gap_m": 18.08088663343971,
+      "closing_kmh": 32.25419585361537,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1062",
+      "decision": "WARN",
+      "start_s": 10.53,
+      "duration_s": 1.1,
+      "ego_kmh": 27.551501466816564,
+      "gap_m": 15.555157065479591,
+      "closing_kmh": 28.484865165888746,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1062",
+      "decision": "WARN",
+      "start_s": 13.47,
+      "duration_s": 1.32,
+      "ego_kmh": 18.87456518197606,
+      "gap_m": 15.3783590018962,
+      "closing_kmh": 32.890641645715576,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1065",
+      "decision": "WARN",
+      "start_s": 2.57,
+      "duration_s": 0.64,
+      "ego_kmh": 19.16062423819737,
+      "gap_m": 48.089636399637016,
+      "closing_kmh": 64.79407425507331,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1066",
+      "decision": "WARN",
+      "start_s": 4.45,
+      "duration_s": 1.09,
+      "ego_kmh": 25.253140164807245,
+      "gap_m": 20.889886923417315,
+      "closing_kmh": 35.39848864028812,
+      "lead": 0
+     }
+    ]
+   },
+   "radar + network": {
+    "labelled": 18276,
+    "found": 12865,
+    "wrong_vehicle": 635,
+    "nothing": 4776,
+    "extra": 1413,
+    "empty": 20674,
+    "found_percent": 70.39286495950974,
+    "extra_percent": 6.834671568153236,
+    "gap_error_m": 0.6081745508343666,
+    "closing_error_ms": 0.12432405710148409,
+    "ranges": [
+     {
+      "range": "0-20 m",
+      "labelled": 8593,
+      "found_percent": 84.18480158268358,
+      "gap_error_m": 0.5069493874542896
+     },
+     {
+      "range": "20-40 m",
+      "labelled": 6432,
+      "found_percent": 63.759328358208954,
+      "gap_error_m": 0.7068774979258237
+     },
+     {
+      "range": "40-80 m",
+      "labelled": 3251,
+      "found_percent": 47.062442325438326,
+      "gap_error_m": 0.7152274502224962
+     }
+    ],
+    "warnings": 22,
+    "brakings": 5,
+    "events": [
+     {
+      "scene": "scene-0003",
+      "decision": "WARN",
+      "start_s": 16.3,
+      "duration_s": 0.57,
+      "ego_kmh": 12.836158716564093,
+      "gap_m": 7.930965456485601,
+      "closing_kmh": 15.309853793069893,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0018",
+      "decision": "WARN",
+      "start_s": 16.58,
+      "duration_s": 0.91,
+      "ego_kmh": 9.477280169770811,
+      "gap_m": 4.678793984987519,
+      "closing_kmh": 9.50953642587609,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0018",
+      "decision": "BRAKE",
+      "start_s": 17.49,
+      "duration_s": 0.15,
+      "ego_kmh": 9.600560486407373,
+      "gap_m": 1.7833349469398971,
+      "closing_kmh": 9.08601912986563,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0099",
+      "decision": "BRAKE",
+      "start_s": 6.81,
+      "duration_s": 0.07,
+      "ego_kmh": 13.203951349339741,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0102",
+      "decision": "WARN",
+      "start_s": 18.99,
+      "duration_s": 0.38,
+      "ego_kmh": 36.379481897609246,
+      "gap_m": 56.07115590462727,
+      "closing_kmh": 78.28720215713054,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0106",
+      "decision": "WARN",
+      "start_s": 1.61,
+      "duration_s": 0.19,
+      "ego_kmh": 24.998094995302562,
+      "gap_m": 28.285513474359714,
+      "closing_kmh": 57.63505334472485,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0106",
+      "decision": "BRAKE",
+      "start_s": 1.8,
+      "duration_s": 0.17,
+      "ego_kmh": 25.09617212449356,
+      "gap_m": 28.4074832334226,
+      "closing_kmh": 58.44634593253708,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0109",
+      "decision": "WARN",
+      "start_s": 12.35,
+      "duration_s": 1.22,
+      "ego_kmh": 22.10895479491908,
+      "gap_m": 26.403948604507637,
+      "closing_kmh": 43.35939532646048,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0345",
+      "decision": "WARN",
+      "start_s": 12.25,
+      "duration_s": 0.57,
+      "ego_kmh": 25.10818583377035,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0523",
+      "decision": "WARN",
+      "start_s": 12.79,
+      "duration_s": 0.57,
+      "ego_kmh": 26.50754762986858,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0523",
+      "decision": "WARN",
+      "start_s": 16.9,
+      "duration_s": 0.78,
+      "ego_kmh": 29.173816177589313,
+      "gap_m": 58.404120318142326,
+      "closing_kmh": 71.76605017151573,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0524",
+      "decision": "WARN",
+      "start_s": 10.88,
+      "duration_s": 1.15,
+      "ego_kmh": 28.010815195874088,
+      "gap_m": 40.959636172830365,
+      "closing_kmh": 65.68055528878466,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0625",
+      "decision": "WARN",
+      "start_s": 19.39,
+      "duration_s": 0.16,
+      "ego_kmh": 28.33585144936908,
+      "gap_m": 50.11456637773054,
+      "closing_kmh": 67.98684732319923,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0629",
+      "decision": "WARN",
+      "start_s": 16.71,
+      "duration_s": 2.61,
+      "ego_kmh": 26.08598341853398,
+      "gap_m": 31.369649668283785,
+      "closing_kmh": 49.5357897592786,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0636",
+      "decision": "WARN",
+      "start_s": 11.68,
+      "duration_s": 0.57,
+      "ego_kmh": 8.748978155297792,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0778",
+      "decision": "WARN",
+      "start_s": 16.22,
+      "duration_s": 0.63,
+      "ego_kmh": 17.854608473820715,
+      "gap_m": 34.660760710135065,
+      "closing_kmh": 50.88096360477899,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0916",
+      "decision": "WARN",
+      "start_s": 9.25,
+      "duration_s": 0.72,
+      "ego_kmh": 16.205409976621095,
+      "gap_m": 7.729439913397203,
+      "closing_kmh": 16.35983444342029,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0920",
+      "decision": "BRAKE",
+      "start_s": 10.1,
+      "duration_s": 0.23,
+      "ego_kmh": 17.882470320281872,
+      "gap_m": 3.9184047649040608,
+      "closing_kmh": 18.906983937841055,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0931",
+      "decision": "WARN",
+      "start_s": 8.65,
+      "duration_s": 0.71,
+      "ego_kmh": 11.802186307695562,
+      "gap_m": 6.1812353925929235,
+      "closing_kmh": 12.514670338860272,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0931",
+      "decision": "WARN",
+      "start_s": 9.55,
+      "duration_s": 1.06,
+      "ego_kmh": 9.263798149380818,
+      "gap_m": 3.5268744179710163,
+      "closing_kmh": 9.615365134158248,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0966",
+      "decision": "BRAKE",
+      "start_s": 1.84,
+      "duration_s": 0.14,
+      "ego_kmh": 11.887172131441636,
+      "gap_m": 9.9690833610275,
+      "closing_kmh": 35.77801264111965,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0966",
+      "decision": "WARN",
+      "start_s": 14.4,
+      "duration_s": 0.63,
+      "ego_kmh": 23.88091740576596,
+      "gap_m": 52.080233961781346,
+      "closing_kmh": 72.55902354808524,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1062",
+      "decision": "WARN",
+      "start_s": 2.86,
+      "duration_s": 0.86,
+      "ego_kmh": 19.411192383785686,
+      "gap_m": 18.08088663343971,
+      "closing_kmh": 32.25419585361537,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1062",
+      "decision": "WARN",
+      "start_s": 10.53,
+      "duration_s": 1.1,
+      "ego_kmh": 27.551501466816564,
+      "gap_m": 15.555157065479591,
+      "closing_kmh": 28.484865165888746,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1062",
+      "decision": "WARN",
+      "start_s": 13.47,
+      "duration_s": 1.32,
+      "ego_kmh": 18.87456518197606,
+      "gap_m": 15.3783590018962,
+      "closing_kmh": 32.890641645715576,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1065",
+      "decision": "WARN",
+      "start_s": 2.57,
+      "duration_s": 0.64,
+      "ego_kmh": 19.16062423819737,
+      "gap_m": 48.089636399637016,
+      "closing_kmh": 64.79407425507331,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1066",
+      "decision": "WARN",
+      "start_s": 4.45,
+      "duration_s": 1.09,
+      "ego_kmh": 25.253140164807245,
+      "gap_m": 20.889886923417315,
+      "closing_kmh": 35.39848864028812,
+      "lead": 0
+     }
+    ]
+   },
+   "network, no oncoming": {
+    "labelled": 18276,
+    "found": 12794,
+    "wrong_vehicle": 529,
+    "nothing": 4953,
+    "extra": 1023,
+    "empty": 20674,
+    "found_percent": 70.00437732545414,
+    "extra_percent": 4.948244171423044,
+    "gap_error_m": 0.6057329794376205,
+    "closing_error_ms": 0.12322677268615598,
+    "ranges": [
+     {
+      "range": "0-20 m",
+      "labelled": 8593,
+      "found_percent": 84.11497730711044,
+      "gap_error_m": 0.5065741327972573
+     },
+     {
+      "range": "20-40 m",
+      "labelled": 6432,
+      "found_percent": 63.6660447761194,
+      "gap_error_m": 0.7056686146158029
+     },
+     {
+      "range": "40-80 m",
+      "labelled": 3251,
+      "found_percent": 45.2476161181175,
+      "gap_error_m": 0.6993912701232077
+     }
+    ],
+    "warnings": 7,
+    "brakings": 2,
+    "events": [
+     {
+      "scene": "scene-0003",
+      "decision": "WARN",
+      "start_s": 16.3,
+      "duration_s": 0.57,
+      "ego_kmh": 12.836158716564093,
+      "gap_m": 7.930965456485601,
+      "closing_kmh": 15.309853793069893,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0018",
+      "decision": "WARN",
+      "start_s": 16.58,
+      "duration_s": 0.91,
+      "ego_kmh": 9.477280169770811,
+      "gap_m": 4.678793984987519,
+      "closing_kmh": 9.50953642587609,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0018",
+      "decision": "BRAKE",
+      "start_s": 17.49,
+      "duration_s": 0.15,
+      "ego_kmh": 9.600560486407373,
+      "gap_m": 1.7833349469398971,
+      "closing_kmh": 9.08601912986563,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0523",
+      "decision": "WARN",
+      "start_s": 12.79,
+      "duration_s": 0.57,
+      "ego_kmh": 26.50754762986858,
+      "gap_m": NaN,
+      "closing_kmh": NaN,
+      "lead": -1
+     },
+     {
+      "scene": "scene-0916",
+      "decision": "WARN",
+      "start_s": 9.25,
+      "duration_s": 0.72,
+      "ego_kmh": 16.205409976621095,
+      "gap_m": 7.729439913397203,
+      "closing_kmh": 16.35983444342029,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0920",
+      "decision": "BRAKE",
+      "start_s": 10.1,
+      "duration_s": 0.23,
+      "ego_kmh": 17.882470320281872,
+      "gap_m": 3.9184047649040608,
+      "closing_kmh": 18.906983937841055,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0931",
+      "decision": "WARN",
+      "start_s": 8.65,
+      "duration_s": 0.71,
+      "ego_kmh": 11.802186307695562,
+      "gap_m": 6.1812353925929235,
+      "closing_kmh": 12.514670338860272,
+      "lead": 0
+     },
+     {
+      "scene": "scene-0931",
+      "decision": "WARN",
+      "start_s": 9.55,
+      "duration_s": 1.06,
+      "ego_kmh": 9.263798149380818,
+      "gap_m": 3.5268744179710163,
+      "closing_kmh": 9.615365134158248,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1062",
+      "decision": "WARN",
+      "start_s": 10.53,
+      "duration_s": 1.1,
+      "ego_kmh": 27.551501466816564,
+      "gap_m": 15.555157065479591,
+      "closing_kmh": 28.484865165888746,
+      "lead": 0
+     }
+    ]
+   }
+  }
+ },
+ "small": {
+  "scenes": 10,
+  "km": 1.1084659037638795,
+  "methods": {
+   "radar only": {
+    "labelled": 1416,
+    "found": 991,
+    "wrong_vehicle": 251,
+    "nothing": 174,
+    "extra": 794,
+    "empty": 1187,
+    "found_percent": 69.98587570621469,
+    "extra_percent": 66.89132266217355,
+    "gap_error_m": 0.6750276433453521,
+    "closing_error_ms": 0.17536812364929374,
+    "ranges": [
+     {
+      "range": "0-20 m",
+      "labelled": 784,
+      "found_percent": 74.48979591836735,
+      "gap_error_m": 0.5981176358504374
+     },
+     {
+      "range": "20-40 m",
+      "labelled": 396,
+      "found_percent": 60.1010101010101,
+      "gap_error_m": 0.6898877048800021
+     },
+     {
+      "range": "40-80 m",
+      "labelled": 236,
+      "found_percent": 71.61016949152543,
+      "gap_error_m": 0.847959066179051
+     }
+    ],
+    "warnings": 3,
+    "brakings": 0,
+    "events": [
+     {
+      "scene": "scene-0916",
+      "decision": "WARN",
+      "start_s": 9.25,
+      "duration_s": 0.72,
+      "ego_kmh": 16.205409976621095,
+      "gap_m": 7.729439913397203,
+      "closing_kmh": 16.35983444342029,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1077",
+      "decision": "WARN",
+      "start_s": 0.68,
+      "duration_s": 1.47,
+      "ego_kmh": 24.211897028904918,
+      "gap_m": 11.958479136242797,
+      "closing_kmh": 22.91226350325898,
+      "lead": 0
+     },
+     {
+      "scene": "scene-1094",
+      "decision": "WARN",
+      "start_s": 7.73,
+      "duration_s": 0.65,
+      "ego_kmh": 16.662833272610943,
+      "gap_m": 7.977788237471599,
+      "closing_kmh": 15.377348297310672,
+      "lead": 0
+     }
+    ]
+   },
+   "radar + network": {
+    "labelled": 1416,
+    "found": 893,
+    "wrong_vehicle": 70,
+    "nothing": 453,
+    "extra": 218,
+    "empty": 1187,
+    "found_percent": 63.06497175141243,
+    "extra_percent": 18.36562763268745,
+    "gap_error_m": 0.6799981745657533,
+    "closing_error_ms": 0.180160473437399,
+    "ranges": [
+     {
+      "range": "0-20 m",
+      "labelled": 784,
+      "found_percent": 73.08673469387756,
+      "gap_error_m": 0.5971173355406094
+     },
+     {
+      "range": "20-40 m",
+      "labelled": 396,
+      "found_percent": 50.75757575757576,
+      "gap_error_m": 0.6812469983329237
+     },
+     {
+      "range": "40-80 m",
+      "labelled": 236,
+      "found_percent": 50.42372881355932,
+      "gap_error_m": 0.8696335018837544
+     }
+    ],
+    "warnings": 1,
+    "brakings": 0,
+    "events": [
+     {
+      "scene": "scene-0916",
+      "decision": "WARN",
+      "start_s": 9.25,
+      "duration_s": 0.72,
+      "ego_kmh": 16.205409976621095,
+      "gap_m": 7.729439913397203,
+      "closing_kmh": 16.35983444342029,
+      "lead": 0
+     }
+    ]
+   },
+   "network, no oncoming": {
+    "labelled": 1416,
+    "found": 899,
+    "wrong_vehicle": 56,
+    "nothing": 461,
+    "extra": 153,
+    "empty": 1187,
+    "found_percent": 63.48870056497175,
+    "extra_percent": 12.889637742207245,
+    "gap_error_m": 0.6799981745657533,
+    "closing_error_ms": 0.18050919297449186,
+    "ranges": [
+     {
+      "range": "0-20 m",
+      "labelled": 784,
+      "found_percent": 73.46938775510205,
+      "gap_error_m": 0.5981176358504374
+     },
+     {
+      "range": "20-40 m",
+      "labelled": 396,
+      "found_percent": 51.515151515151516,
+      "gap_error_m": 0.6792807517327564
+     },
+     {
+      "range": "40-80 m",
+      "labelled": 236,
+      "found_percent": 50.42372881355932,
+      "gap_error_m": 0.8696335018837544
+     }
+    ],
+    "warnings": 1,
+    "brakings": 0,
+    "events": [
+     {
+      "scene": "scene-0916",
+      "decision": "WARN",
+      "start_s": 9.25,
+      "duration_s": 0.72,
+      "ego_kmh": 16.205409976621095,
+      "gap_m": 7.729439913397203,
+      "closing_kmh": 16.35983444342029,
+      "lead": 0
+     }
+    ]
+   }
+  }
+ }
+}

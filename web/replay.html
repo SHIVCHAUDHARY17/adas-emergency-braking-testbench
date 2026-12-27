@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What if nobody brakes</title>
+<meta name="description" content="Real traffic seen from above, replayed with a driver who stops reacting. A yellow car with an emergency braking function and a red outline without it show five situations: a car from the side, a vehicle ahead, a person, and two failures. Play, pause and move through time. Also: AEB replay, bird's eye view.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#141414,#f3f1ea);--yellow:#ffcc00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+p{max-width:70ch;margin:10px 0}.in{max-width:1180px;margin:auto}.band{padding:clamp(22px,3.4vw,44px) max(5vw,16px)}
+:focus-visible{outline:3px solid #1d6fb8;outline-offset:2px}
+button{min-height:46px;padding:6px 18px;border:2px solid currentColor;border-radius:6px;background:none;color:inherit;font:600 16px Barlow,system-ui,sans-serif;cursor:pointer}
+button[aria-pressed=true]{background:#141414;color:#fff;border-color:#141414}
+.top{background:var(--yellow);color:#141414;padding-bottom:0}.top h1{font-size:clamp(36px,5.4vw,52px)}.top p{font-weight:500}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.stage{background:#3b3b39;border-radius:10px 10px 0 0;overflow:hidden}canvas{display:block;width:100%;height:clamp(300px,50vw,540px)}
+.bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:#141414;color:#fff;padding:10px 14px}
+.bar button{min-width:92px}.bar input{width:100%;height:44px;accent-color:var(--yellow)}.bar output{font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.both{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 44px}@media(max-width:640px){.both{grid-template-columns:minmax(0,1fr)}}
+.both .big{font-size:clamp(28px,4vw,40px)}
+</style>
+</head>
+<body>
+<section class="band top"><div class="in">
+<h1>What if nobody brakes?</h1>
+<p>Real traffic from above. From the start of each clip our driver keeps the speed and never brakes. The yellow car has the function, the red outline has not.</p>
+<div class="pick" id="pick" role="group" aria-label="Situation"></div>
+<div class="stage"><canvas id="view" role="img" aria-label="Traffic from above"></canvas></div>
+<div class="bar"><button id="play" type="button">Pause</button><input id="time" type="range" min="0" step="0.05" value="0" aria-label="Time"><output id="clock"></output></div>
+</div></section>
+<section class="band"><div class="in">
+<p id="text"></p>
+<div class="both"><div>Without the function<div class="big" id="without"></div></div><div>With the function<div class="big" id="with"></div></div></div>
+<p>The other road users move as in the recording and do not react to us. The grey strip is only the way that our car drove, not the real road. Positions come from human labels.</p>
+<p>Driving data: nuScenes by Motional, for non-commercial use.</p>
+</div></section>
+<script>
+/*DATA*/
+</script>
+<script>{
+const $ = id => document.getElementById(id), canvas = $('view'), g = canvas.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let run = RUNS[0], t = 0, last = 0, playing = !still, box;
+const mix = (rows, t) => { if (rows.length === 1) return rows[0]; const f = Math.min(t / run.frame, rows.length - 1), i = Math.floor(f), a = rows[i], b = rows[Math.min(i + 1, rows.length - 1)];
+  return a && b ? a.map((v, k) => v + (b[k] - v) * (f - i)) : a || null; };
+const end = () => (run.without.path.length - 1) * run.frame;
+function fit() { const P = [...run.without.path, ...run.with_it.path], xs = P.map(p => p[0]), ys = P.map(p => p[1]); box = [Math.min(...xs) - 9, Math.max(...xs) + 16, Math.min(...ys) - 13, Math.max(...ys) + 13]; }
+function draw() {
+  const W = canvas.clientWidth, H = canvas.clientHeight, r = devicePixelRatio || 1; if (!W) return;
+  if (canvas.width !== Math.round(W * r) || canvas.height !== Math.round(H * r)) { canvas.width = Math.round(W * r); canvas.height = Math.round(H * r); }
+  const m = Math.min(W / (box[1] - box[0]), H / (box[3] - box[2])), X = x => W / 2 + (x - (box[0] + box[1]) / 2) * m, Y = y => H / 2 - (y - (box[2] + box[3]) / 2) * m;
+  g.setTransform(r, 0, 0, r, 0, 0); g.fillStyle = '#3b3b39'; g.fillRect(0, 0, W, H);
+  g.strokeStyle = '#4c4c49'; g.lineWidth = 3.4 * m; g.lineJoin = g.lineCap = 'round'; g.beginPath(); run.without.path.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.stroke();
+  const rect = (p, back, front, width, fill, line, dash) => { g.save(); g.translate(X(p[0]), Y(p[1])); g.rotate(-p[2]); g.beginPath(); g.roundRect(-back * m, -width / 2 * m, (back + front) * m, width * m, .35 * m);
+    if (fill) { g.fillStyle = fill; g.fill(); } if (line) { g.setLineDash(dash || []); g.strokeStyle = line; g.lineWidth = 2.5; g.stroke(); }
+    if (fill && back + front > 2.5) { g.setLineDash([]); g.fillStyle = 'rgba(20,20,20,.55)'; g.fillRect((front - .42 * (back + front)) * m, -width * .4 * m, .13 * (back + front) * m, width * .8 * m); } g.restore(); };
+  for (const o of run.others) { const p = mix(o.at, t); if (!p) continue;
+    if (o.person) { g.fillStyle = o.hit ? '#ff8a80' : '#7fc4ff'; g.beginPath(); g.arc(X(p[0]), Y(p[1]), Math.max(.38 * m, 3.5), 0, 7); g.fill(); }
+    else rect(p, o.size[1] / 2, o.size[1] / 2, o.size[0], o.hit ? '#ff8a80' : o.at.length === 1 ? '#8f8f89' : '#d9d7ce'); }
+  const [w, front, back] = run.car, a = run.without, b = run.with_it;
+  rect(mix(a.path, a.crash === null ? t : Math.min(t, a.crash)), back, front, w, null, '#ff5148', [7, 5]);
+  const mine = mix(b.path, t), braking = b.braked !== null && t >= b.braked, warned = b.warned !== null && t >= b.warned;
+  rect(mine, back, front, w, '#ffcc00', '#141414');
+  if (braking) { g.save(); g.translate(X(mine[0]), Y(mine[1])); g.rotate(-mine[2]); g.fillStyle = '#ff2d20'; g.fillRect(-(back + .15) * m, -w / 2 * m, .4 * m, w * .32 * m); g.fillRect(-(back + .15) * m, w * .18 * m, .4 * m, w * .32 * m); g.restore(); }
+  const mark = (p, c) => { const x = X(p[0] + Math.cos(p[2]) * front), y = Y(p[1] + Math.sin(p[2]) * front); g.strokeStyle = c; g.lineWidth = 3; for (let i = 0; i < 8; i++) { const q = i * Math.PI / 4; g.beginPath(); g.moveTo(x + Math.cos(q) * .7 * m, y + Math.sin(q) * .7 * m); g.lineTo(x + Math.cos(q) * 1.7 * m, y + Math.sin(q) * 1.7 * m); g.stroke(); } };
+  if (a.crash !== null && t >= a.crash) mark(mix(a.path, a.crash), '#ff5148'); if (b.crash !== null && t >= b.crash) mark(mix(b.path, b.crash), '#ffcc00');
+  const say = b.crash !== null && t >= b.crash ? 'Crash' : braking ? 'Braking' : warned ? 'Warning' : 'Watching'; g.font = '700 28px "Barlow Condensed","Arial Narrow",sans-serif'; g.textBaseline = 'top';
+  g.fillStyle = say === 'Warning' ? '#ffcc00' : say === 'Watching' ? '#fff' : '#ff8a80'; g.fillText(say, 16, 14);
+  $('time').value = t; $('clock').textContent = t.toFixed(1) + ' s';
+}
+function tick(now) { if (!playing) return; t += Math.min((now - last) / 1000, .1); last = now; if (t > end() + 1) t = 0; draw(); requestAnimationFrame(tick); }
+function play(on) { playing = on; $('play').textContent = on ? 'Pause' : 'Play'; if (on) requestAnimationFrame(n => { last = n; tick(n); }); }
+function choose(i) { run = RUNS[i]; t = 0; fit(); [...$('pick').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); $('time').max = end(); $('text').textContent = run.text;
+  const say = r => r.crash === null ? 'No crash' : `Crash at ${r.impact} km/h`; $('without').textContent = say(run.without); $('with').textContent = say(run.with_it); draw(); }
+$('pick').innerHTML = RUNS.map(r => `<button type="button">${r.name}</button>`).join(''); [...$('pick').children].forEach((b, i) => b.addEventListener('click', () => { choose(i); if (!still && !playing) play(true); }));
+$('play').addEventListener('click', () => play(!playing)); $('time').addEventListener('input', e => { const v = +e.target.value; if (playing) play(false); t = v; draw(); });
+const size = new ResizeObserver(draw); size.observe(canvas); choose(0); if (playing) play(true);
+}</script>
+</body>
+</html>

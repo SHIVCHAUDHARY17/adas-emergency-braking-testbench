@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brake test track</title>
+<meta name="description" content="Interactive crash-test track for an automatic emergency braking function. You choose speed, distance, road and a sensor fault, and see whether the car warns, brakes and stops in time. Yellow and black crash-test look with an animated road, a crash map and live CAN messages. Also: AEB simulator, braking demo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#141414,#f3f1ea);--soft:light-dark(#5a5a5a,#b0ada4);
+--line:light-dark(#d9d9d9,#3a3a3a);--yellow:#ffcc00;--red:light-dark(#c8201c,#ff6b60);--ok:light-dark(#1d6fb8,#6db7f2);--field:light-dark(#f3f3f1,#222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,38px)}p{max-width:68ch;margin:10px 0}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--yellow);color:#141414;padding-bottom:0}
+.top h1{font-size:clamp(38px,6vw,52px)}.top p{margin:6px 0 16px;font-weight:500}
+.stage{position:relative;background:#141414;border-radius:10px 10px 0 0;overflow:hidden}
+.stage{background:#e9e7df}canvas{display:block;width:100%;height:clamp(230px,36vw,380px)}
+.read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#141414;color:#fff;gap:1px;border-top:1px solid #3a3a3a}
+.read div{padding:10px 14px;font-size:14px;color:#c9c6bd}.read b{display:block;font:700 clamp(22px,3.4vw,32px)/1.1 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.read{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band top"><div class="in">
+<h1>Can you make it crash?</h1>
+<p>The braking decision comes from the project's real C controller, running in your browser.</p>
+<div class="stage"><canvas id="road" role="img" aria-label="Side view of the test track"></canvas>
+<div class="read" aria-live="off">
+<div>Speed<b id="r-speed">50 km/h</b></div><div>Distance to the car ahead<b id="r-gap">60 m</b></div>
+<div>Time to collision<b id="r-ttc">–</b></div><div>Function<b id="r-state">Ready</b></div></div></div>
+</div></section>
+<style>
+.desk{background:var(--field)}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;align-items:end}
+@media(max-width:760px){.controls{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:600}label output{float:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
+select{width:100%;height:46px;margin-top:6px;padding:0 10px;font:16px Barlow,system-ui,sans-serif;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}
+.go{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:24px}
+button{height:52px;padding:0 26px;border:0;border-radius:6px;background:var(--yellow);color:#141414;font:700 24px "Barlow Condensed","Arial Narrow",sans-serif;cursor:pointer}
+button:active{transform:translateY(1px)}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}.check input{width:22px;height:22px;accent-color:var(--ink)}
+#verdict{font-size:clamp(28px,4.4vw,44px);margin-top:22px}#verdict.bad{color:var(--red)}#verdict.good{color:var(--ok)}
+#why{margin-top:4px}
+</style>
+<section class="band desk"><div class="in">
+<div class="controls">
+<div><label for="case">Situation</label><select id="case"><option value="stop">A stopped car</option><option value="slow">A slower car, 20 km/h</option><option value="brake">The car ahead brakes hard</option></select></div>
+<div><label for="speed">Your speed <output id="o-speed"></output></label><input id="speed" type="range" min="10" max="130" step="5" value="50"></div>
+<div><label for="gap"><span id="gap-name">Distance when it is first seen</span> <output id="o-gap"></output></label><input id="gap" type="range" min="5" max="100" step="5" value="60"></div>
+<div><label for="surface">Road</label><select id="surface"><option value="9">Dry</option><option value="6">Wet</option><option value="3">Snow</option><option value="1.5">Ice</option></select></div>
+<div><label for="fault">Sensor fault on the way</label><select id="fault"><option value="">None</option><option value="radar_silent">Radar stops sending</option><option value="radar_frozen">Radar repeats old values</option><option value="radar_corrupt">Radar messages are damaged</option><option value="radar_blind">Radar sees nothing, but says all is well</option><option value="camera_silent">Camera stops sending</option></select></div>
+<div><label class="check"><input id="enabled" type="checkbox" checked> Braking function switched on</label><label class="check"><input id="grip" type="checkbox"> The car knows how slippery the road is</label></div>
+</div>
+<div class="go"><button id="run" type="button">Start the test</button></div>
+<div class="big" id="verdict" role="status"></div><p id="why"></p>
+</div></section>
+<style>
+.map{display:grid;grid-template-columns:44px repeat(20,minmax(0,1fr));gap:2px;margin-top:18px}
+.map button{height:clamp(18px,2.6vw,30px);padding:0;border-radius:2px;font-size:0}
+.map .y,.map .x{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}.map .y{align-self:center;text-align:right;padding-right:8px}.map .x{text-align:left;grid-column:span 4}
+.map .on{outline:3px solid var(--ink);outline-offset:1px;position:relative;z-index:1}
+.keys{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:15px}.keys i{display:inline-block;width:16px;height:16px;border-radius:2px;margin-right:7px;vertical-align:-2px}
+</style>
+<section class="band"><div class="in">
+<h2 id="map-title">Where it still works</h2>
+<p>Each field is one complete test with your settings above. Choose a field to load it.</p>
+<div class="map" id="map"></div>
+<div class="keys"><span><i style="background:var(--yellow)"></i>Stops in time</span><span><i style="background:#e98b84"></i>Crash, but slower</span><span><i style="background:#a81713"></i>Crash at nearly full speed</span></div>
+</div></section>
+<style>
+.wire{background:#141414;color:#f3f1ea}.wire p{color:#c9c6bd}
+.msg{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid #3a3a3a}
+@media(max-width:600px){.msg{grid-template-columns:minmax(0,1fr)}}
+.msg b{font-weight:600}.msg code{font:500 17px ui-monospace,Consolas,monospace;letter-spacing:.02em;color:var(--yellow)}.msg code u{text-decoration:none;color:#fff}.msg span{color:#c9c6bd}
+.msg.no code{color:#ff8a80}
+</style>
+<section class="band wire"><div class="in">
+<h2>What the car's network carries</h2>
+<p>The controller only sees these eight bytes per message, like a control unit in a car. The white bytes are the counter and the checksum. They reveal old and damaged messages.</p>
+<div id="wire"></div>
+</div></section>
+<style>
+.rows{display:grid;gap:14px;margin:20px 0}.row{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr);gap:4px 18px;align-items:center}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+.bar{height:34px;background:#a81713;border-radius:3px;position:relative;overflow:hidden}.bar i{position:absolute;inset:0 auto 0 0;background:var(--yellow)}
+.bar b{position:absolute;left:10px;top:4px;color:#141414;font:700 20px "Barlow Condensed","Arial Narrow",sans-serif}.bar.low b{left:auto;right:10px;color:#fff}
+</style>
+<section class="band"><div class="in">
+<h2 id="real-title"></h2>
+<p id="real-text"></p>
+<div class="rows" id="real"></div>
+<p>Limits: other vehicles do not react to us, their positions come from human labels, and this page uses one lane, exact sensors and simple brakes. A real car can only estimate how slippery the road is. This is a student project, not a product.</p>
+<p>Driving data: nuScenes by Motional, for non-commercial use.</p>
+</div></section>
+<script>
+const DATA = {"wasm": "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", "limits": {"brake_threshold": 6.0, "max_brake": 9.0, "brake_delay_s": 0.25, "warn_lead_s": 1.1, "standstill_gap_m": 1.0, "min_ego_speed": 2.0, "min_closing": 1.0, "blind_max_gap_m": 50.0, "confirm_frames": 2, "frozen_frames": 5, "radar_timeout_ms": 250, "camera_timeout_ms": 300, "ego_timeout_ms": 100, "warn_hold_ms": 500, "fault_hold_ms": 1000, "blind_ms": 500}, "setup": {"sensors": {"radar_period_ms": 77, "camera_period_ms": 83, "ego_period_ms": 20, "latency_ms": 50, "gap_sigma": 0.25, "closing_sigma": 0.1, "range_m": 100, "accel_sigma": 4.0, "gap_drift_sigma": 0.1}, "vehicle": {"brake_delay_ms": 100, "brake_ramp": 40.0, "max_decel": 9.0}}, "whatIf": {"vehicle ahead only": {"runs": 10239, "crashes_without": 523, "side_or_back": 349, "situations": 126, "calm": 9367, "calm_braked": 149, "calm_warned": 459, "kinds": {"all": {"crashes": 523, "situations": 126, "avoided": 416, "left": 105, "other": 2, "impact_before": 24.790570529437993, "impact_after": 23.415418918532907}, "ahead": {"crashes": 441, "situations": 86, "avoided": 407, "left": 32, "other": 2, "impact_before": 15.982254614230042, "impact_after": 12.743300825543802}, "crossing": {"crashes": 61, "situations": 34, "avoided": 9, "left": 52, "other": 0, "impact_before": 23.760346014684753, "impact_after": 22.976799901087187}, "oncoming": {"crashes": 21, "situations": 10, "avoided": 0, "left": 21, "other": 0, "impact_before": 40.76379834152477, "impact_after": 40.76379834152477}}}, "with crossing prediction": {"runs": 10239, "crashes_without": 523, "side_or_back": 349, "situations": 126, "calm": 9367, "calm_braked": 182, "calm_warned": 583, "kinds": {"all": {"crashes": 523, "situations": 126, "avoided": 461, "left": 58, "other": 4, "impact_before": 29.12644382231886, "impact_after": 27.023020548959867}, "ahead": {"crashes": 441, "situations": 86, "avoided": 411, "left": 28, "other": 2, "impact_before": 17.38481120950347, "impact_after": 13.960507382353695}, "crossing": {"crashes": 61, "situations": 34, "avoided": 50, "left": 9, "other": 2, "impact_before": 38.502140295152955, "impact_after": 35.678535551305416}, "oncoming": {"crashes": 21, "situations": 10, "avoided": 0, "left": 21, "other": 0, "impact_before": 40.76379834152477, "impact_after": 40.73019834152477}}}, "snow, road unknown": {"runs": 10239, "crashes_without": 523, "side_or_back": 349, "situations": 126, "calm": 9367, "calm_braked": 182, "calm_warned": 583, "kinds": {"all": {"crashes": 523, "situations": 126, "avoided": 146, "left": 374, "other": 3, "impact_before": 23.276560945387786, "impact_after": 14.46525145744022}, "ahead": {"crashes": 441, "situations": 86, "avoided": 136, "left": 304, "other": 1, "impact_before": 21.7113130263281, "impact_after": 12.081465658964262}, "crossing": {"crashes": 61, "situations": 34, "avoided": 10, "left": 49, "other": 2, "impact_before": 25.492956497944334, "impact_after": 17.99804733847936}, "oncoming": {"crashes": 21, "situations": 10, "avoided": 0, "left": 21, "other": 0, "impact_before": 40.76379834152477, "impact_after": 40.73019834152477}}}, "snow, road known": {"runs": 10239, "crashes_without": 523, "side_or_back": 349, "situations": 126, "calm": 9367, "calm_braked": 654, "calm_warned": 1128, "kinds": {"all": {"crashes": 523, "situations": 126, "avoided": 448, "left": 67, "other": 8, "impact_before": 27.262724333936895, "impact_after": 21.71299380967141}, "ahead": {"crashes": 441, "situations": 86, "avoided": 402, "left": 36, "other": 3, "impact_before": 18.4391772307333, "impact_after": 10.286350642795432}, "crossing": {"crashes": 61, "situations": 34, "avoided": 43, "left": 13, "other": 5, "impact_before": 33.72044117536617, "impact_after": 28.189084512378923}, "oncoming": {"crashes": 21, "situations": 10, "avoided": 3, "left": 18, "other": 0, "impact_before": 40.24591193264516, "impact_after": 39.88910352480126}}}, "with people": {"runs": 10239, "crashes_without": 568, "side_or_back": 361, "situations": 146, "calm": 9310, "calm_braked": 233, "calm_warned": 766, "kinds": {"all": {"crashes": 568, "situations": 146, "avoided": 511, "left": 52, "other": 5, "impact_before": 29.13162841852562, "impact_after": 26.465300512277125}, "person": {"crashes": 57, "situations": 25, "avoided": 56, "left": 1, "other": 0, "impact_before": 23.852551875098882, "impact_after": 19.283650604999135}, "two-wheeler": {"crashes": 5, "situations": 1, "avoided": 5, "left": 0, "other": 0, "impact_before": null, "impact_after": null}, "other vehicle": {"crashes": 506, "situations": 120, "avoided": 450, "left": 51, "other": 5, "impact_before": 29.23513972329869, "impact_after": 26.60611717712571}}}}};
+</script>
+<script>
+/* The same car-following simulation as src/brakeguard/bench/simulate.py, for the web page.
+ * The decision comes from the C controller, compiled to WebAssembly. tests/test_web.py
+ * compares this file with the Python version, byte by byte. */
+const EGO = 0x100, RADAR = 0x200, CAMERA = 0x210;
+const STEP_MS = 10;
+
+class WebController {
+  constructor(exports, limits) {
+    this.x = exports;
+    const floats = ['brake_threshold', 'max_brake', 'brake_delay_s', 'warn_lead_s', 'standstill_gap_m',
+      'min_ego_speed', 'min_closing', 'blind_max_gap_m'];
+    const counts = ['confirm_frames', 'frozen_frames', 'radar_timeout_ms', 'camera_timeout_ms', 'ego_timeout_ms',
+      'warn_hold_ms', 'fault_hold_ms', 'blind_ms'];
+    new Float32Array(this.x.memory.buffer, this.x.web_floats(), floats.length).set(floats.map(k => limits[k]));
+    new Uint32Array(this.x.memory.buffer, this.x.web_counts(), counts.length).set(counts.map(k => limits[k]));
+    this.x.web_init();
+  }
+  bytes(at) { return new Uint8Array(this.x.memory.buffer, at, 8); }
+  checksum(id, data) { this.bytes(this.x.web_input()).set(data); return this.x.web_checksum(id); }
+  receive(id, data, now) { this.bytes(this.x.web_input()).set(data); return this.x.web_receive(id, now) === 1; }
+  step(now) { this.x.web_step(now); return Uint8Array.from(this.bytes(this.x.web_output())); }
+}
+
+/* Kalman filter for distance and closing speed, as in tracking/target_filter.py. */
+class TargetFilter {
+  constructor(gapSigma, closingSigma, accelSigma, driftSigma) {
+    this.r = [gapSigma ** 2, closingSigma ** 2]; this.q = accelSigma ** 2; this.drift = driftSigma ** 2; this.s = null;
+  }
+  update(t, gap, closing) {
+    if (!this.s) { this.s = [gap, closing]; this.p = [this.r[0], 0, 0, this.r[1]]; this.t = t; return this.s; }
+    const dt = t - this.t; this.t = t;
+    const [a, b, c, d] = this.p, e0 = -0.5 * dt * dt, e1 = dt;
+    const s0 = this.s[0] - dt * this.s[1], s1 = this.s[1];
+    const p00 = a - dt * c - dt * (b - dt * d) + e0 * e0 * this.q + this.drift, p01 = b - dt * d + e0 * e1 * this.q;
+    const p10 = c - dt * d + e0 * e1 * this.q, p11 = d + e1 * e1 * this.q;
+    const i00 = p00 + this.r[0], i11 = p11 + this.r[1], det = i00 * i11 - p01 * p10;
+    const k00 = (p00 * i11 - p01 * p10) / det, k01 = (-p00 * p01 + p01 * i00) / det;
+    const k10 = (p10 * i11 - p11 * p10) / det, k11 = (-p10 * p01 + p11 * i00) / det;
+    const y0 = gap - s0, y1 = closing - s1;
+    this.s = [s0 + k00 * y0 + k01 * y1, s1 + k10 * y0 + k11 * y1];
+    this.p = [(1 - k00) * p00 - k01 * p10, (1 - k00) * p01 - k01 * p11,
+      -k10 * p00 + (1 - k11) * p10, -k10 * p01 + (1 - k11) * p11];
+    return this.s;
+  }
+}
+
+const clamp = (v, low, high) => Math.min(Math.max(v, low), high);
+/* Python rounds halves to the even number; cantools uses that when it encodes. */
+function roundEven(v) { const f = Math.floor(v), r = v - f; return r > 0.5 || (r === 0.5 && f % 2 !== 0) ? f + 1 : f; }
+
+class Simulation {
+  /* scenario: ego_kmh, lead_kmh, gap_m, lead_decel, lead_brakes_at_s
+   * options: enabled, maxDecel, gripKnown, fault: {kind, start_ms}, duration_ms */
+  constructor(exports, setup, limits, scenario, options = {}) {
+    this.controller = new WebController(exports, limits);
+    this.sensors = setup.sensors; this.vehicle = setup.vehicle; this.scenario = scenario;
+    this.enabled = options.enabled !== false;
+    this.maxDecel = options.maxDecel ?? setup.vehicle.max_decel;
+    this.grip = options.gripKnown ? this.maxDecel : 0;
+    this.fault = options.fault ?? null;
+    this.duration = options.duration_ms ?? 16000;
+    this.filter = new TargetFilter(this.sensors.gap_sigma, this.sensors.closing_sigma, this.sensors.accel_sigma,
+      this.sensors.gap_drift_sigma);
+    this.egoV = scenario.ego_kmh / 3.6; this.leadV = scenario.lead_kmh / 3.6;
+    this.gap = scenario.gap_m; this.egoA = 0; this.egoX = 0; this.now = 0;
+    this.requests = Array(Math.floor(this.vehicle.brake_delay_ms / STEP_MS)).fill(0);
+    this.transit = []; this.counters = { [EGO]: 0, [RADAR]: 0, [CAMERA]: 0 }; this.last = {}; this.held = null;
+    this.warnAt = this.brakeAt = null; this.impact = 0; this.done = false; this.closest = Infinity;
+    this.decision = this.mode = this.faults = 0; this.ttc = null; this.log = [];
+  }
+  frame(id, fill) {
+    const d = new Uint8Array(8), view = new DataView(d.buffer);
+    fill(view, d);
+    d[6] = this.counters[id]; this.counters[id] = (this.counters[id] + 1) % 16;
+    d[7] = this.controller.checksum(id, d);
+    return d;
+  }
+  deliver(id, data) {
+    const f = this.fault;
+    if (f && this.now >= f.start_ms) {
+      if (f.kind === 'radar_silent' && id === RADAR) return;
+      if (f.kind === 'camera_silent' && id === CAMERA) return;
+      if (f.kind === 'radar_corrupt' && id === RADAR) { data = data.slice(); data[0] ^= 4; }
+      if (f.kind === 'radar_frozen' && id === RADAR && this.held) this.rewrite(id, data = data.slice(), this.held);
+      if (f.kind === 'radar_blind' && id === RADAR) this.rewrite(id, data = data.slice(), new Uint8Array(6));
+    } else if (id === RADAR) this.held = data.slice(0, 6);
+    const accepted = this.controller.receive(id, data, this.now);
+    this.last[id] = { data, accepted, now: this.now };
+    this.onFrame?.(this.now, id, data);
+  }
+  rewrite(id, data, body) { data.set(body, 0); data[7] = this.controller.checksum(id, data); }
+  step() {
+    if (this.done) return;
+    const now = this.now, t = now / 1000, dt = STEP_MS / 1000, S = this.sensors, c = this.scenario;
+    if (now % S.ego_period_ms === 0) this.transit.push([now, EGO, this.frame(EGO, (v, d) => {
+      v.setUint16(0, roundEven(clamp(this.egoV, 0, 655.35) / 0.01), true);
+      v.setInt16(2, roundEven(clamp(this.egoA, -327.68, 327.67) / 0.01), true);
+      d[4] = roundEven(this.grip / 0.1);
+    })]);
+    if (now % S.radar_period_ms < STEP_MS) {
+      let target = null;
+      if (this.gap <= S.range_m) target = this.filter.update(t, this.gap, this.egoV - this.leadV);
+      this.transit.push([now + S.latency_ms, RADAR, this.frame(RADAR, (v, d) => {
+        if (!target) return;
+        v.setUint16(0, roundEven(clamp(target[0], 0, 655.35) / 0.01), true);
+        v.setInt16(2, roundEven(clamp(target[1], -327.68, 327.67) / 0.01), true);
+        d[4] = 1;
+      })]);
+    }
+    if (now % S.camera_period_ms < STEP_MS) this.transit.push([now + S.latency_ms, CAMERA,
+      this.frame(CAMERA, (v, d) => { if (this.gap <= S.range_m) { d[0] = 1; d[1] = roundEven(clamp(Math.max(this.gap, 1), 0, 255)); } })]);
+    const arrived = this.transit.filter(m => m[0] <= now);
+    this.transit = this.transit.filter(m => m[0] > now);
+    for (const [, id, data] of arrived) this.deliver(id, data);
+
+    const status = this.controller.step(now);
+    this.status = status;
+    this.decision = status[0] & 3; this.mode = status[0] >> 2 & 3; this.faults = status[1];
+    const ttc = status[4] | status[5] << 8; this.ttc = ttc === 0xFFFF ? null : ttc / 100;
+    if (this.decision === 1 && this.warnAt === null) this.warnAt = t;
+    if (this.decision === 2 && this.brakeAt === null) this.brakeAt = t;
+
+    this.requests.push(this.enabled ? (status[2] | status[3] << 8) / 100 : 0);
+    const wanted = Math.min(this.requests.shift(), this.maxDecel), ramp = this.vehicle.brake_ramp * dt;
+    this.egoA += clamp(-wanted - this.egoA, -ramp, ramp);
+    const leadA = t >= (c.lead_brakes_at_s ?? Infinity) ? -(c.lead_decel ?? 0) : 0;
+    if (now % 50 === 0) this.log.push({ t, gap: this.gap, ego: this.egoV * 3.6, lead: this.leadV * 3.6 });
+    this.gap += (this.leadV - this.egoV) * dt;
+    this.egoX += this.egoV * dt;
+    this.egoV = Math.max(0, this.egoV + this.egoA * dt);
+    if (this.egoV === 0) this.egoA = Math.max(this.egoA, 0);
+    this.leadV = Math.max(0, this.leadV + leadA * dt);
+    this.closest = Math.min(this.closest, this.gap);
+    if (this.gap <= 0) { this.impact = (this.egoV - this.leadV) * 3.6; this.closest = 0; this.done = true; }
+    else if (this.egoV === 0 && t > 1) this.done = true;
+    this.now += STEP_MS;
+    if (this.now >= this.duration) this.done = true;
+  }
+  finish() { while (!this.done) this.step(); return this; }
+}
+
+if (typeof module !== 'undefined') module.exports = { Simulation, WebController, EGO, RADAR, CAMERA };
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id), css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let wasm = null, sim = null, timer = 0, still = matchMedia('(prefers-reduced-motion:reduce)').matches, crashAge = 0;
+
+function settings(speed = +$('speed').value, gap = +$('gap').value) {
+  const kind = $('case').value;
+  const scenario = { ego_kmh: speed, lead_kmh: kind === 'stop' ? 0 : kind === 'slow' ? 20 : speed, gap_m: gap };
+  if (kind === 'brake') Object.assign(scenario, { lead_decel: 6, lead_brakes_at_s: 1.5 });
+  const closing = Math.max((speed - scenario.lead_kmh) / 3.6, 0.1);
+  // The fault starts 3 s before a possible crash, or shortly before the car ahead brakes.
+  const start = kind === 'brake' ? 1000 : Math.max(500, (gap / closing - 3) * 1000);
+  // Long enough that every possible crash really happens.
+  const duration = kind === 'brake' ? 16000 : speed > scenario.lead_kmh ? gap / closing * 1000 + 15000 : 8000;
+  return [scenario, { duration_ms: duration, enabled: $('enabled').checked, gripKnown: $('grip').checked, maxDecel: +$('surface').value,
+    fault: $('fault').value ? { kind: $('fault').value, start_ms: start } : null }];
+}
+const make = (speed, gap) => { const [s, o] = settings(speed, gap); return new Simulation(wasm, DATA.setup, DATA.limits, s, o); };
+
+/* ---------- picture ---------- */
+const canvas = $('road'), g = canvas.getContext('2d');
+let W = 0, H = 0;
+const size = new ResizeObserver(() => { const d = devicePixelRatio || 1; W = canvas.clientWidth; H = canvas.clientHeight;
+  canvas.width = W * d; canvas.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); draw(); });
+function marker(x, y, r) {
+  for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(x, y); g.arc(x, y, r, i * Math.PI / 2, (i + 1) * Math.PI / 2);
+    g.fillStyle = i % 2 ? '#141414' : '#ffcc00'; g.fill(); }
+}
+function car(x, ground, m, body, shade, lights, dent) {   // x: rear end, 4.1 m long, drives to the right
+  const u = v => x + v * m, h = v => ground - v * m, L = 4.1 - dent;
+  g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(u(L / 2), ground + .04 * m, 2.15 * m, .13 * m, 0, 0, 7); g.fill();
+  g.beginPath(); g.moveTo(u(.05), h(.35)); g.lineTo(u(.02), h(.95)); g.quadraticCurveTo(u(.1), h(1.05), u(.4), h(1.08));
+  g.quadraticCurveTo(u(.85), h(1.55), u(1.35), h(1.56)); g.lineTo(u(2.15), h(1.54)); g.quadraticCurveTo(u(2.6), h(1.45), u(3), h(1.05));
+  g.quadraticCurveTo(u(L - .25), h(.98), u(L - .03), h(.78)); g.lineTo(u(L), h(.35)); g.closePath(); g.fillStyle = body; g.fill();
+  g.save(); g.clip(); g.fillStyle = shade; g.fillRect(u(0), h(.62), 4.2 * m, .4 * m); g.restore();
+  g.fillStyle = '#20262b'; g.beginPath(); g.moveTo(u(.72), h(1.1)); g.quadraticCurveTo(u(1), h(1.45), u(1.38), h(1.46)); g.lineTo(u(1.68), h(1.46)); g.lineTo(u(1.68), h(1.08)); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(u(1.78), h(1.46)); g.lineTo(u(2.12), h(1.45)); g.quadraticCurveTo(u(2.5), h(1.36), u(2.8), h(1.06)); g.lineTo(u(1.78), h(1.08)); g.closePath(); g.fill();
+  g.fillStyle = lights ? '#ff2a1f' : '#8d1712'; g.fillRect(u(.02), h(.95), .14 * m, .2 * m);
+  if (lights) { g.fillStyle = 'rgba(255,42,31,.28)'; g.beginPath(); g.arc(u(.05), h(.85), .55 * m, 0, 7); g.fill(); }
+  g.fillStyle = '#fff3c4'; g.fillRect(u(L - .2), h(.82), .16 * m, .14 * m);
+  for (const w of [.78, 3.2 - dent * .6]) { g.fillStyle = '#101010'; g.beginPath(); g.arc(u(w), h(.32), .33 * m, 0, 7); g.fill();
+    g.fillStyle = '#9a9a96'; g.beginPath(); g.arc(u(w), h(.32), .19 * m, 0, 7); g.fill(); }
+  marker(u(1.72), h(.72), .2 * m);
+}
+function draw() {
+  if (!W || !sim) return;
+  const s = sim, gap = Math.max(s.gap, 0), m = Math.min(W / (gap + 12.5), H / 4.6), ground = H * .8, ego = W * .035;
+  g.fillStyle = '#e9e7df'; g.fillRect(0, 0, W, H);
+  const shift = (s.egoX * m * .35) % (W * .25);                         // hall wall, moves slower than the road
+  for (let i = -1; i < 6; i++) { const x = i * W * .25 - shift; g.fillStyle = '#dcd9cd'; g.fillRect(x, 0, W * .125, ground * .72);
+    g.fillStyle = '#f8f7f2'; g.fillRect(x + W * .02, H * .07, W * .085, H * .1); }
+  g.fillStyle = '#ffcc00'; g.fillRect(0, ground * .72, W, H * .035);
+  for (let i = -2; i < W / 26 + 2; i++) { const x = i * 26 - (s.egoX * m * .5) % 26; g.fillStyle = '#141414'; g.beginPath();
+    g.moveTo(x, ground * .72 + H * .035); g.lineTo(x + 13, ground * .72 + H * .035); g.lineTo(x + 22, ground * .72); g.lineTo(x + 9, ground * .72); g.fill(); }
+  const d = s.maxDecel;
+  g.fillStyle = d > 8 ? '#6a6963' : d > 5 ? '#4b525a' : d > 2 ? '#e6eaec' : '#b9d3df'; g.fillRect(0, ground * .72 + H * .035, W, H);
+  g.fillStyle = d > 2 && d < 5 ? '#9aa3a8' : '#fff';
+  for (let i = 0; i < (W / m) / 6 + 2; i++) { const x = i * 6 * m - (s.egoX * m) % (6 * m); g.fillRect(x, H * .9, 3 * m, Math.max(3, H * .014)); }
+  if (d > 5 && d < 8) { g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; for (let i = 0; i < 60; i++) { const x = (i * 97 + s.now * .2) % W, y = (i * 53 + s.now * .9) % (H * .8); g.beginPath(); g.moveTo(x, y); g.lineTo(x - 4, y + 13); g.stroke(); } }
+  if (d < 5) { g.fillStyle = '#fff'; for (let i = 0; i < 46; i++) { const x = (i * 97 - s.now * .03 + W * 9) % W, y = (i * 61 + s.now * .06) % (H * .82); g.beginPath(); g.arc(x, y, 1.6 + i % 3 * .6, 0, 7); g.fill(); } }
+  const crashed = s.done && s.impact > 0, dent = crashed ? Math.min(.5, s.impact / 130) : 0, nose = ego + (4.1 - dent) * m;
+  if (s.lastSeen) { g.fillStyle = s.decision === 2 ? 'rgba(200,32,28,.25)' : s.decision === 1 ? 'rgba(255,204,0,.45)' : 'rgba(29,111,184,.16)';
+    g.beginPath(); g.moveTo(nose, ground - .5 * m); g.lineTo(nose + gap * m, ground - 1.25 * m); g.lineTo(nose + gap * m, ground - .15 * m); g.fill(); }
+  car(nose + gap * m, ground, m, '#f4f4f1', '#cfcfca', s.leadBraking, 0);
+  car(ego, ground, m, '#ffcc00', '#d9a900', s.egoA < -.3, dent);
+  if (crashed) { g.strokeStyle = '#c8201c'; g.lineWidth = Math.max(3, m * .07); for (let i = 0; i < 9; i++) { const a = -Math.PI * i / 8, r = m * (.5 + (i % 2) * .35);
+    g.beginPath(); g.moveTo(nose + Math.cos(a) * m * .3, ground - .9 * m + Math.sin(a) * m * .3); g.lineTo(nose + Math.cos(a) * r * 1.5, ground - .9 * m + Math.sin(a) * r * 1.5); g.stroke(); } }
+  if (gap * m > 90) { const y = ground + H * .055; g.strokeStyle = g.fillStyle = d > 2 && d < 5 ? '#141414' : '#fff'; g.lineWidth = 2; g.beginPath(); g.moveTo(nose, y); g.lineTo(nose + gap * m, y); g.stroke();
+    g.font = '600 15px Barlow,sans-serif'; g.textAlign = 'center'; const label = gap.toFixed(1) + ' m', w = g.measureText(label).width + 14, x = nose + gap * m / 2;
+    g.fillStyle = '#141414'; g.fillRect(x - w / 2, y - 11, w, 22); g.fillStyle = '#fff'; g.fillText(label, x, y + 5); }
+}
+
+/* ---------- numbers and messages ---------- */
+const hex = d => Array.from(d, (b, i) => (i > 5 ? '<u>' : '') + b.toString(16).padStart(2, '0').toUpperCase() + (i > 5 ? '</u>' : '')).join(' ');
+const FAULTS = [[1, 'radar missing'], [2, 'camera missing'], [4, 'vehicle signals missing'], [8, 'wrong checksum'], [16, 'wrong counter'], [32, 'radar frozen'], [64, 'radar blind']];
+const faultText = bits => FAULTS.filter(([b]) => bits & b).map(([, t]) => t).join(', ');
+function show() {
+  const s = sim; if (!s) return;
+  s.lastSeen = !!(s.last[RADAR]?.accepted && s.last[RADAR].data[4] & 1 && s.mode > 0);
+  s.leadBraking = !!s.scenario.lead_decel && s.now / 1000 >= s.scenario.lead_brakes_at_s && s.leadV > 0 || s.scenario.lead_kmh === 0;
+  $('r-speed').textContent = Math.round(s.egoV * 3.6) + ' km/h';
+  $('r-gap').textContent = Math.max(s.gap, 0).toFixed(1) + ' m';
+  $('r-ttc').textContent = s.ttc === null || s.done ? '–' : s.ttc.toFixed(1) + ' s';
+  const state = !s.enabled ? 'Off' : s.now === 0 ? 'Ready' : s.mode === 0 && s.now > 300 ? 'Off, fault' : s.decision === 2 ? 'BRAKE' : s.decision === 1 ? 'Warning' : 'Watching';
+  $('r-state').textContent = state;
+  $('r-state').style.color = state === 'BRAKE' || state === 'Off, fault' ? '#ff8a80' : state === 'Warning' ? '#ffcc00' : '#fff';
+  const say = { [EGO]: v => `${(v.getUint16(0, true) * .036).toFixed(0)} km/h`, [CAMERA]: v => v.getUint8(0) & 1 ? `vehicle ahead, about ${v.getUint8(1)} m` : 'nothing ahead',
+    [RADAR]: v => v.getUint8(4) & 1 ? `${(v.getUint16(0, true) / 100).toFixed(2)} m, closing ${(v.getInt16(2, true) * .036).toFixed(0)} km/h` : 'no target' };
+  const rows = [[EGO, 'Vehicle signals'], [RADAR, 'Radar'], [CAMERA, 'Camera']].map(([id, name]) => { const l = s.last[id];
+    const late = l && s.now - l.now > 250;
+    return `<div class="msg ${l && (!l.accepted || late) ? 'no' : ''}"><b>${name} (0x${id.toString(16)})</b><div><code>${l ? hex(l.data) : 'waiting'}</code><br><span>${!l ? '' : late ? 'no new message' : !l.accepted ? 'rejected' : say[id](new DataView(l.data.buffer))}</span></div></div>`; });
+  if (s.status) rows.push(`<div class="msg"><b>Answer of the controller (0x300)</b><div><code>${hex(s.status)}</code><br><span>${['nothing', 'warn', 'brake'][s.decision]}${s.now > 300 && s.faults ? ', fault: ' + faultText(s.faults) : ''}</span></div></div>`);
+  $('wire').innerHTML = rows.join('');
+  draw();
+}
+function verdict() {
+  const s = sim, v = $('verdict'), before = Math.max(s.scenario.ego_kmh - s.scenario.lead_kmh, 0);
+  v.className = 'big ' + (s.impact ? 'bad' : 'good');
+  v.textContent = s.impact ? `Crash at ${Math.round(s.impact)} km/h` : s.egoV === 0 ? `Stopped ${s.closest.toFixed(1)} m before the car` : `No crash. Closest distance ${s.closest.toFixed(1)} m`;
+  const parts = [];
+  if (!s.enabled) parts.push('The function was switched off.');
+  else if (s.brakeAt === null && s.impact) parts.push(s.faults ? `The function was off because of a fault: ${faultText(s.faults)}. It reports this, but it cannot brake.` : 'The function never braked, and it reported no fault.');
+  else if (s.brakeAt !== null) parts.push(s.warnAt !== null && s.warnAt < s.brakeAt ? `Warning after ${s.warnAt.toFixed(2)} s, braking ${(s.brakeAt - s.warnAt).toFixed(2)} s later.` : `Braking after ${s.brakeAt.toFixed(2)} s. There was no time for a warning.`);
+  if (s.impact && s.brakeAt !== null && s.maxDecel < 9 && !s.grip) parts.push('The function planned with a dry road. Let the car know how slippery it is and try again.');
+  else if (s.impact && s.brakeAt !== null && $('case').value !== 'brake' && before > 0) parts.push('The distance was too short for this speed.');
+  $('why').textContent = parts.join(' ');
+}
+
+/* ---------- run ---------- */
+function stop() { cancelAnimationFrame(timer); timer = 0; $('run').textContent = 'Start the test'; }
+function reset() { stop(); labels(); if (!wasm) return; sim = make(); show(); $('verdict').textContent = ''; $('why').textContent = ''; mark(); }
+function finish() { stop(); sim.finish(); show(); verdict(); }
+function start() {
+  if (!wasm) return; if (timer) return finish();
+  sim = make(); $('verdict').textContent = ''; $('why').textContent = '';
+  if (still) return finish();
+  $('run').textContent = 'Skip to the end'; let last = null;
+  timer = requestAnimationFrame(function tick(now) {
+    if (last === null) last = now; let steps = Math.min(Math.floor((now - last) / STEP_MS), 12); last += steps * STEP_MS; if (now - last > 200) last = now;
+    while (steps-- > 0 && !sim.done) sim.step();
+    show(); if (sim.done) { stop(); verdict(); } else timer = requestAnimationFrame(tick);
+  });
+}
+function labels() { $('o-speed').textContent = $('speed').value + ' km/h'; $('o-gap').textContent = $('gap').value + ' m';
+  $('gap-name').textContent = $('case').value === 'brake' ? 'Distance between the cars' : 'Distance when it is first seen'; }
+
+/* ---------- map ---------- */
+const SPEEDS = [130, 120, 110, 100, 90, 80, 70, 60, 50, 40, 30, 20], GAPS = Array.from({ length: 20 }, (_, i) => 5 * (i + 1));
+function map() {
+  if (!wasm) return; let html = '', good = 0;
+  for (const v of SPEEDS) { html += `<span class="y">${v}</span>`;
+    for (const d of GAPS) { const s = make(v, d).finish(), full = Math.max(v - s.scenario.lead_kmh, 1), part = s.impact / (s.scenario.lead_decel ? v : full); if (!s.impact) good++;
+      const colour = !s.impact ? '#ffcc00' : part > .85 ? '#a81713' : `color-mix(in oklab,#a81713 ${Math.round(part * 80)}%,#f3c0ba)`;
+      const words = `${v} km/h, ${d} m: ${s.impact ? 'crash at ' + Math.round(s.impact) + ' km/h' : 'no crash'}`;
+      html += `<button type="button" data-v="${v}" data-d="${d}" style="background:${colour}" title="${words}" aria-label="${words}"></button>`; } }
+  html += '<span class="y">km/h</span>' + [5, 25, 45, 65, 85].map(d => `<span class="x">${d} m</span>`).join('');
+  $('map').innerHTML = html; $('map-title').textContent = `It avoids the crash in ${good} of ${SPEEDS.length * GAPS.length} tests`; mark();
+}
+function mark() { for (const b of $('map').querySelectorAll('button')) b.classList.toggle('on', b.dataset.v === $('speed').value && b.dataset.d === $('gap').value); }
+let wait = 0;
+for (const id of ['case', 'speed', 'gap', 'surface', 'fault', 'enabled', 'grip']) $(id).addEventListener('input', () => { reset();
+  if (id !== 'speed' && id !== 'gap') { clearTimeout(wait); wait = setTimeout(map, 60); } });
+$('run').addEventListener('click', start);
+$('map').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  for (const [id, v] of [['speed', b.dataset.v], ['gap', b.dataset.d]]) { $(id).value = v; $(id).dispatchEvent(new Event('input', { bubbles: true })); } start(); $('road').scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' }); });
+
+/* ---------- real drives ---------- */
+{ const now = DATA.whatIf['with crossing prediction'], k = now.kinds;
+  $('real-title').textContent = `On real roads with a distracted driver: ${k.all.avoided} of ${k.all.crashes} crashes prevented`;
+  $('real-text').textContent = `We took 850 real drives and asked: what if the driver had stopped reacting? ${now.runs.toLocaleString('en')} such tests lead to ${k.all.crashes} crashes without the function.`;
+  $('real').innerHTML = [['ahead', 'Vehicle ahead'], ['crossing', 'Crossing vehicle'], ['oncoming', 'Oncoming vehicle']].map(([id, name]) => { const p = 100 * k[id].avoided / k[id].crashes;
+    return `<div class="row"><b>${name}</b><div class="bar ${p < 25 ? 'low' : ''}"><i style="width:${p}%"></i><b>${k[id].avoided} of ${k[id].crashes} prevented</b></div></div>`; }).join(''); }
+
+labels(); size.observe(canvas);
+WebAssembly.instantiate(Uint8Array.from(atob(DATA.wasm), c => c.charCodeAt(0)), { wasi_snapshot_preview1: new Proxy({}, { get: () => () => 0 }) })
+  .then(({ instance }) => { wasm = instance.exports; reset(); map(); sim = make().finish(); show(); verdict(); document.fonts?.ready.then(draw); })
+  .catch(() => { $('verdict').textContent = 'This browser cannot run the controller.'; $('why').textContent = 'WebAssembly is needed.'; });
+}
+</script>
+</body>
+</html>

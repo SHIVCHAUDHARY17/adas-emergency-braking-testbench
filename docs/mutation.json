@@ -1,0 +1,304 @@
+{
+ "version": "361a17c5e4",
+ "files": {
+  "aeb.c": {
+   "bugs": 375,
+   "found": 362,
+   "missed": 13,
+   "no_code": 4,
+   "same": 4
+  },
+  "diag.c": {
+   "bugs": 514,
+   "found": 495,
+   "missed": 19,
+   "no_code": 4,
+   "same": 0
+  },
+  "xcp.c": {
+   "bugs": 800,
+   "found": 786,
+   "missed": 14,
+   "no_code": 42,
+   "same": 3
+  }
+ },
+ "missed": [
+  {
+   "file": "aeb.c",
+   "line": 15,
+   "what": "9 becomes 10",
+   "why": "One unused byte of memory, no effect."
+  },
+  {
+   "file": "aeb.c",
+   "line": 58,
+   "what": "<= becomes <",
+   "why": "With exactly no room, the division gives infinity. The next line limits it to the same value."
+  },
+  {
+   "file": "aeb.c",
+   "line": 62,
+   "what": "> becomes >=",
+   "why": "Both sides are the same number at the limit."
+  },
+  {
+   "file": "aeb.c",
+   "line": 97,
+   "what": "> becomes >=",
+   "why": "Counting from 0 or starting at 1 both give 1."
+  },
+  {
+   "file": "aeb.c",
+   "line": 98,
+   "what": "< becomes <=",
+   "why": "The counter stops one higher. Every value above the limit means frozen."
+  },
+  {
+   "file": "aeb.c",
+   "line": 134,
+   "what": "> becomes >=",
+   "why": "With two equal numbers both ways give 0."
+  },
+  {
+   "file": "aeb.c",
+   "line": 137,
+   "what": "'a->disagree_ms = a->cfg.blind_ms' is removed",
+   "why": "The fault is already reported and stays until the radar sees something, which sets the time to 0. The line only keeps the number small."
+  },
+  {
+   "file": "aeb.c",
+   "line": 213,
+   "what": ">= becomes >",
+   "why": "At exactly this grip the formula gives the same limit."
+  },
+  {
+   "file": "aeb.c",
+   "line": 224,
+   "what": "> becomes >=",
+   "why": "The speed comes in steps of 0.01 m/s. 0.10 m/s is slightly below the number 0.1f in the computer, so no speed is exactly at the limit."
+  },
+  {
+   "file": "aeb.c",
+   "line": 228,
+   "what": "'a->warn_until_ms = now_ms' is removed",
+   "why": "This time is only read during a warning, and every warning sets it again."
+  },
+  {
+   "file": "aeb.c",
+   "line": 229,
+   "what": "'return' is removed",
+   "why": "All reasons to stop braking also reset the votes, so the rest of the function decides nothing new."
+  },
+  {
+   "file": "aeb.c",
+   "line": 280,
+   "what": "< becomes <=",
+   "why": "Zero stays zero."
+  },
+  {
+   "file": "aeb.c",
+   "line": 291,
+   "what": "0 becomes 1",
+   "why": "Every byte is written afterwards. The line protects later changes."
+  },
+  {
+   "file": "diag.c",
+   "line": 60,
+   "what": "< becomes <=",
+   "why": "The longest answer has 31 bytes, the memory has 64. The check protects later changes."
+  },
+  {
+   "file": "diag.c",
+   "line": 160,
+   "what": "< becomes <=",
+   "why": "The checks after this line refuse such short messages too."
+  },
+  {
+   "file": "diag.c",
+   "line": 160,
+   "what": "1u becomes 2u",
+   "why": "The checks after this line refuse such short messages too."
+  },
+  {
+   "file": "diag.c",
+   "line": 163,
+   "what": "7u becomes 8u",
+   "why": "Length 8 would need a message of 9 bytes, which the next check refuses."
+  },
+  {
+   "file": "diag.c",
+   "line": 166,
+   "what": "'d->length = 0u' is removed",
+   "why": "Every request that is handled afterwards sets a new length."
+  },
+  {
+   "file": "diag.c",
+   "line": 166,
+   "what": "0u becomes 1u",
+   "why": "More than one byte is already sent, so length 0 and 1 both mean finished."
+  },
+  {
+   "file": "diag.c",
+   "line": 173,
+   "what": "0u becomes 1u",
+   "why": "More than one byte is already sent, so length 0 and 1 both mean finished."
+  },
+  {
+   "file": "diag.c",
+   "line": 173,
+   "what": "'return' is removed",
+   "why": "More than one byte is already sent, so length 0 and 1 both mean finished."
+  },
+  {
+   "file": "diag.c",
+   "line": 177,
+   "what": "<= becomes <",
+   "why": "Value 127 gives 127 ms on both ways."
+  },
+  {
+   "file": "diag.c",
+   "line": 186,
+   "what": "1u becomes 2u",
+   "why": "Only the sessions 1 and 3 exist. Setting 1 to 1 changes nothing."
+  },
+  {
+   "file": "diag.c",
+   "line": 188,
+   "what": "'d->waiting_for_flow = false' is removed",
+   "why": "The answer is finished. Without anything left to send, waiting has no effect."
+  },
+  {
+   "file": "diag.c",
+   "line": 188,
+   "what": "false becomes true",
+   "why": "The answer is finished. Without anything left to send, waiting has no effect."
+  },
+  {
+   "file": "diag.c",
+   "line": 189,
+   "what": "0u becomes 1u",
+   "why": "More than one byte is already sent, so length 0 and 1 both mean finished."
+  },
+  {
+   "file": "diag.c",
+   "line": 200,
+   "what": "7u becomes 8u",
+   "why": "This branch only sends answers of up to 7 bytes, so the end of the answer stops the loop first."
+  },
+  {
+   "file": "diag.c",
+   "line": 202,
+   "what": ">> becomes <<",
+   "why": "The longest answer has 31 bytes, so the upper part of the length is always 0. Shifted left, only bits outside the byte are set."
+  },
+  {
+   "file": "diag.c",
+   "line": 202,
+   "what": "8 becomes 9",
+   "why": "The longest answer has 31 bytes, so the upper part of the length is always 0. Shifted left, only bits outside the byte are set."
+  },
+  {
+   "file": "diag.c",
+   "line": 225,
+   "what": ">= becomes >",
+   "why": "The answer is finished. Without anything left to send, waiting has no effect."
+  },
+  {
+   "file": "diag.c",
+   "line": 225,
+   "what": "'d->waiting_for_flow = false' is removed",
+   "why": "The answer is finished. Without anything left to send, waiting has no effect."
+  },
+  {
+   "file": "diag.c",
+   "line": 225,
+   "what": "false becomes true",
+   "why": "The answer is finished. Without anything left to send, waiting has no effect."
+  },
+  {
+   "file": "xcp.c",
+   "line": 26,
+   "what": "2 becomes 3",
+   "why": "Some unused bytes of memory, no effect."
+  },
+  {
+   "file": "xcp.c",
+   "line": 92,
+   "what": "< becomes <=",
+   "why": "Directly behind the end, only a request for 0 bytes would fit, and that is refused before."
+  },
+  {
+   "file": "xcp.c",
+   "line": 113,
+   "what": "4u becomes 5u",
+   "why": "The fifth byte is shifted out of the 32 bit number again."
+  },
+  {
+   "file": "xcp.c",
+   "line": 119,
+   "what": "< becomes <=",
+   "why": "The speed comes in steps of 0.01 m/s, and no step is exactly at the limit in the computer."
+  },
+  {
+   "file": "xcp.c",
+   "line": 138,
+   "what": "4u becomes 5u",
+   "why": "Some unused bytes of memory, no effect."
+  },
+  {
+   "file": "xcp.c",
+   "line": 170,
+   "what": "4u becomes 5u",
+   "why": "The fifth byte is shifted out of the 32 bit number again."
+  },
+  {
+   "file": "xcp.c",
+   "line": 223,
+   "what": ">= becomes >",
+   "why": "The function find has already refused this address."
+  },
+  {
+   "file": "xcp.c",
+   "line": 326,
+   "what": "8 becomes 9",
+   "why": "One unused byte, or a first byte that is always overwritten."
+  },
+  {
+   "file": "xcp.c",
+   "line": 326,
+   "what": "0 becomes 1",
+   "why": "One unused byte, or a first byte that is always overwritten."
+  },
+  {
+   "file": "xcp.c",
+   "line": 342,
+   "what": "'x->unlocked = false' is removed",
+   "why": "After the disconnect, no command is accepted, and the next connect locks everything again. The line is a second barrier."
+  },
+  {
+   "file": "xcp.c",
+   "line": 342,
+   "what": "false becomes true",
+   "why": "After the disconnect, no command is accepted, and the next connect locks everything again. The line is a second barrier."
+  },
+  {
+   "file": "xcp.c",
+   "line": 403,
+   "what": "'return' is removed",
+   "why": "Without a running list, the rest of the function does nothing."
+  },
+  {
+   "file": "xcp.c",
+   "line": 424,
+   "what": "< becomes <=",
+   "why": "The bit for a ninth message is never set."
+  },
+  {
+   "file": "xcp.c",
+   "line": 428,
+   "what": "0 becomes 1",
+   "why": "Only bytes behind the sent length are affected."
+  }
+ ]
+}
